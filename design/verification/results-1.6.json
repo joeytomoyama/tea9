@@ -1,0 +1,32 @@
+{
+  "date": "2026-11-05",
+  "version": "1.6",
+  "versionCode": 7,
+  "unitTests": 28,
+  "focusedEmulatorTests": {
+    "tests": 5,
+    "failures": 0,
+    "scope": [
+      "Bounce and word transition",
+      "Rapid retrigger continuity",
+      "Disabled system animations",
+      "Media routing",
+      "Reward tiers and scoring"
+    ]
+  },
+  "lintErrors": 0,
+  "motion": "Vertical hop, stretch and soft squash on landing; no horizontal drift or rotation. Damping 0.58, stiffness1200, velocity50/75.",
+  "haptics": "Single THUD at0.7/1.0 on supported API31+ motors; HEAVY_CLICK / native LONG_PRESS fallback. No secondary taps.",
+  "limitations": [
+    "Unsupported motors may have identical tier strengths",
+    "Physical motor quality across manufacturers and release frame timing not benchmarked"
+  ],
+  "previews": [
+    "design/verification/bounce-1.6.mp4",
+    "design/verification/bounce-1.6.gif"
+  ],
+  "previewNotes": "Actual Compose carousel/badge with word advance. Synthetic test state, silent, sampled16ms; MP4 resampled60fps, GIF50fps.",
+  "emulatorState": "No app installed before testing; test-created database/cache removed afterwards",
+  "apk": "app/build/outputs/apk/debug/tea9-1.6-debug.apk",
+  "sha256": "1f5170937643c6f752f419017b50afc27b535f112eefbfa393c42ae0e9d203ee"
+}

@@ -1,0 +1,275 @@
+package com.example.tea9.ui
+
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.AccountCircle
+import com.example.tea9.ui.icons.Timer
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardCapitalization
+import androidx.compose.ui.text.intl.LocaleList
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.example.tea9.PracticeUi
+import com.example.tea9.Tea9ViewModel
+import com.example.tea9.practice.*
+import java.text.SimpleDateFormat
+import java.util.Date
+import kotlinx.coroutines.launch
+import kotlin.math.ceil
+import kotlin.math.roundToInt
+
+@Composable
+fun Tea9App(model: Tea9ViewModel) {
+    val motion = rememberRecallFeedback(model)
+    Scaffold(Modifier.fillMaxSize().imePadding()) { padding ->
+        Box(Modifier.fillMaxSize().padding(padding)) {
+            when {
+                !model.ready -> Column(Modifier.padding(20.dp)) {
+                    Brand()
+                    if (model.storageError == null) CircularProgressIndicator()
+                    else Text(model.storageError!!)
+                }
+                model.route == "profile" -> Profile(model)
+                model.route == "practice" -> model.session?.let { state ->
+                    if (state.result != null) ResultScreen(model, state.result)
+                    else TypingScreen(model, state, motion)
+                }
+                else -> Stories(model)
+            }
+            model.storageError?.let { message ->
+                Surface(Modifier.align(Alignment.BottomCenter).padding(12.dp), color = MaterialTheme.colorScheme.errorContainer) {
+                    Text(message, Modifier.padding(12.dp))
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun Brand(modifier: Modifier = Modifier) {
+    Text("tea9", modifier, fontSize = 32.sp, lineHeight = 40.sp, fontWeight = FontWeight.Bold)
+}
+
+@Composable
+private fun Header(timed: Boolean, onTimer: () -> Unit, onProfile: (() -> Unit)? = null, points: Long = 0, motion: RecallMotion? = null) {
+    Row(Modifier.fillMaxWidth().height(48.dp), verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        if (onProfile != null) IconButton(onClick = onProfile) {
+            Icon(Icons.Filled.AccountCircle, contentDescription = "Profile", tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(20.dp))
+        }
+        Brand(Modifier.weight(1f))
+        RecallPoints(points, motion)
+        OutlinedIconToggleButton(
+            checked = timed, onCheckedChange = { onTimer() }, modifier = Modifier.testTag("stopwatch"),
+            shape = CircleShape,
+            colors = IconButtonDefaults.outlinedIconToggleButtonColors(
+                checkedContainerColor = MaterialTheme.colorScheme.inverseSurface,
+                checkedContentColor = MaterialTheme.colorScheme.inverseOnSurface,
+            ),
+        ) {
+            Icon(Icons.Outlined.Timer, contentDescription = if (timed) "Turn off one-minute test" else "Turn on one-minute test")
+        }
+    }
+}
+
+@Composable
+private fun Stories(model: Tea9ViewModel) {
+    val listState = rememberLazyListState()
+    val scope = rememberCoroutineScope()
+    val groups = remember { Difficulty.entries.associateWith { level -> StoryLibrary.stories.filter { it.difficulty == level } } }
+    // Every group contributes one heading followed by its story cards.
+    val headingIndexes = remember { Difficulty.entries.associateWith { level ->
+        Difficulty.entries.takeWhile { it != level }.sumOf { groups.getValue(it).size + 1 }
+    } }
+    Column(Modifier.fillMaxSize()) {
+        Column(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 20.dp, bottom = 12.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            Header(model.timerSelected, model::toggleTimer, model::profile, model.points)
+            Text("Stories", style = MaterialTheme.typography.headlineSmall)
+            Row(Modifier.fillMaxWidth()) {
+                Difficulty.entries.forEach { level ->
+                    TextButton(
+                        onClick = { scope.launch { listState.animateScrollToItem(headingIndexes.getValue(level)) } },
+                        modifier = Modifier.weight(1f).testTag("jump-${level.name}"),
+                        contentPadding = PaddingValues(0.dp),
+                    ) { Text(level.label, maxLines = 1) }
+                }
+            }
+        }
+        LazyColumn(Modifier.weight(1f).fillMaxWidth().testTag("stories"), state = listState,
+            contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 8.dp, bottom = 24.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            Difficulty.entries.forEach { level ->
+                item(key = "heading-${level.name}") {
+                    Text(level.heading, Modifier.padding(top = if (level == Difficulty.N6) 0.dp else 16.dp)
+                        .testTag("heading-${level.name}"), style = MaterialTheme.typography.titleMedium)
+                }
+                items(groups.getValue(level), key = { it.id }) { story ->
+                    val index = (model.bookmarks[story.id] ?: 0).coerceIn(0, story.phrases.size)
+                    val progress = story.phrases.take(index).sumOf { it.text.length }.toFloat() / story.text.length
+                    val percentage = (progress * 100).roundToInt()
+                    Card(onClick = { model.openStory(story) }, modifier = Modifier.fillMaxWidth().testTag("story-${story.id}"),
+                        shape = RoundedCornerShape(12.dp), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHighest)) {
+                        Column(Modifier.padding(16.dp).heightIn(min = 72.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                            Text(story.title, fontSize = 18.sp, lineHeight = 26.sp)
+                            Column {
+                                Text(story.description, style = MaterialTheme.typography.bodyMedium)
+                                Text("${story.text.length} characters" + if (index > 0) " · $percentage%" else "", style = MaterialTheme.typography.bodyMedium)
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun TypingScreen(model: Tea9ViewModel, state: PracticeUi, motion: RecallMotion) {
+    var confirmRestart by rememberSaveable(state.story.id) { mutableStateOf(false) }
+    val focus = LocalFocusManager.current
+    Column(Modifier.fillMaxSize()) {
+        Box(Modifier.padding(start = 20.dp, end = 20.dp, top = 20.dp)) {
+            Header(state.remaining != null, model::toggleTimer, points = model.points, motion = motion)
+        }
+        Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState())
+            .padding(start = 20.dp, end = 20.dp, top = 16.dp, bottom = 20.dp),
+            verticalArrangement = Arrangement.spacedBy(16.dp)) {
+            Text(state.story.title, style = MaterialTheme.typography.headlineSmall)
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+                Text("${(state.progress * 100).roundToInt()}%", style = MaterialTheme.typography.bodyMedium, modifier = Modifier.testTag("storyPercentage"))
+                state.remaining?.let { remaining ->
+                    Text(TypingRules.formatTime(ceil(remaining / 1_000.0).toLong() * 1_000),
+                        style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary, modifier = Modifier.testTag("countdown"))
+                }
+            }
+            LinearProgressIndicator(progress = { state.progress }, modifier = Modifier.fillMaxWidth())
+            if (!state.finished) {
+                WordCarousel(state.story, state.index, state.wordElapsed,
+                    Modifier.recallResponse(motion))
+                OutlinedTextField(
+                    value = model.input, onValueChange = model::edit,
+                    modifier = Modifier.fillMaxWidth().testTag("typingInput"),
+                    label = { Text("Your Japanese text or hiragana") }, singleLine = true,
+                    isError = model.error,
+                    supportingText = if (model.error) ({ Text("That doesn’t match yet. Check the phrase or wait for a hint.") }) else null,
+                    keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.None,
+                        autoCorrectEnabled = false, imeAction = ImeAction.Next,
+                        // Let compatible keyboards select Japanese without overriding user settings.
+                        hintLocales = LocaleList("ja-JP")),
+                    keyboardActions = KeyboardActions(onNext = { model.submit() }),
+                )
+            } else {
+                Text("Story complete", style = MaterialTheme.typography.headlineSmall)
+            }
+            state.notice?.let { Text(it, style = MaterialTheme.typography.bodyMedium) }
+            Text(state.story.text, fontSize = 18.sp, lineHeight = 32.sp)
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                TextButton(onClick = { focus.clearFocus(); model.back() }, Modifier.weight(1f)) { Text("Back") }
+                OutlinedButton(onClick = { confirmRestart = true }, Modifier.weight(1f)) { Text("Restart") }
+            }
+        }
+    }
+    if (confirmRestart) AlertDialog(
+        onDismissRequest = { confirmRestart = false }, title = { Text("Restart this story?") },
+        text = { Text("Your progress in this story will return to 0%.") },
+        confirmButton = { TextButton(onClick = { model.restart(); confirmRestart = false }) { Text("Restart") } },
+        dismissButton = { TextButton(onClick = { confirmRestart = false }) { Text("Keep progress") } },
+    )
+}
+
+@Composable
+private fun Stat(value: String, label: String, modifier: Modifier = Modifier) {
+    Card(modifier, shape = RoundedCornerShape(12.dp), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHighest)) {
+        Column(Modifier.padding(16.dp).heightIn(min = 80.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text(value, fontSize = 28.sp, fontWeight = FontWeight.Medium)
+            Text(label, style = MaterialTheme.typography.bodySmall)
+        }
+    }
+}
+
+@Composable
+private fun ResultScreen(model: Tea9ViewModel, result: TestResult) {
+    val focus = LocalFocusManager.current
+    LaunchedEffect(result.token) { focus.clearFocus() }
+    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(20.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+        Brand()
+        Text("Test complete", style = MaterialTheme.typography.headlineSmall)
+        Text("60 seconds", style = MaterialTheme.typography.bodyMedium)
+        Text("${result.cpm}", fontSize = 64.sp, color = MaterialTheme.colorScheme.primary, modifier = Modifier.testTag("testResultCpm"))
+        Text("characters per minute", style = MaterialTheme.typography.bodyMedium)
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Stat("${model.history.maxOf { it.cpm }}", "Personal best", Modifier.weight(1f))
+            Stat("${model.history.size}", "Tests completed", Modifier.weight(1f))
+            Stat("${result.mistakes}", "Incorrect confirmations", Modifier.weight(1f))
+        }
+        Text(StoryLibrary.find(result.storyId).title)
+        Button(onClick = model::retryTest, modifier = Modifier.fillMaxWidth()) { Text("Test again") }
+        OutlinedButton(onClick = model::profile, modifier = Modifier.fillMaxWidth()) { Text("View progress") }
+        TextButton(onClick = model::dismissResult, modifier = Modifier.fillMaxWidth()) { Text("Continue typing") }
+        TextButton(onClick = model::back, modifier = Modifier.fillMaxWidth()) { Text("Back") }
+    }
+}
+
+@Composable
+private fun Profile(model: Tea9ViewModel) {
+    val locale = LocalConfiguration.current.locales[0]
+    val results = model.history
+    LazyColumn(Modifier.fillMaxSize().testTag("profile"), contentPadding = PaddingValues(20.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+        item { Brand() }
+        item { Text("Profile", style = MaterialTheme.typography.headlineSmall) }
+        item { Stat("${model.points}", "Recall points") }
+        item { Text("Japanese · one-minute tests", style = MaterialTheme.typography.bodyMedium) }
+        item { TextButton(onClick = model::back, Modifier.fillMaxWidth()) { Text("Back") } }
+        if (results.isEmpty()) {
+            item {
+                Card(Modifier.fillMaxWidth(), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHighest)) {
+                    Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Text("Your first test starts here.", style = MaterialTheme.typography.titleMedium)
+                        Text("Complete a one-minute test to record your typing speed.")
+                    }
+                }
+            }
+            item {
+                Button(onClick = model::chooseTestStory, modifier = Modifier.fillMaxWidth()) {
+                    Text("Start your first test")
+                }
+            }
+        } else {
+            item {
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Stat("${results.last().cpm}", "Latest CPM", Modifier.weight(1f))
+                    Stat("${results.maxOf { it.cpm }}", "Best CPM", Modifier.weight(1f))
+                    Stat("${results.size}", "Tests completed", Modifier.weight(1f))
+                }
+            }
+            item { HistoryChart(results) }
+            item { Text("Recent tests", style = MaterialTheme.typography.titleMedium) }
+            items(results.asReversed(), key = { it.token }) { result ->
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text(SimpleDateFormat("d MMM · HH:mm", locale).format(Date(result.completedAt)), style = MaterialTheme.typography.titleMedium)
+                    Text("${result.cpm} CPM · ${StoryLibrary.find(result.storyId).title}", style = MaterialTheme.typography.bodyMedium)
+                    HorizontalDivider()
+                }
+            }
+        }
+    }
+}

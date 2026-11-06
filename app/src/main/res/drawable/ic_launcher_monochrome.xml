@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generated from the approved Figma Nine Keys SVG; see design/branding/generate.py. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+  <group android:translateX="28.8" android:translateY="28.8" android:scaleX="1.0" android:scaleY="1.0">
+    <clip-path android:pathData="M0,0H50.4V50.4H0Z" />
+    <path android:pathData="M12.075 4.2H7.35C5.6103 4.2 4.2 5.6103 4.2 7.35V12.075C4.2 13.8147 5.6103 15.225 7.35 15.225H12.075C13.8147 15.225 15.225 13.8147 15.225 12.075V7.35C15.225 5.6103 13.8147 4.2 12.075 4.2Z" android:fillColor="#FFFFFF" android:fillAlpha="1" />
+    <path android:pathData="M27.3 4.2H22.575C20.8353 4.2 19.425 5.6103 19.425 7.35V12.075C19.425 13.8147 20.8353 15.225 22.575 15.225H27.3C29.0397 15.225 30.45 13.8147 30.45 12.075V7.35C30.45 5.6103 29.0397 4.2 27.3 4.2Z" android:fillColor="#FFFFFF" android:fillAlpha="1" />
+    <path android:pathData="M42.525 4.2H37.8C36.0603 4.2 34.65 5.6103 34.65 7.35V12.075C34.65 13.8147 36.0603 15.225 37.8 15.225H42.525C44.2647 15.225 45.675 13.8147 45.675 12.075V7.35C45.675 5.6103 44.2647 4.2 42.525 4.2Z" android:fillColor="#FFFFFF" android:fillAlpha="1" />
+    <path android:pathData="M12.075 19.425H7.35C5.6103 19.425 4.2 20.8353 4.2 22.575V27.3C4.2 29.0397 5.6103 30.45 7.35 30.45H12.075C13.8147 30.45 15.225 29.0397 15.225 27.3V22.575C15.225 20.8353 13.8147 19.425 12.075 19.425Z" android:fillColor="#FFFFFF" android:fillAlpha="1" />
+    <path android:pathData="M27.3 19.425H22.575C20.8353 19.425 19.425 20.8353 19.425 22.575V27.3C19.425 29.0397 20.8353 30.45 22.575 30.45H27.3C29.0397 30.45 30.45 29.0397 30.45 27.3V22.575C30.45 20.8353 29.0397 19.425 27.3 19.425Z" android:fillColor="#FFFFFF" android:fillAlpha="1" />
+    <path android:pathData="M42.525 19.425H37.8C36.0603 19.425 34.65 20.8353 34.65 22.575V27.3C34.65 29.0397 36.0603 30.45 37.8 30.45H42.525C44.2647 30.45 45.675 29.0397 45.675 27.3V22.575C45.675 20.8353 44.2647 19.425 42.525 19.425Z" android:fillColor="#FFFFFF" android:fillAlpha="1" />
+    <path android:pathData="M12.075 34.65H7.35C5.6103 34.65 4.2 36.0603 4.2 37.8V42.525C4.2 44.2647 5.6103 45.675 7.35 45.675H12.075C13.8147 45.675 15.225 44.2647 15.225 42.525V37.8C15.225 36.0603 13.8147 34.65 12.075 34.65Z" android:fillColor="#FFFFFF" android:fillAlpha="1" />
+    <path android:pathData="M27.3 34.65H22.575C20.8353 34.65 19.425 36.0603 19.425 37.8V42.525C19.425 44.2647 20.8353 45.675 22.575 45.675H27.3C29.0397 45.675 30.45 44.2647 30.45 42.525V37.8C30.45 36.0603 29.0397 34.65 27.3 34.65Z" android:fillColor="#FFFFFF" android:fillAlpha="1" />
+    <path android:pathData="M44.1 39.375C44.1 40.4889 43.6575 41.5572 42.8698 42.3448C42.0822 43.1325 41.0139 43.575 39.9 43.575C38.7861 43.575 37.7178 43.1325 36.9301 42.3448C36.1425 41.5572 35.7 40.4889 35.7 39.375C35.7 38.2611 36.1425 37.1928 36.9301 36.4052C37.7178 35.6175 38.7861 35.175 39.9 35.175C41.0139 35.175 42.0822 35.6175 42.8698 36.4052C43.6575 37.1928 44.1 38.2611 44.1 39.375ZM44.1 39.375V43.575C44.1 47.775 41.475 49.35 37.8 48.825" android:strokeColor="#FFFFFF" android:strokeWidth="3.15" android:strokeLineCap="round" android:strokeAlpha="1" />
+  </group>
+</vector>

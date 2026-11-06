@@ -1,0 +1,1891 @@
+{
+  "scope": "All eleven bundled stories; 30 new story drafts have only opening chunk examples so far.",
+  "principle": "Split clear content-word boundaries, keeping particles attached, inflected verbs intact and lexical compounds together. Full written texts and concatenated readings are unchanged.",
+  "changes": [
+    {
+      "storyId": "a-small-step",
+      "before": [
+        "見失ったとき、",
+        "みうしなったとき、",
+        "when I lost sight of it,"
+      ],
+      "after": [
+        [
+          "見失った",
+          "みうしなった",
+          "lost sight of it"
+        ],
+        [
+          "とき、",
+          "とき、",
+          "when"
+        ]
+      ]
+    },
+    {
+      "storyId": "a-small-step",
+      "before": [
+        "窓の外では、",
+        "まどのそとでは、",
+        "outside the window,"
+      ],
+      "after": [
+        [
+          "窓の",
+          "まどの",
+          "the window’s"
+        ],
+        [
+          "外では、",
+          "そとでは、",
+          "outside,"
+        ]
+      ]
+    },
+    {
+      "storyId": "after-the-rain",
+      "before": [
+        "駅の構内は",
+        "えきのこうないは",
+        "inside the station"
+      ],
+      "after": [
+        [
+          "駅の",
+          "えきの",
+          "the station’s"
+        ],
+        [
+          "構内は",
+          "こうないは",
+          "interior"
+        ]
+      ]
+    },
+    {
+      "storyId": "after-the-rain",
+      "before": [
+        "改札の近くで、",
+        "かいさつのちかくで、",
+        "near the ticket gates,"
+      ],
+      "after": [
+        [
+          "改札の",
+          "かいさつの",
+          "the ticket gates"
+        ],
+        [
+          "近くで、",
+          "ちかくで、",
+          "nearby,"
+        ]
+      ]
+    },
+    {
+      "storyId": "after-the-rain",
+      "before": [
+        "重い荷物を",
+        "おもいにもつを",
+        "heavy luggage"
+      ],
+      "after": [
+        [
+          "重い",
+          "おもい",
+          "heavy"
+        ],
+        [
+          "荷物を",
+          "にもつを",
+          "luggage"
+        ]
+      ]
+    },
+    {
+      "storyId": "after-the-rain",
+      "before": [
+        "抱えた女性に",
+        "かかえたじょせいに",
+        "a woman carrying it"
+      ],
+      "after": [
+        [
+          "抱えた",
+          "かかえた",
+          "carrying"
+        ],
+        [
+          "女性に",
+          "じょせいに",
+          "a woman"
+        ]
+      ]
+    },
+    {
+      "storyId": "after-the-rain",
+      "before": [
+        "彼女は少し",
+        "かのじょはすこし",
+        "she was a little"
+      ],
+      "after": [
+        [
+          "彼女は",
+          "かのじょは",
+          "she"
+        ],
+        [
+          "少し",
+          "すこし",
+          "a little"
+        ]
+      ]
+    },
+    {
+      "storyId": "after-the-rain",
+      "before": [
+        "戸惑った後で",
+        "とまどったあとで",
+        "after hesitating,"
+      ],
+      "after": [
+        [
+          "戸惑った",
+          "とまどった",
+          "hesitated"
+        ],
+        [
+          "後で",
+          "あとで",
+          "afterwards"
+        ]
+      ]
+    },
+    {
+      "storyId": "after-the-rain",
+      "before": [
+        "階段を上る",
+        "かいだんをのぼる",
+        "climbing the stairs"
+      ],
+      "after": [
+        [
+          "階段を",
+          "かいだんを",
+          "the stairs"
+        ],
+        [
+          "上る",
+          "のぼる",
+          "climb"
+        ]
+      ]
+    },
+    {
+      "storyId": "after-the-rain",
+      "before": [
+        "雨は次第に",
+        "あめはしだいに",
+        "the rain gradually"
+      ],
+      "after": [
+        [
+          "雨は",
+          "あめは",
+          "the rain"
+        ],
+        [
+          "次第に",
+          "しだいに",
+          "gradually"
+        ]
+      ]
+    },
+    {
+      "storyId": "after-the-rain",
+      "before": [
+        "誰かの負担を",
+        "だれかのふたんを",
+        "someone's burden"
+      ],
+      "after": [
+        [
+          "誰かの",
+          "だれかの",
+          "someone’s"
+        ],
+        [
+          "負担を",
+          "ふたんを",
+          "burden"
+        ]
+      ]
+    },
+    {
+      "storyId": "after-the-rain",
+      "before": [
+        "駅を出ると、",
+        "えきをでると、",
+        "leaving the station,"
+      ],
+      "after": [
+        [
+          "駅を",
+          "えきを",
+          "the station"
+        ],
+        [
+          "出ると、",
+          "でると、",
+          "upon leaving,"
+        ]
+      ]
+    },
+    {
+      "storyId": "after-the-rain",
+      "before": [
+        "濡れた道に",
+        "ぬれたみちに",
+        "on the wet road"
+      ],
+      "after": [
+        [
+          "濡れた",
+          "ぬれた",
+          "wet"
+        ],
+        [
+          "道に",
+          "みちに",
+          "on the road"
+        ]
+      ]
+    },
+    {
+      "storyId": "old-letter",
+      "before": [
+        "引き出しの奥から",
+        "ひきだしのおくから",
+        "from the back of a drawer"
+      ],
+      "after": [
+        [
+          "引き出しの",
+          "ひきだしの",
+          "the drawer’s"
+        ],
+        [
+          "奥から",
+          "おくから",
+          "from the back"
+        ]
+      ]
+    },
+    {
+      "storyId": "old-letter",
+      "before": [
+        "古い手紙が",
+        "ふるいてがみが",
+        "an old letter"
+      ],
+      "after": [
+        [
+          "古い",
+          "ふるい",
+          "old"
+        ],
+        [
+          "手紙が",
+          "てがみが",
+          "a letter"
+        ]
+      ]
+    },
+    {
+      "storyId": "old-letter",
+      "before": [
+        "私の進学を",
+        "わたしのしんがくを",
+        "my further education"
+      ],
+      "after": [
+        [
+          "私の",
+          "わたしの",
+          "my"
+        ],
+        [
+          "進学を",
+          "しんがくを",
+          "further education"
+        ]
+      ]
+    },
+    {
+      "storyId": "old-letter",
+      "before": [
+        "読んだ言葉が、",
+        "よんだことばが、",
+        "the words I had read"
+      ],
+      "after": [
+        [
+          "読んだ",
+          "よんだ",
+          "had read"
+        ],
+        [
+          "言葉が、",
+          "ことばが、",
+          "the words,"
+        ]
+      ]
+    },
+    {
+      "storyId": "old-letter",
+      "before": [
+        "今は深く",
+        "いまはふかく",
+        "now deeply"
+      ],
+      "after": [
+        [
+          "今は",
+          "いまは",
+          "now"
+        ],
+        [
+          "深く",
+          "ふかく",
+          "deeply"
+        ]
+      ]
+    },
+    {
+      "storyId": "old-letter",
+      "before": [
+        "心に響いた。",
+        "こころにひびいた。",
+        "resonated with me."
+      ],
+      "after": [
+        [
+          "心に",
+          "こころに",
+          "in my heart"
+        ],
+        [
+          "響いた。",
+          "ひびいた。",
+          "resonated."
+        ]
+      ]
+    },
+    {
+      "storyId": "old-letter",
+      "before": [
+        "結論を出す",
+        "けつろんをだす",
+        "to reach a conclusion"
+      ],
+      "after": [
+        [
+          "結論を",
+          "けつろんを",
+          "a conclusion"
+        ],
+        [
+          "出す",
+          "だす",
+          "reach"
+        ]
+      ]
+    },
+    {
+      "storyId": "old-letter",
+      "before": [
+        "迷う時間にも",
+        "まようじかんにも",
+        "even time spent unsure"
+      ],
+      "after": [
+        [
+          "迷う",
+          "まよう",
+          "hesitate"
+        ],
+        [
+          "時間にも",
+          "じかんにも",
+          "even time spent"
+        ]
+      ]
+    },
+    {
+      "storyId": "old-letter",
+      "before": [
+        "私は荷造りを",
+        "わたしはにづくりを",
+        "my packing, I"
+      ],
+      "after": [
+        [
+          "私は",
+          "わたしは",
+          "I"
+        ],
+        [
+          "荷造りを",
+          "にづくりを",
+          "my packing"
+        ]
+      ]
+    },
+    {
+      "storyId": "shopping-street",
+      "before": [
+        "閉店すると聞き、",
+        "へいてんするときき、",
+        "hearing it would close,"
+      ],
+      "after": [
+        [
+          "閉店すると",
+          "へいてんすると",
+          "that it would close"
+        ],
+        [
+          "聞き、",
+          "きき、",
+          "hearing,"
+        ]
+      ]
+    },
+    {
+      "storyId": "shopping-street",
+      "before": [
+        "店主を訪ねた。",
+        "てんしゅをたずねた。",
+        "visited the owner."
+      ],
+      "after": [
+        [
+          "店主を",
+          "てんしゅを",
+          "the shop owner"
+        ],
+        [
+          "訪ねた。",
+          "たずねた。",
+          "visited."
+        ]
+      ]
+    },
+    {
+      "storyId": "shopping-street",
+      "before": [
+        "地域の人々との",
+        "ちいきのひとびととの",
+        "with local people"
+      ],
+      "after": [
+        [
+          "地域の",
+          "ちいきの",
+          "local"
+        ],
+        [
+          "人々との",
+          "ひとびととの",
+          "with the people"
+        ]
+      ]
+    },
+    {
+      "storyId": "shopping-street",
+      "before": [
+        "小さな読書会を",
+        "ちいさなどくしょかいを",
+        "a small reading group"
+      ],
+      "after": [
+        [
+          "小さな",
+          "ちいさな",
+          "small"
+        ],
+        [
+          "読書会を",
+          "どくしょかいを",
+          "a reading group"
+        ]
+      ]
+    },
+    {
+      "storyId": "shopping-street",
+      "before": [
+        "最初の会には、",
+        "さいしょのかいには、",
+        "at the first gathering,"
+      ],
+      "after": [
+        [
+          "最初の",
+          "さいしょの",
+          "the first"
+        ],
+        [
+          "会には、",
+          "かいには、",
+          "at the gathering,"
+        ]
+      ]
+    },
+    {
+      "storyId": "shopping-street",
+      "before": [
+        "多くの人が",
+        "おおくのひとが",
+        "many people"
+      ],
+      "after": [
+        [
+          "多くの",
+          "おおくの",
+          "many"
+        ],
+        [
+          "人が",
+          "ひとが",
+          "people"
+        ]
+      ]
+    },
+    {
+      "storyId": "library-window",
+      "before": [
+        "私は毎日",
+        "わたしはまいにち",
+        "every day I"
+      ],
+      "after": [
+        [
+          "私は",
+          "わたしは",
+          "I"
+        ],
+        [
+          "毎日",
+          "まいにち",
+          "every day"
+        ]
+      ]
+    },
+    {
+      "storyId": "library-window",
+      "before": [
+        "揺れる木を",
+        "ゆれるきを",
+        "the swaying trees"
+      ],
+      "after": [
+        [
+          "揺れる",
+          "ゆれる",
+          "swaying"
+        ],
+        [
+          "木を",
+          "きを",
+          "the trees"
+        ]
+      ]
+    },
+    {
+      "storyId": "library-window",
+      "before": [
+        "長い休憩を",
+        "ながいきゅうけいを",
+        "a long break"
+      ],
+      "after": [
+        [
+          "長い",
+          "ながい",
+          "long"
+        ],
+        [
+          "休憩を",
+          "きゅうけいを",
+          "a break"
+        ]
+      ]
+    },
+    {
+      "storyId": "library-window",
+      "before": [
+        "問題を解くと、",
+        "もんだいをとくと、",
+        "when I solved problems,"
+      ],
+      "after": [
+        [
+          "問題を",
+          "もんだいを",
+          "the problems"
+        ],
+        [
+          "解くと、",
+          "とくと、",
+          "when I solved them,"
+        ]
+      ]
+    },
+    {
+      "storyId": "library-window",
+      "before": [
+        "頭が働いた。",
+        "あたまがはたらいた。",
+        "my mind worked."
+      ],
+      "after": [
+        [
+          "頭が",
+          "あたまが",
+          "my mind"
+        ],
+        [
+          "働いた。",
+          "はたらいた。",
+          "worked."
+        ]
+      ]
+    },
+    {
+      "storyId": "library-window",
+      "before": [
+        "努力を続けるには、",
+        "どりょくをつづけるには、",
+        "to keep making an effort,"
+      ],
+      "after": [
+        [
+          "努力を",
+          "どりょくを",
+          "effort"
+        ],
+        [
+          "続けるには、",
+          "つづけるには、",
+          "to keep making,"
+        ]
+      ]
+    },
+    {
+      "storyId": "library-window",
+      "before": [
+        "休む判断も",
+        "やすむはんだんも",
+        "deciding to rest too"
+      ],
+      "after": [
+        [
+          "休む",
+          "やすむ",
+          "rest"
+        ],
+        [
+          "判断も",
+          "はんだんも",
+          "the decision too"
+        ]
+      ]
+    },
+    {
+      "storyId": "library-window",
+      "before": [
+        "私は予定表に、",
+        "わたしはよていひょうに、",
+        "in my schedule, I"
+      ],
+      "after": [
+        [
+          "私は",
+          "わたしは",
+          "I"
+        ],
+        [
+          "予定表に、",
+          "よていひょうに、",
+          "in my schedule,"
+        ]
+      ]
+    },
+    {
+      "storyId": "library-window",
+      "before": [
+        "何もしない時間を",
+        "なにもしないじかんを",
+        "time to do nothing"
+      ],
+      "after": [
+        [
+          "何もしない",
+          "なにもしない",
+          "do nothing"
+        ],
+        [
+          "時間を",
+          "じかんを",
+          "time"
+        ]
+      ]
+    },
+    {
+      "storyId": "small-repair",
+      "before": [
+        "新しい物を",
+        "あたらしいものを",
+        "a new one"
+      ],
+      "after": [
+        [
+          "新しい",
+          "あたらしい",
+          "new"
+        ],
+        [
+          "物を",
+          "ものを",
+          "a thing"
+        ]
+      ]
+    },
+    {
+      "storyId": "small-repair",
+      "before": [
+        "私は修理店へ",
+        "わたしはしゅうりてんへ",
+        "to a repair shop, I"
+      ],
+      "after": [
+        [
+          "私は",
+          "わたしは",
+          "I"
+        ],
+        [
+          "修理店へ",
+          "しゅうりてんへ",
+          "to a repair shop"
+        ]
+      ]
+    },
+    {
+      "storyId": "small-repair",
+      "before": [
+        "店の主人は、",
+        "みせのしゅじんは、",
+        "the shop owner"
+      ],
+      "after": [
+        [
+          "店の",
+          "みせの",
+          "the shop’s"
+        ],
+        [
+          "主人は、",
+          "しゅじんは、",
+          "owner,"
+        ]
+      ]
+    },
+    {
+      "storyId": "small-repair",
+      "before": [
+        "内部の仕組みを",
+        "ないぶのしくみを",
+        "the internal mechanism"
+      ],
+      "after": [
+        [
+          "内部の",
+          "ないぶの",
+          "internal"
+        ],
+        [
+          "仕組みを",
+          "しくみを",
+          "the mechanism"
+        ]
+      ]
+    },
+    {
+      "storyId": "small-repair",
+      "before": [
+        "小さな部品を",
+        "ちいさなぶひんを",
+        "a small part"
+      ],
+      "after": [
+        [
+          "小さな",
+          "ちいさな",
+          "small"
+        ],
+        [
+          "部品を",
+          "ぶひんを",
+          "a part"
+        ]
+      ]
+    },
+    {
+      "storyId": "small-repair",
+      "before": [
+        "一つ交換すると、",
+        "ひとつこうかんすると、",
+        "after replacing one,"
+      ],
+      "after": [
+        [
+          "一つ",
+          "ひとつ",
+          "one"
+        ],
+        [
+          "交換すると、",
+          "こうかんすると、",
+          "after replacing,"
+        ]
+      ]
+    },
+    {
+      "storyId": "small-repair",
+      "before": [
+        "針は再び",
+        "はりはふたたび",
+        "the hands again"
+      ],
+      "after": [
+        [
+          "針は",
+          "はりは",
+          "the hands"
+        ],
+        [
+          "再び",
+          "ふたたび",
+          "again"
+        ]
+      ]
+    },
+    {
+      "storyId": "small-repair",
+      "before": [
+        "長く使うことには、",
+        "ながくつかうことには、",
+        "using things for a long time"
+      ],
+      "after": [
+        [
+          "長く",
+          "ながく",
+          "for a long time"
+        ],
+        [
+          "使うことには、",
+          "つかうことには、",
+          "in using something,"
+        ]
+      ]
+    },
+    {
+      "storyId": "small-repair",
+      "before": [
+        "手間も費用も",
+        "てまもひようも",
+        "both effort and money"
+      ],
+      "after": [
+        [
+          "手間も",
+          "てまも",
+          "both effort"
+        ],
+        [
+          "費用も",
+          "ひようも",
+          "and expense"
+        ]
+      ]
+    },
+    {
+      "storyId": "small-repair",
+      "before": [
+        "失いたくない物には",
+        "うしないたくないものには",
+        "things we do not want to lose"
+      ],
+      "after": [
+        [
+          "失いたくない",
+          "うしないたくない",
+          "do not want to lose"
+        ],
+        [
+          "物には",
+          "ものには",
+          "for those things"
+        ]
+      ]
+    },
+    {
+      "storyId": "small-repair",
+      "before": [
+        "向き合う価値が",
+        "むきあうかちが",
+        "the value of caring for them"
+      ],
+      "after": [
+        [
+          "向き合う",
+          "むきあう",
+          "care for"
+        ],
+        [
+          "価値が",
+          "かちが",
+          "value"
+        ]
+      ]
+    },
+    {
+      "storyId": "by-the-sea",
+      "before": [
+        "転職の返事を",
+        "てんしょくのへんじを",
+        "a reply about changing jobs"
+      ],
+      "after": [
+        [
+          "転職の",
+          "てんしょくの",
+          "about changing jobs"
+        ],
+        [
+          "返事を",
+          "へんじを",
+          "a reply"
+        ]
+      ]
+    },
+    {
+      "storyId": "by-the-sea",
+      "before": [
+        "私は海辺を",
+        "わたしはうみべを",
+        "along the shore, I"
+      ],
+      "after": [
+        [
+          "私は",
+          "わたしは",
+          "I"
+        ],
+        [
+          "海辺を",
+          "うみべを",
+          "along the shore"
+        ]
+      ]
+    },
+    {
+      "storyId": "by-the-sea",
+      "before": [
+        "新しい仕事には",
+        "あたらしいしごとには",
+        "the new job"
+      ],
+      "after": [
+        [
+          "新しい",
+          "あたらしい",
+          "new"
+        ],
+        [
+          "仕事には",
+          "しごとには",
+          "the job"
+        ]
+      ]
+    },
+    {
+      "storyId": "by-the-sea",
+      "before": [
+        "今の生活を",
+        "いまのせいかつを",
+        "my current life"
+      ],
+      "after": [
+        [
+          "今の",
+          "いまの",
+          "current"
+        ],
+        [
+          "生活を",
+          "せいかつを",
+          "my life"
+        ]
+      ]
+    },
+    {
+      "storyId": "by-the-sea",
+      "before": [
+        "波を見ていても、",
+        "なみをみていても、",
+        "even watching the waves,"
+      ],
+      "after": [
+        [
+          "波を",
+          "なみを",
+          "the waves"
+        ],
+        [
+          "見ていても、",
+          "みていても、",
+          "even watching,"
+        ]
+      ]
+    },
+    {
+      "storyId": "by-the-sea",
+      "before": [
+        "自分に気づいた。",
+        "じぶんにきづいた。",
+        "I realized about myself."
+      ],
+      "after": [
+        [
+          "自分に",
+          "じぶんに",
+          "about myself"
+        ],
+        [
+          "気づいた。",
+          "きづいた。",
+          "I realized."
+        ]
+      ]
+    },
+    {
+      "storyId": "by-the-sea",
+      "before": [
+        "選んだ後で",
+        "えらんだあとで",
+        "after choosing"
+      ],
+      "after": [
+        [
+          "選んだ",
+          "えらんだ",
+          "chose"
+        ],
+        [
+          "後で",
+          "あとで",
+          "afterwards"
+        ]
+      ]
+    },
+    {
+      "storyId": "by-the-sea",
+      "before": [
+        "責任を持って",
+        "せきにんをもって",
+        "taking responsibility"
+      ],
+      "after": [
+        [
+          "責任を",
+          "せきにんを",
+          "responsibility"
+        ],
+        [
+          "持って",
+          "もって",
+          "taking"
+        ]
+      ]
+    },
+    {
+      "storyId": "by-the-sea",
+      "before": [
+        "家に戻る頃には、",
+        "いえにもどるころには、",
+        "by the time I returned home,"
+      ],
+      "after": [
+        [
+          "家に",
+          "いえに",
+          "home"
+        ],
+        [
+          "戻る",
+          "もどる",
+          "return"
+        ],
+        [
+          "頃には、",
+          "ころには、",
+          "by the time,"
+        ]
+      ]
+    },
+    {
+      "storyId": "by-the-sea",
+      "before": [
+        "自分の言葉で",
+        "じぶんのことばで",
+        "in my own words"
+      ],
+      "after": [
+        [
+          "自分の",
+          "じぶんの",
+          "my own"
+        ],
+        [
+          "言葉で",
+          "ことばで",
+          "in words"
+        ]
+      ]
+    },
+    {
+      "storyId": "morning-market",
+      "before": [
+        "出張先の町で、",
+        "しゅっちょうさきのまちで、",
+        "in a town on a work trip,"
+      ],
+      "after": [
+        [
+          "出張先の",
+          "しゅっちょうさきの",
+          "where I was on a work trip"
+        ],
+        [
+          "町で、",
+          "まちで、",
+          "in the town,"
+        ]
+      ]
+    },
+    {
+      "storyId": "morning-market",
+      "before": [
+        "私は朝の市場を",
+        "わたしはあさのいちばを",
+        "the morning market, I"
+      ],
+      "after": [
+        [
+          "私は",
+          "わたしは",
+          "I"
+        ],
+        [
+          "朝の",
+          "あさの",
+          "morning"
+        ],
+        [
+          "市場を",
+          "いちばを",
+          "the market"
+        ]
+      ]
+    },
+    {
+      "storyId": "morning-market",
+      "before": [
+        "旬の食材について",
+        "しゅんのしょくざいについて",
+        "about seasonal produce"
+      ],
+      "after": [
+        [
+          "旬の",
+          "しゅんの",
+          "seasonal"
+        ],
+        [
+          "食材について",
+          "しょくざいについて",
+          "about ingredients"
+        ]
+      ]
+    },
+    {
+      "storyId": "morning-market",
+      "before": [
+        "店の人は",
+        "みせのひとは",
+        "the seller"
+      ],
+      "after": [
+        [
+          "店の",
+          "みせの",
+          "the shop’s"
+        ],
+        [
+          "人は",
+          "ひとは",
+          "seller"
+        ]
+      ]
+    },
+    {
+      "storyId": "morning-market",
+      "before": [
+        "近くの畑の話を",
+        "ちかくのはたけのはなしを",
+        "about nearby fields"
+      ],
+      "after": [
+        [
+          "近くの",
+          "ちかくの",
+          "nearby"
+        ],
+        [
+          "畑の",
+          "はたけの",
+          "fields"
+        ],
+        [
+          "話を",
+          "はなしを",
+          "a story"
+        ]
+      ]
+    },
+    {
+      "storyId": "morning-market",
+      "before": [
+        "一つの商品にも",
+        "ひとつのしょうひんにも",
+        "even in a single product"
+      ],
+      "after": [
+        [
+          "一つの",
+          "ひとつの",
+          "a single"
+        ],
+        [
+          "商品にも",
+          "しょうひんにも",
+          "even a product"
+        ]
+      ]
+    },
+    {
+      "storyId": "morning-market",
+      "before": [
+        "多くの人の",
+        "おおくのひとの",
+        "many people's"
+      ],
+      "after": [
+        [
+          "多くの",
+          "おおくの",
+          "many"
+        ],
+        [
+          "人の",
+          "ひとの",
+          "people’s"
+        ]
+      ]
+    },
+    {
+      "storyId": "morning-market",
+      "before": [
+        "野菜を買い、",
+        "やさいをかい、",
+        "vegetables bought,"
+      ],
+      "after": [
+        [
+          "野菜を",
+          "やさいを",
+          "vegetables"
+        ],
+        [
+          "買い、",
+          "かい、",
+          "bought,"
+        ]
+      ]
+    },
+    {
+      "storyId": "morning-market",
+      "before": [
+        "簡単な料理を",
+        "かんたんなりょうりを",
+        "a simple dish"
+      ],
+      "after": [
+        [
+          "簡単な",
+          "かんたんな",
+          "simple"
+        ],
+        [
+          "料理を",
+          "りょうりを",
+          "a dish"
+        ]
+      ]
+    },
+    {
+      "storyId": "morning-market",
+      "before": [
+        "知らない町が、",
+        "しらないまちが、",
+        "the unfamiliar town"
+      ],
+      "after": [
+        [
+          "知らない",
+          "しらない",
+          "unfamiliar"
+        ],
+        [
+          "町が、",
+          "まちが、",
+          "the town,"
+        ]
+      ]
+    },
+    {
+      "storyId": "morning-market",
+      "before": [
+        "少し身近に",
+        "すこしみぢかに",
+        "a little more familiar"
+      ],
+      "after": [
+        [
+          "少し",
+          "すこし",
+          "a little"
+        ],
+        [
+          "身近に",
+          "みぢかに",
+          "more familiar"
+        ]
+      ]
+    },
+    {
+      "storyId": "forgotten-umbrella",
+      "before": [
+        "降りようとしたとき、",
+        "おりようとしたとき、",
+        "when I was about to get off,"
+      ],
+      "after": [
+        [
+          "降りようとした",
+          "おりようとした",
+          "was about to get off"
+        ],
+        [
+          "とき、",
+          "とき、",
+          "when,"
+        ]
+      ]
+    },
+    {
+      "storyId": "forgotten-umbrella",
+      "before": [
+        "隣の席に",
+        "となりのせきに",
+        "on the seat beside me"
+      ],
+      "after": [
+        [
+          "隣の",
+          "となりの",
+          "next"
+        ],
+        [
+          "席に",
+          "せきに",
+          "on the seat"
+        ]
+      ]
+    },
+    {
+      "storyId": "forgotten-umbrella",
+      "before": [
+        "持ち主らしい人は、",
+        "もちぬしらしいひとは、",
+        "the apparent owner"
+      ],
+      "after": [
+        [
+          "持ち主らしい",
+          "もちぬしらしい",
+          "apparently the owner"
+        ],
+        [
+          "人は、",
+          "ひとは、",
+          "the person,"
+        ]
+      ]
+    },
+    {
+      "storyId": "forgotten-umbrella",
+      "before": [
+        "私は傘を",
+        "わたしはかさを",
+        "the umbrella, I"
+      ],
+      "after": [
+        [
+          "私は",
+          "わたしは",
+          "I"
+        ],
+        [
+          "傘を",
+          "かさを",
+          "the umbrella"
+        ]
+      ]
+    },
+    {
+      "storyId": "forgotten-umbrella",
+      "before": [
+        "扉が閉まる前に",
+        "とびらがしまるまえに",
+        "before the doors closed"
+      ],
+      "after": [
+        [
+          "扉が",
+          "とびらが",
+          "the doors"
+        ],
+        [
+          "閉まる",
+          "しまる",
+          "close"
+        ],
+        [
+          "前に",
+          "まえに",
+          "before"
+        ]
+      ]
+    },
+    {
+      "storyId": "forgotten-umbrella",
+      "before": [
+        "驚いた顔で",
+        "おどろいたかおで",
+        "with a surprised expression"
+      ],
+      "after": [
+        [
+          "驚いた",
+          "おどろいた",
+          "surprised"
+        ],
+        [
+          "顔で",
+          "かおで",
+          "with an expression"
+        ]
+      ]
+    },
+    {
+      "storyId": "forgotten-umbrella",
+      "before": [
+        "ほんの数秒の",
+        "ほんのすうびょうの",
+        "only a few seconds'"
+      ],
+      "after": [
+        [
+          "ほんの",
+          "ほんの",
+          "only"
+        ],
+        [
+          "数秒の",
+          "すうびょうの",
+          "a few seconds’"
+        ]
+      ]
+    },
+    {
+      "storyId": "forgotten-umbrella",
+      "before": [
+        "私の気分まで",
+        "わたしのきぶんまで",
+        "even my own mood"
+      ],
+      "after": [
+        [
+          "私の",
+          "わたしの",
+          "my"
+        ],
+        [
+          "気分まで",
+          "きぶんまで",
+          "even mood"
+        ]
+      ]
+    },
+    {
+      "storyId": "forgotten-umbrella",
+      "before": [
+        "些細な行動でも、",
+        "ささいなこうどうでも、",
+        "even a small action"
+      ],
+      "after": [
+        [
+          "些細な",
+          "ささいな",
+          "small"
+        ],
+        [
+          "行動でも、",
+          "こうどうでも、",
+          "even an action,"
+        ]
+      ]
+    },
+    {
+      "storyId": "forgotten-umbrella",
+      "before": [
+        "一日の印象を",
+        "いちにちのいんしょうを",
+        "the impression of a day"
+      ],
+      "after": [
+        [
+          "一日の",
+          "いちにちの",
+          "a day’s"
+        ],
+        [
+          "印象を",
+          "いんしょうを",
+          "impression"
+        ]
+      ]
+    },
+    {
+      "storyId": "mountain-light",
+      "before": [
+        "山を登る途中で、",
+        "やまをのぼるとちゅうで、",
+        "while climbing the mountain,"
+      ],
+      "after": [
+        [
+          "山を",
+          "やまを",
+          "the mountain"
+        ],
+        [
+          "登る",
+          "のぼる",
+          "climb"
+        ],
+        [
+          "途中で、",
+          "とちゅうで、",
+          "while on the way,"
+        ]
+      ]
+    },
+    {
+      "storyId": "mountain-light",
+      "before": [
+        "先へ進みたい",
+        "さきへすすみたい",
+        "wanting to go further"
+      ],
+      "after": [
+        [
+          "先へ",
+          "さきへ",
+          "further"
+        ],
+        [
+          "進みたい",
+          "すすみたい",
+          "want to go"
+        ]
+      ]
+    },
+    {
+      "storyId": "mountain-light",
+      "before": [
+        "気持ちを抑え、",
+        "きもちをおさえ、",
+        "holding back that desire,"
+      ],
+      "after": [
+        [
+          "気持ちを",
+          "きもちを",
+          "that desire"
+        ],
+        [
+          "抑え、",
+          "おさえ、",
+          "holding back,"
+        ]
+      ]
+    },
+    {
+      "storyId": "mountain-light",
+      "before": [
+        "途中の小屋に",
+        "とちゅうのこやに",
+        "at a hut along the way"
+      ],
+      "after": [
+        [
+          "途中の",
+          "とちゅうの",
+          "along the way"
+        ],
+        [
+          "小屋に",
+          "こやに",
+          "at a hut"
+        ]
+      ]
+    },
+    {
+      "storyId": "mountain-light",
+      "before": [
+        "温かい灯りが",
+        "あたたかいあかりが",
+        "a warm light"
+      ],
+      "after": [
+        [
+          "温かい",
+          "あたたかい",
+          "warm"
+        ],
+        [
+          "灯りが",
+          "あかりが",
+          "a light"
+        ]
+      ]
+    },
+    {
+      "storyId": "mountain-light",
+      "before": [
+        "事情を聞き、",
+        "じじょうをきき、",
+        "hearing what had happened,"
+      ],
+      "after": [
+        [
+          "事情を",
+          "じじょうを",
+          "the circumstances"
+        ],
+        [
+          "聞き、",
+          "きき、",
+          "hearing,"
+        ]
+      ]
+    },
+    {
+      "storyId": "mountain-light",
+      "before": [
+        "適切な判断だったと",
+        "てきせつなはんだんだったと",
+        "that it was the right decision"
+      ],
+      "after": [
+        [
+          "適切な",
+          "てきせつな",
+          "appropriate"
+        ],
+        [
+          "判断だったと",
+          "はんだんだったと",
+          "that it was a decision"
+        ]
+      ]
+    },
+    {
+      "storyId": "mountain-light",
+      "before": [
+        "機会を待つことは",
+        "きかいをまつことは",
+        "waiting for an opportunity"
+      ],
+      "after": [
+        [
+          "機会を",
+          "きかいを",
+          "an opportunity"
+        ],
+        [
+          "待つことは",
+          "まつことは",
+          "waiting for it"
+        ]
+      ]
+    },
+    {
+      "storyId": "place-to-belong",
+      "before": [
+        "知らない町に",
+        "しらないまちに",
+        "to an unfamiliar town"
+      ],
+      "after": [
+        [
+          "知らない",
+          "しらない",
+          "unfamiliar"
+        ],
+        [
+          "町に",
+          "まちに",
+          "to a town"
+        ]
+      ]
+    },
+    {
+      "storyId": "place-to-belong",
+      "before": [
+        "私は休日を",
+        "わたしはきゅうじつを",
+        "my days off, I"
+      ],
+      "after": [
+        [
+          "私は",
+          "わたしは",
+          "I"
+        ],
+        [
+          "休日を",
+          "きゅうじつを",
+          "my days off"
+        ]
+      ]
+    },
+    {
+      "storyId": "place-to-belong",
+      "before": [
+        "野菜の育て方は",
+        "やさいのそだてかたは",
+        "how to grow vegetables"
+      ],
+      "after": [
+        [
+          "野菜の",
+          "やさいの",
+          "vegetables"
+        ],
+        [
+          "育て方は",
+          "そだてかたは",
+          "how to grow"
+        ]
+      ]
+    },
+    {
+      "storyId": "place-to-belong",
+      "before": [
+        "世代の違う",
+        "せだいのちがう",
+        "of different generations"
+      ],
+      "after": [
+        [
+          "世代の",
+          "せだいの",
+          "generations"
+        ],
+        [
+          "違う",
+          "ちがう",
+          "different"
+        ]
+      ]
+    },
+    {
+      "storyId": "place-to-belong",
+      "before": [
+        "土を運びながら、",
+        "つちをはこびながら、",
+        "while carrying soil,"
+      ],
+      "after": [
+        [
+          "土を",
+          "つちを",
+          "soil"
+        ],
+        [
+          "運びながら、",
+          "はこびながら、",
+          "while carrying,"
+        ]
+      ]
+    },
+    {
+      "storyId": "place-to-belong",
+      "before": [
+        "会話が生まれた。",
+        "かいわがうまれた。",
+        "conversation arose."
+      ],
+      "after": [
+        [
+          "会話が",
+          "かいわが",
+          "conversation"
+        ],
+        [
+          "生まれた。",
+          "うまれた。",
+          "arose."
+        ]
+      ]
+    }
+  ]
+}

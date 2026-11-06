@@ -1,0 +1,7599 @@
+{
+  "note": "Bundled original texts. Chunk boundaries and English hints are authored; hiragana was dictionary-assisted and editorially reviewed. No tokenizer or network access is required at runtime.",
+  "stories": [
+    {
+      "id": "draft-n6-1",
+      "level": "N6",
+      "title": "あさの水",
+      "english": "Morning water",
+      "text": "あさです。私は水をのみます。水はつめたいです。母はおちゃをのみます。父もおちゃをのみます。テーブルの上にパンがあります。私はパンを一つたべます。おとうとは二つたべます。今日は日よう日です。学校はありません。外はいいてんきです。私とおとうとは外に出ます。白いねこがいます。ねこは小さいです。おとうとはねこを見ます。私も見ます。ねこは木の下にいます。私たちはねこに「おはよう」といいます。",
+      "characters": 192,
+      "sampleChunks": [
+        "あさです。",
+        "私は",
+        "水を",
+        "のみます。",
+        "水は",
+        "つめたいです。"
+      ],
+      "status": "editorial draft",
+      "appId": "morning-water",
+      "phrases": [
+        {
+          "text": "あさです。",
+          "reading": "あさです。",
+          "meaning": "it is morning"
+        },
+        {
+          "text": "私は",
+          "reading": "わたしは",
+          "meaning": "I"
+        },
+        {
+          "text": "水を",
+          "reading": "みずを",
+          "meaning": "water"
+        },
+        {
+          "text": "のみます。",
+          "reading": "のみます。",
+          "meaning": "drink"
+        },
+        {
+          "text": "水は",
+          "reading": "みずは",
+          "meaning": "the water"
+        },
+        {
+          "text": "つめたいです。",
+          "reading": "つめたいです。",
+          "meaning": "is cold"
+        },
+        {
+          "text": "母は",
+          "reading": "ははは",
+          "meaning": "my mother"
+        },
+        {
+          "text": "おちゃを",
+          "reading": "おちゃを",
+          "meaning": "tea"
+        },
+        {
+          "text": "のみます。",
+          "reading": "のみます。",
+          "meaning": "drinks"
+        },
+        {
+          "text": "父も",
+          "reading": "ちちも",
+          "meaning": "my father too"
+        },
+        {
+          "text": "おちゃを",
+          "reading": "おちゃを",
+          "meaning": "tea"
+        },
+        {
+          "text": "のみます。",
+          "reading": "のみます。",
+          "meaning": "drinks"
+        },
+        {
+          "text": "テーブルの",
+          "reading": "てーぶるの",
+          "meaning": "the table’s"
+        },
+        {
+          "text": "上に",
+          "reading": "うえに",
+          "meaning": "on top"
+        },
+        {
+          "text": "パンが",
+          "reading": "ぱんが",
+          "meaning": "bread"
+        },
+        {
+          "text": "あります。",
+          "reading": "あります。",
+          "meaning": "there is"
+        },
+        {
+          "text": "私は",
+          "reading": "わたしは",
+          "meaning": "I"
+        },
+        {
+          "text": "パンを",
+          "reading": "ぱんを",
+          "meaning": "bread"
+        },
+        {
+          "text": "一つ",
+          "reading": "ひとつ",
+          "meaning": "one"
+        },
+        {
+          "text": "たべます。",
+          "reading": "たべます。",
+          "meaning": "eat"
+        },
+        {
+          "text": "おとうとは",
+          "reading": "おとうとは",
+          "meaning": "my younger brother"
+        },
+        {
+          "text": "二つ",
+          "reading": "ふたつ",
+          "meaning": "two"
+        },
+        {
+          "text": "たべます。",
+          "reading": "たべます。",
+          "meaning": "eats"
+        },
+        {
+          "text": "今日は",
+          "reading": "きょうは",
+          "meaning": "today"
+        },
+        {
+          "text": "日よう日です。",
+          "reading": "にちようびです。",
+          "meaning": "is Sunday"
+        },
+        {
+          "text": "学校は",
+          "reading": "がっこうは",
+          "meaning": "school"
+        },
+        {
+          "text": "ありません。",
+          "reading": "ありません。",
+          "meaning": "there is none"
+        },
+        {
+          "text": "外は",
+          "reading": "そとは",
+          "meaning": "outside"
+        },
+        {
+          "text": "いい",
+          "reading": "いい",
+          "meaning": "good"
+        },
+        {
+          "text": "てんきです。",
+          "reading": "てんきです。",
+          "meaning": "the weather is"
+        },
+        {
+          "text": "私と",
+          "reading": "わたしと",
+          "meaning": "I and"
+        },
+        {
+          "text": "おとうとは",
+          "reading": "おとうとは",
+          "meaning": "my younger brother"
+        },
+        {
+          "text": "外に",
+          "reading": "そとに",
+          "meaning": "outside"
+        },
+        {
+          "text": "出ます。",
+          "reading": "でます。",
+          "meaning": "go out"
+        },
+        {
+          "text": "白い",
+          "reading": "しろい",
+          "meaning": "white"
+        },
+        {
+          "text": "ねこが",
+          "reading": "ねこが",
+          "meaning": "a cat"
+        },
+        {
+          "text": "います。",
+          "reading": "います。",
+          "meaning": "there is"
+        },
+        {
+          "text": "ねこは",
+          "reading": "ねこは",
+          "meaning": "the cat"
+        },
+        {
+          "text": "小さいです。",
+          "reading": "ちいさいです。",
+          "meaning": "is small"
+        },
+        {
+          "text": "おとうとは",
+          "reading": "おとうとは",
+          "meaning": "my younger brother"
+        },
+        {
+          "text": "ねこを",
+          "reading": "ねこを",
+          "meaning": "the cat"
+        },
+        {
+          "text": "見ます。",
+          "reading": "みます。",
+          "meaning": "looks at"
+        },
+        {
+          "text": "私も",
+          "reading": "わたしも",
+          "meaning": "I too"
+        },
+        {
+          "text": "見ます。",
+          "reading": "みます。",
+          "meaning": "look"
+        },
+        {
+          "text": "ねこは",
+          "reading": "ねこは",
+          "meaning": "the cat"
+        },
+        {
+          "text": "木の",
+          "reading": "きの",
+          "meaning": "the tree’s"
+        },
+        {
+          "text": "下に",
+          "reading": "したに",
+          "meaning": "underneath"
+        },
+        {
+          "text": "います。",
+          "reading": "います。",
+          "meaning": "is there"
+        },
+        {
+          "text": "私たちは",
+          "reading": "わたしたちは",
+          "meaning": "we"
+        },
+        {
+          "text": "ねこに",
+          "reading": "ねこに",
+          "meaning": "to the cat"
+        },
+        {
+          "text": "「おはよう」と",
+          "reading": "「おはよう」と",
+          "meaning": "“good morning”"
+        },
+        {
+          "text": "いいます。",
+          "reading": "いいます。",
+          "meaning": "say"
+        }
+      ]
+    },
+    {
+      "id": "draft-n6-2",
+      "level": "N6",
+      "title": "白いねこ",
+      "english": "The white cat",
+      "text": "家の前に白いねこがいます。ねこは小さいです。目は青いです。私はねこのそばにすわります。ねこは私を見ます。私は「こんにちは」といいます。ねこは私の手をみます。おとうとも外に出ます。おとうとはねこがすきです。二人でねこを見ます。ねこは木の下に行きます。そこはすずしいです。私たちも木の下に行きます。ねこはそこでねます。私たちは小さいこえではなします。今日はいい日です。",
+      "characters": 182,
+      "sampleChunks": [
+        "家の",
+        "前に",
+        "白い",
+        "ねこが",
+        "います。",
+        "ねこは",
+        "小さいです。"
+      ],
+      "status": "editorial draft",
+      "appId": "white-cat",
+      "phrases": [
+        {
+          "text": "家の",
+          "reading": "いえの",
+          "meaning": "the house’s"
+        },
+        {
+          "text": "前に",
+          "reading": "まえに",
+          "meaning": "in front"
+        },
+        {
+          "text": "白い",
+          "reading": "しろい",
+          "meaning": "white"
+        },
+        {
+          "text": "ねこが",
+          "reading": "ねこが",
+          "meaning": "a cat"
+        },
+        {
+          "text": "います。",
+          "reading": "います。",
+          "meaning": "there is"
+        },
+        {
+          "text": "ねこは",
+          "reading": "ねこは",
+          "meaning": "the cat"
+        },
+        {
+          "text": "小さいです。",
+          "reading": "ちいさいです。",
+          "meaning": "is small"
+        },
+        {
+          "text": "目は",
+          "reading": "めは",
+          "meaning": "its eyes"
+        },
+        {
+          "text": "青いです。",
+          "reading": "あおいです。",
+          "meaning": "are blue"
+        },
+        {
+          "text": "私は",
+          "reading": "わたしは",
+          "meaning": "I"
+        },
+        {
+          "text": "ねこの",
+          "reading": "ねこの",
+          "meaning": "the cat’s"
+        },
+        {
+          "text": "そばに",
+          "reading": "そばに",
+          "meaning": "beside"
+        },
+        {
+          "text": "すわります。",
+          "reading": "すわります。",
+          "meaning": "sit"
+        },
+        {
+          "text": "ねこは",
+          "reading": "ねこは",
+          "meaning": "the cat"
+        },
+        {
+          "text": "私を",
+          "reading": "わたしを",
+          "meaning": "me"
+        },
+        {
+          "text": "見ます。",
+          "reading": "みます。",
+          "meaning": "looks at"
+        },
+        {
+          "text": "私は",
+          "reading": "わたしは",
+          "meaning": "I"
+        },
+        {
+          "text": "「こんにちは」と",
+          "reading": "「こんにちは」と",
+          "meaning": "“hello”"
+        },
+        {
+          "text": "いいます。",
+          "reading": "いいます。",
+          "meaning": "say"
+        },
+        {
+          "text": "ねこは",
+          "reading": "ねこは",
+          "meaning": "the cat"
+        },
+        {
+          "text": "私の",
+          "reading": "わたしの",
+          "meaning": "my"
+        },
+        {
+          "text": "手を",
+          "reading": "てを",
+          "meaning": "hand"
+        },
+        {
+          "text": "みます。",
+          "reading": "みます。",
+          "meaning": "looks at"
+        },
+        {
+          "text": "おとうとも",
+          "reading": "おとうとも",
+          "meaning": "my younger brother too"
+        },
+        {
+          "text": "外に",
+          "reading": "そとに",
+          "meaning": "outside"
+        },
+        {
+          "text": "出ます。",
+          "reading": "でます。",
+          "meaning": "comes out"
+        },
+        {
+          "text": "おとうとは",
+          "reading": "おとうとは",
+          "meaning": "my younger brother"
+        },
+        {
+          "text": "ねこが",
+          "reading": "ねこが",
+          "meaning": "cats"
+        },
+        {
+          "text": "すきです。",
+          "reading": "すきです。",
+          "meaning": "likes"
+        },
+        {
+          "text": "二人で",
+          "reading": "ふたりで",
+          "meaning": "the two of us"
+        },
+        {
+          "text": "ねこを",
+          "reading": "ねこを",
+          "meaning": "the cat"
+        },
+        {
+          "text": "見ます。",
+          "reading": "みます。",
+          "meaning": "look at"
+        },
+        {
+          "text": "ねこは",
+          "reading": "ねこは",
+          "meaning": "the cat"
+        },
+        {
+          "text": "木の",
+          "reading": "きの",
+          "meaning": "the tree’s"
+        },
+        {
+          "text": "下に",
+          "reading": "したに",
+          "meaning": "underneath"
+        },
+        {
+          "text": "行きます。",
+          "reading": "いきます。",
+          "meaning": "goes"
+        },
+        {
+          "text": "そこは",
+          "reading": "そこは",
+          "meaning": "that place"
+        },
+        {
+          "text": "すずしいです。",
+          "reading": "すずしいです。",
+          "meaning": "is cool"
+        },
+        {
+          "text": "私たちも",
+          "reading": "わたしたちも",
+          "meaning": "we too"
+        },
+        {
+          "text": "木の",
+          "reading": "きの",
+          "meaning": "the tree’s"
+        },
+        {
+          "text": "下に",
+          "reading": "したに",
+          "meaning": "underneath"
+        },
+        {
+          "text": "行きます。",
+          "reading": "いきます。",
+          "meaning": "go"
+        },
+        {
+          "text": "ねこは",
+          "reading": "ねこは",
+          "meaning": "the cat"
+        },
+        {
+          "text": "そこで",
+          "reading": "そこで",
+          "meaning": "there"
+        },
+        {
+          "text": "ねます。",
+          "reading": "ねます。",
+          "meaning": "sleeps"
+        },
+        {
+          "text": "私たちは",
+          "reading": "わたしたちは",
+          "meaning": "we"
+        },
+        {
+          "text": "小さい",
+          "reading": "ちいさい",
+          "meaning": "quiet"
+        },
+        {
+          "text": "こえで",
+          "reading": "こえで",
+          "meaning": "in voices"
+        },
+        {
+          "text": "はなします。",
+          "reading": "はなします。",
+          "meaning": "talk"
+        },
+        {
+          "text": "今日は",
+          "reading": "きょうは",
+          "meaning": "today"
+        },
+        {
+          "text": "いい",
+          "reading": "いい",
+          "meaning": "good"
+        },
+        {
+          "text": "日です。",
+          "reading": "ひです。",
+          "meaning": "is a day"
+        }
+      ]
+    },
+    {
+      "id": "draft-n6-3",
+      "level": "N6",
+      "title": "学校へのみち",
+      "english": "The way to school",
+      "text": "私は七時におきます。パンをたべます。水をのみます。八時に家を出ます。友だちも家を出ます。友だちの家は私の家のとなりです。二人で学校に行きます。みちの右に大きい木があります。左に小さい川があります。川の水はきれいです。赤い花もあります。私たちは川を見ます。学校は川のむこうです。学校の前に先生がいます。私たちは「おはようございます」といいます。先生は私たちを見ます。",
+      "characters": 182,
+      "sampleChunks": [
+        "私は",
+        "七時に",
+        "おきます。",
+        "パンを",
+        "たべます。",
+        "水を",
+        "のみます。"
+      ],
+      "status": "editorial draft",
+      "appId": "way-to-school",
+      "phrases": [
+        {
+          "text": "私は",
+          "reading": "わたしは",
+          "meaning": "I"
+        },
+        {
+          "text": "七時に",
+          "reading": "しちじに",
+          "meaning": "at seven o’clock"
+        },
+        {
+          "text": "おきます。",
+          "reading": "おきます。",
+          "meaning": "wake up"
+        },
+        {
+          "text": "パンを",
+          "reading": "ぱんを",
+          "meaning": "bread"
+        },
+        {
+          "text": "たべます。",
+          "reading": "たべます。",
+          "meaning": "eat"
+        },
+        {
+          "text": "水を",
+          "reading": "みずを",
+          "meaning": "water"
+        },
+        {
+          "text": "のみます。",
+          "reading": "のみます。",
+          "meaning": "drink"
+        },
+        {
+          "text": "八時に",
+          "reading": "はちじに",
+          "meaning": "at eight o’clock"
+        },
+        {
+          "text": "家を",
+          "reading": "いえを",
+          "meaning": "the house"
+        },
+        {
+          "text": "出ます。",
+          "reading": "でます。",
+          "meaning": "leave"
+        },
+        {
+          "text": "友だちも",
+          "reading": "ともだちも",
+          "meaning": "my friend too"
+        },
+        {
+          "text": "家を",
+          "reading": "いえを",
+          "meaning": "the house"
+        },
+        {
+          "text": "出ます。",
+          "reading": "でます。",
+          "meaning": "leaves"
+        },
+        {
+          "text": "友だちの",
+          "reading": "ともだちの",
+          "meaning": "my friend’s"
+        },
+        {
+          "text": "家は",
+          "reading": "いえは",
+          "meaning": "house"
+        },
+        {
+          "text": "私の",
+          "reading": "わたしの",
+          "meaning": "my"
+        },
+        {
+          "text": "家の",
+          "reading": "いえの",
+          "meaning": "house’s"
+        },
+        {
+          "text": "となりです。",
+          "reading": "となりです。",
+          "meaning": "is next door"
+        },
+        {
+          "text": "二人で",
+          "reading": "ふたりで",
+          "meaning": "the two of us"
+        },
+        {
+          "text": "学校に",
+          "reading": "がっこうに",
+          "meaning": "to school"
+        },
+        {
+          "text": "行きます。",
+          "reading": "いきます。",
+          "meaning": "go"
+        },
+        {
+          "text": "みちの",
+          "reading": "みちの",
+          "meaning": "the road’s"
+        },
+        {
+          "text": "右に",
+          "reading": "みぎに",
+          "meaning": "on the right"
+        },
+        {
+          "text": "大きい",
+          "reading": "おおきい",
+          "meaning": "big"
+        },
+        {
+          "text": "木が",
+          "reading": "きが",
+          "meaning": "a tree"
+        },
+        {
+          "text": "あります。",
+          "reading": "あります。",
+          "meaning": "there is"
+        },
+        {
+          "text": "左に",
+          "reading": "ひだりに",
+          "meaning": "on the left"
+        },
+        {
+          "text": "小さい",
+          "reading": "ちいさい",
+          "meaning": "small"
+        },
+        {
+          "text": "川が",
+          "reading": "かわが",
+          "meaning": "a river"
+        },
+        {
+          "text": "あります。",
+          "reading": "あります。",
+          "meaning": "there is"
+        },
+        {
+          "text": "川の",
+          "reading": "かわの",
+          "meaning": "the river’s"
+        },
+        {
+          "text": "水は",
+          "reading": "みずは",
+          "meaning": "water"
+        },
+        {
+          "text": "きれいです。",
+          "reading": "きれいです。",
+          "meaning": "is clear"
+        },
+        {
+          "text": "赤い",
+          "reading": "あかい",
+          "meaning": "red"
+        },
+        {
+          "text": "花も",
+          "reading": "はなも",
+          "meaning": "flowers too"
+        },
+        {
+          "text": "あります。",
+          "reading": "あります。",
+          "meaning": "there are"
+        },
+        {
+          "text": "私たちは",
+          "reading": "わたしたちは",
+          "meaning": "we"
+        },
+        {
+          "text": "川を",
+          "reading": "かわを",
+          "meaning": "the river"
+        },
+        {
+          "text": "見ます。",
+          "reading": "みます。",
+          "meaning": "look at"
+        },
+        {
+          "text": "学校は",
+          "reading": "がっこうは",
+          "meaning": "the school"
+        },
+        {
+          "text": "川の",
+          "reading": "かわの",
+          "meaning": "the river’s"
+        },
+        {
+          "text": "むこうです。",
+          "reading": "むこうです。",
+          "meaning": "is on the other side"
+        },
+        {
+          "text": "学校の",
+          "reading": "がっこうの",
+          "meaning": "the school’s"
+        },
+        {
+          "text": "前に",
+          "reading": "まえに",
+          "meaning": "in front"
+        },
+        {
+          "text": "先生が",
+          "reading": "せんせいが",
+          "meaning": "a teacher"
+        },
+        {
+          "text": "います。",
+          "reading": "います。",
+          "meaning": "is there"
+        },
+        {
+          "text": "私たちは",
+          "reading": "わたしたちは",
+          "meaning": "we"
+        },
+        {
+          "text": "「おはようございます」と",
+          "reading": "「おはようございます」と",
+          "meaning": "“good morning”"
+        },
+        {
+          "text": "いいます。",
+          "reading": "いいます。",
+          "meaning": "say"
+        },
+        {
+          "text": "先生は",
+          "reading": "せんせいは",
+          "meaning": "the teacher"
+        },
+        {
+          "text": "私たちを",
+          "reading": "わたしたちを",
+          "meaning": "us"
+        },
+        {
+          "text": "見ます。",
+          "reading": "みます。",
+          "meaning": "looks at"
+        }
+      ]
+    },
+    {
+      "id": "draft-n6-4",
+      "level": "N6",
+      "title": "赤いはな",
+      "english": "The red flower",
+      "text": "今日は母のたんじょう日です。私はおとうとと店に行きます。店には花がたくさんあります。赤い花と白い花があります。母は赤い花がすきです。私は赤い花を三つかいます。おとうとは白い花を一つかいます。二人で家にかえります。母は家にいます。私たちは母に花をあげます。母は「ありがとう」といいます。母は花をテーブルの上におきます。父も花を見ます。みんなでごはんをたべます。私はとてもうれしいです。",
+      "characters": 191,
+      "sampleChunks": [
+        "今日は",
+        "母の",
+        "たんじょう日です。",
+        "私は",
+        "おとうとと",
+        "店に",
+        "行きます。"
+      ],
+      "status": "editorial draft",
+      "appId": "red-flower",
+      "phrases": [
+        {
+          "text": "今日は",
+          "reading": "きょうは",
+          "meaning": "today"
+        },
+        {
+          "text": "母の",
+          "reading": "ははの",
+          "meaning": "my mother’s"
+        },
+        {
+          "text": "たんじょう日です。",
+          "reading": "たんじょうびです。",
+          "meaning": "is a birthday"
+        },
+        {
+          "text": "私は",
+          "reading": "わたしは",
+          "meaning": "I"
+        },
+        {
+          "text": "おとうとと",
+          "reading": "おとうとと",
+          "meaning": "with my younger brother"
+        },
+        {
+          "text": "店に",
+          "reading": "みせに",
+          "meaning": "to a shop"
+        },
+        {
+          "text": "行きます。",
+          "reading": "いきます。",
+          "meaning": "go"
+        },
+        {
+          "text": "店には",
+          "reading": "みせには",
+          "meaning": "in the shop"
+        },
+        {
+          "text": "花が",
+          "reading": "はなが",
+          "meaning": "flowers"
+        },
+        {
+          "text": "たくさん",
+          "reading": "たくさん",
+          "meaning": "many"
+        },
+        {
+          "text": "あります。",
+          "reading": "あります。",
+          "meaning": "there are"
+        },
+        {
+          "text": "赤い",
+          "reading": "あかい",
+          "meaning": "red"
+        },
+        {
+          "text": "花と",
+          "reading": "はなと",
+          "meaning": "flowers and"
+        },
+        {
+          "text": "白い",
+          "reading": "しろい",
+          "meaning": "white"
+        },
+        {
+          "text": "花が",
+          "reading": "はなが",
+          "meaning": "flowers"
+        },
+        {
+          "text": "あります。",
+          "reading": "あります。",
+          "meaning": "there are"
+        },
+        {
+          "text": "母は",
+          "reading": "ははは",
+          "meaning": "my mother"
+        },
+        {
+          "text": "赤い",
+          "reading": "あかい",
+          "meaning": "red"
+        },
+        {
+          "text": "花が",
+          "reading": "はなが",
+          "meaning": "flowers"
+        },
+        {
+          "text": "すきです。",
+          "reading": "すきです。",
+          "meaning": "likes"
+        },
+        {
+          "text": "私は",
+          "reading": "わたしは",
+          "meaning": "I"
+        },
+        {
+          "text": "赤い",
+          "reading": "あかい",
+          "meaning": "red"
+        },
+        {
+          "text": "花を",
+          "reading": "はなを",
+          "meaning": "flowers"
+        },
+        {
+          "text": "三つ",
+          "reading": "みっつ",
+          "meaning": "three"
+        },
+        {
+          "text": "かいます。",
+          "reading": "かいます。",
+          "meaning": "buy"
+        },
+        {
+          "text": "おとうとは",
+          "reading": "おとうとは",
+          "meaning": "my younger brother"
+        },
+        {
+          "text": "白い",
+          "reading": "しろい",
+          "meaning": "white"
+        },
+        {
+          "text": "花を",
+          "reading": "はなを",
+          "meaning": "a flower"
+        },
+        {
+          "text": "一つ",
+          "reading": "ひとつ",
+          "meaning": "one"
+        },
+        {
+          "text": "かいます。",
+          "reading": "かいます。",
+          "meaning": "buys"
+        },
+        {
+          "text": "二人で",
+          "reading": "ふたりで",
+          "meaning": "the two of us"
+        },
+        {
+          "text": "家に",
+          "reading": "いえに",
+          "meaning": "home"
+        },
+        {
+          "text": "かえります。",
+          "reading": "かえります。",
+          "meaning": "return"
+        },
+        {
+          "text": "母は",
+          "reading": "ははは",
+          "meaning": "my mother"
+        },
+        {
+          "text": "家に",
+          "reading": "いえに",
+          "meaning": "at home"
+        },
+        {
+          "text": "います。",
+          "reading": "います。",
+          "meaning": "is"
+        },
+        {
+          "text": "私たちは",
+          "reading": "わたしたちは",
+          "meaning": "we"
+        },
+        {
+          "text": "母に",
+          "reading": "ははに",
+          "meaning": "to my mother"
+        },
+        {
+          "text": "花を",
+          "reading": "はなを",
+          "meaning": "the flowers"
+        },
+        {
+          "text": "あげます。",
+          "reading": "あげます。",
+          "meaning": "give"
+        },
+        {
+          "text": "母は",
+          "reading": "ははは",
+          "meaning": "my mother"
+        },
+        {
+          "text": "「ありがとう」と",
+          "reading": "「ありがとう」と",
+          "meaning": "“thank you”"
+        },
+        {
+          "text": "いいます。",
+          "reading": "いいます。",
+          "meaning": "says"
+        },
+        {
+          "text": "母は",
+          "reading": "ははは",
+          "meaning": "my mother"
+        },
+        {
+          "text": "花を",
+          "reading": "はなを",
+          "meaning": "the flowers"
+        },
+        {
+          "text": "テーブルの",
+          "reading": "てーぶるの",
+          "meaning": "the table’s"
+        },
+        {
+          "text": "上に",
+          "reading": "うえに",
+          "meaning": "on top"
+        },
+        {
+          "text": "おきます。",
+          "reading": "おきます。",
+          "meaning": "puts"
+        },
+        {
+          "text": "父も",
+          "reading": "ちちも",
+          "meaning": "my father too"
+        },
+        {
+          "text": "花を",
+          "reading": "はなを",
+          "meaning": "the flowers"
+        },
+        {
+          "text": "見ます。",
+          "reading": "みます。",
+          "meaning": "looks at"
+        },
+        {
+          "text": "みんなで",
+          "reading": "みんなで",
+          "meaning": "all together"
+        },
+        {
+          "text": "ごはんを",
+          "reading": "ごはんを",
+          "meaning": "a meal"
+        },
+        {
+          "text": "たべます。",
+          "reading": "たべます。",
+          "meaning": "eat"
+        },
+        {
+          "text": "私は",
+          "reading": "わたしは",
+          "meaning": "I"
+        },
+        {
+          "text": "とても",
+          "reading": "とても",
+          "meaning": "very"
+        },
+        {
+          "text": "うれしいです。",
+          "reading": "うれしいです。",
+          "meaning": "am happy"
+        }
+      ]
+    },
+    {
+      "id": "draft-n6-5",
+      "level": "N6",
+      "title": "日よう日のこうえん",
+      "english": "Sunday in the park",
+      "text": "日よう日です。私と父はこうえんに行きます。こうえんは家のちかくです。大きい木が五つあります。木の下に人がいます。子どももたくさんいます。私は父とボールであそびます。父はボールをなげます。私はボールをとります。小さい子もきます。三人であそびます。とてもたのしいです。十二時です。私はおなかがすいています。父と家にかえります。家では母がごはんをつくります。私は手をあらいます。",
+      "characters": 186,
+      "sampleChunks": [
+        "日よう日です。",
+        "私と",
+        "父は",
+        "こうえんに",
+        "行きます。",
+        "こうえんは",
+        "家の",
+        "ちかくです。"
+      ],
+      "status": "editorial draft",
+      "appId": "sunday-park",
+      "phrases": [
+        {
+          "text": "日よう日です。",
+          "reading": "にちようびです。",
+          "meaning": "it is Sunday"
+        },
+        {
+          "text": "私と",
+          "reading": "わたしと",
+          "meaning": "I and"
+        },
+        {
+          "text": "父は",
+          "reading": "ちちは",
+          "meaning": "my father"
+        },
+        {
+          "text": "こうえんに",
+          "reading": "こうえんに",
+          "meaning": "to the park"
+        },
+        {
+          "text": "行きます。",
+          "reading": "いきます。",
+          "meaning": "go"
+        },
+        {
+          "text": "こうえんは",
+          "reading": "こうえんは",
+          "meaning": "the park"
+        },
+        {
+          "text": "家の",
+          "reading": "いえの",
+          "meaning": "the house’s"
+        },
+        {
+          "text": "ちかくです。",
+          "reading": "ちかくです。",
+          "meaning": "is nearby"
+        },
+        {
+          "text": "大きい",
+          "reading": "おおきい",
+          "meaning": "big"
+        },
+        {
+          "text": "木が",
+          "reading": "きが",
+          "meaning": "trees"
+        },
+        {
+          "text": "五つ",
+          "reading": "いつつ",
+          "meaning": "five"
+        },
+        {
+          "text": "あります。",
+          "reading": "あります。",
+          "meaning": "there are"
+        },
+        {
+          "text": "木の",
+          "reading": "きの",
+          "meaning": "the trees’"
+        },
+        {
+          "text": "下に",
+          "reading": "したに",
+          "meaning": "underneath"
+        },
+        {
+          "text": "人が",
+          "reading": "ひとが",
+          "meaning": "people"
+        },
+        {
+          "text": "います。",
+          "reading": "います。",
+          "meaning": "there are"
+        },
+        {
+          "text": "子どもも",
+          "reading": "こどもも",
+          "meaning": "children too"
+        },
+        {
+          "text": "たくさん",
+          "reading": "たくさん",
+          "meaning": "many"
+        },
+        {
+          "text": "います。",
+          "reading": "います。",
+          "meaning": "there are"
+        },
+        {
+          "text": "私は",
+          "reading": "わたしは",
+          "meaning": "I"
+        },
+        {
+          "text": "父と",
+          "reading": "ちちと",
+          "meaning": "with my father"
+        },
+        {
+          "text": "ボールで",
+          "reading": "ぼーるで",
+          "meaning": "with a ball"
+        },
+        {
+          "text": "あそびます。",
+          "reading": "あそびます。",
+          "meaning": "play"
+        },
+        {
+          "text": "父は",
+          "reading": "ちちは",
+          "meaning": "my father"
+        },
+        {
+          "text": "ボールを",
+          "reading": "ぼーるを",
+          "meaning": "the ball"
+        },
+        {
+          "text": "なげます。",
+          "reading": "なげます。",
+          "meaning": "throws"
+        },
+        {
+          "text": "私は",
+          "reading": "わたしは",
+          "meaning": "I"
+        },
+        {
+          "text": "ボールを",
+          "reading": "ぼーるを",
+          "meaning": "the ball"
+        },
+        {
+          "text": "とります。",
+          "reading": "とります。",
+          "meaning": "catch"
+        },
+        {
+          "text": "小さい",
+          "reading": "ちいさい",
+          "meaning": "small"
+        },
+        {
+          "text": "子も",
+          "reading": "こも",
+          "meaning": "a child too"
+        },
+        {
+          "text": "きます。",
+          "reading": "きます。",
+          "meaning": "comes"
+        },
+        {
+          "text": "三人で",
+          "reading": "さんにんで",
+          "meaning": "the three of us"
+        },
+        {
+          "text": "あそびます。",
+          "reading": "あそびます。",
+          "meaning": "play"
+        },
+        {
+          "text": "とても",
+          "reading": "とても",
+          "meaning": "very"
+        },
+        {
+          "text": "たのしいです。",
+          "reading": "たのしいです。",
+          "meaning": "it is fun"
+        },
+        {
+          "text": "十二時です。",
+          "reading": "じゅうにじです。",
+          "meaning": "it is twelve o’clock"
+        },
+        {
+          "text": "私は",
+          "reading": "わたしは",
+          "meaning": "I"
+        },
+        {
+          "text": "おなかが",
+          "reading": "おなかが",
+          "meaning": "my stomach"
+        },
+        {
+          "text": "すいています。",
+          "reading": "すいています。",
+          "meaning": "is empty"
+        },
+        {
+          "text": "父と",
+          "reading": "ちちと",
+          "meaning": "with my father"
+        },
+        {
+          "text": "家に",
+          "reading": "いえに",
+          "meaning": "home"
+        },
+        {
+          "text": "かえります。",
+          "reading": "かえります。",
+          "meaning": "return"
+        },
+        {
+          "text": "家では",
+          "reading": "いえでは",
+          "meaning": "at home"
+        },
+        {
+          "text": "母が",
+          "reading": "ははが",
+          "meaning": "my mother"
+        },
+        {
+          "text": "ごはんを",
+          "reading": "ごはんを",
+          "meaning": "a meal"
+        },
+        {
+          "text": "つくります。",
+          "reading": "つくります。",
+          "meaning": "makes"
+        },
+        {
+          "text": "私は",
+          "reading": "わたしは",
+          "meaning": "I"
+        },
+        {
+          "text": "手を",
+          "reading": "てを",
+          "meaning": "my hands"
+        },
+        {
+          "text": "あらいます。",
+          "reading": "あらいます。",
+          "meaning": "wash"
+        }
+      ]
+    },
+    {
+      "id": "draft-n5-1",
+      "level": "N5",
+      "title": "朝のパン屋",
+      "english": "The morning bakery",
+      "text": "日曜日の朝、私は母とパン屋へ行きました。店は家から歩いて十分です。店の中にはパンがたくさんありました。私は丸いパンを二つ買いました。母は長いパンを一つ買いました。店の人は小さいパンも一つくれました。外は少し寒かったです。私たちは家に帰って、温かいお茶を飲みました。父と妹もテーブルに来ました。みんなでパンを食べました。小さいパンは妹のパンになりました。妹はとても喜びました。",
+      "characters": 187,
+      "sampleChunks": [
+        "日曜日の",
+        "朝、",
+        "私は",
+        "母と",
+        "パン屋へ",
+        "行きました。"
+      ],
+      "status": "editorial draft",
+      "appId": "morning-bakery",
+      "phrases": [
+        {
+          "text": "日曜日の",
+          "reading": "にちようびの",
+          "meaning": "Sunday’s"
+        },
+        {
+          "text": "朝、",
+          "reading": "あさ、",
+          "meaning": "morning"
+        },
+        {
+          "text": "私は",
+          "reading": "わたしは",
+          "meaning": "I"
+        },
+        {
+          "text": "母と",
+          "reading": "ははと",
+          "meaning": "with my mother"
+        },
+        {
+          "text": "パン屋へ",
+          "reading": "ぱんやへ",
+          "meaning": "to the bakery"
+        },
+        {
+          "text": "行きました。",
+          "reading": "いきました。",
+          "meaning": "went"
+        },
+        {
+          "text": "店は",
+          "reading": "みせは",
+          "meaning": "the shop"
+        },
+        {
+          "text": "家から",
+          "reading": "いえから",
+          "meaning": "from home"
+        },
+        {
+          "text": "歩いて",
+          "reading": "あるいて",
+          "meaning": "on foot"
+        },
+        {
+          "text": "十分です。",
+          "reading": "じゅっぷんです。",
+          "meaning": "is ten minutes away"
+        },
+        {
+          "text": "店の",
+          "reading": "みせの",
+          "meaning": "the shop’s"
+        },
+        {
+          "text": "中には",
+          "reading": "なかには",
+          "meaning": "inside"
+        },
+        {
+          "text": "パンが",
+          "reading": "ぱんが",
+          "meaning": "bread"
+        },
+        {
+          "text": "たくさん",
+          "reading": "たくさん",
+          "meaning": "many kinds"
+        },
+        {
+          "text": "ありました。",
+          "reading": "ありました。",
+          "meaning": "there were"
+        },
+        {
+          "text": "私は",
+          "reading": "わたしは",
+          "meaning": "I"
+        },
+        {
+          "text": "丸い",
+          "reading": "まるい",
+          "meaning": "round"
+        },
+        {
+          "text": "パンを",
+          "reading": "ぱんを",
+          "meaning": "bread rolls"
+        },
+        {
+          "text": "二つ",
+          "reading": "ふたつ",
+          "meaning": "two"
+        },
+        {
+          "text": "買いました。",
+          "reading": "かいました。",
+          "meaning": "bought"
+        },
+        {
+          "text": "母は",
+          "reading": "ははは",
+          "meaning": "my mother"
+        },
+        {
+          "text": "長い",
+          "reading": "ながい",
+          "meaning": "long"
+        },
+        {
+          "text": "パンを",
+          "reading": "ぱんを",
+          "meaning": "a loaf"
+        },
+        {
+          "text": "一つ",
+          "reading": "ひとつ",
+          "meaning": "one"
+        },
+        {
+          "text": "買いました。",
+          "reading": "かいました。",
+          "meaning": "bought"
+        },
+        {
+          "text": "店の",
+          "reading": "みせの",
+          "meaning": "the shop’s"
+        },
+        {
+          "text": "人は",
+          "reading": "ひとは",
+          "meaning": "person"
+        },
+        {
+          "text": "小さい",
+          "reading": "ちいさい",
+          "meaning": "small"
+        },
+        {
+          "text": "パンも",
+          "reading": "ぱんも",
+          "meaning": "a roll too"
+        },
+        {
+          "text": "一つ",
+          "reading": "ひとつ",
+          "meaning": "one"
+        },
+        {
+          "text": "くれました。",
+          "reading": "くれました。",
+          "meaning": "gave us"
+        },
+        {
+          "text": "外は",
+          "reading": "そとは",
+          "meaning": "outside"
+        },
+        {
+          "text": "少し",
+          "reading": "すこし",
+          "meaning": "a little"
+        },
+        {
+          "text": "寒かったです。",
+          "reading": "さむかったです。",
+          "meaning": "was cold"
+        },
+        {
+          "text": "私たちは",
+          "reading": "わたしたちは",
+          "meaning": "we"
+        },
+        {
+          "text": "家に",
+          "reading": "いえに",
+          "meaning": "home"
+        },
+        {
+          "text": "帰って、",
+          "reading": "かえって、",
+          "meaning": "returned and"
+        },
+        {
+          "text": "温かい",
+          "reading": "あたたかい",
+          "meaning": "warm"
+        },
+        {
+          "text": "お茶を",
+          "reading": "おちゃを",
+          "meaning": "tea"
+        },
+        {
+          "text": "飲みました。",
+          "reading": "のみました。",
+          "meaning": "drank"
+        },
+        {
+          "text": "父と",
+          "reading": "ちちと",
+          "meaning": "my father and"
+        },
+        {
+          "text": "妹も",
+          "reading": "いもうとも",
+          "meaning": "my younger sister too"
+        },
+        {
+          "text": "テーブルに",
+          "reading": "てーぶるに",
+          "meaning": "to the table"
+        },
+        {
+          "text": "来ました。",
+          "reading": "きました。",
+          "meaning": "came"
+        },
+        {
+          "text": "みんなで",
+          "reading": "みんなで",
+          "meaning": "all together"
+        },
+        {
+          "text": "パンを",
+          "reading": "ぱんを",
+          "meaning": "the bread"
+        },
+        {
+          "text": "食べました。",
+          "reading": "たべました。",
+          "meaning": "ate"
+        },
+        {
+          "text": "小さい",
+          "reading": "ちいさい",
+          "meaning": "small"
+        },
+        {
+          "text": "パンは",
+          "reading": "ぱんは",
+          "meaning": "the roll"
+        },
+        {
+          "text": "妹の",
+          "reading": "いもうとの",
+          "meaning": "my younger sister’s"
+        },
+        {
+          "text": "パンに",
+          "reading": "ぱんに",
+          "meaning": "roll"
+        },
+        {
+          "text": "なりました。",
+          "reading": "なりました。",
+          "meaning": "became"
+        },
+        {
+          "text": "妹は",
+          "reading": "いもうとは",
+          "meaning": "my younger sister"
+        },
+        {
+          "text": "とても",
+          "reading": "とても",
+          "meaning": "very"
+        },
+        {
+          "text": "喜びました。",
+          "reading": "よろこびました。",
+          "meaning": "was pleased"
+        }
+      ]
+    },
+    {
+      "id": "draft-n5-2",
+      "level": "N5",
+      "title": "駅で会う日",
+      "english": "Meeting at the station",
+      "text": "土曜日、私は友達と駅で会いました。十時に会いますから、九時半に家を出ました。駅の前には人がたくさんいました。友達はまだいませんでした。私は本を読んで待ちました。十分後に友達が来ました。友達は青いかばんを持っていました。私たちは近くの店で昼ご飯を食べました。それから公園に行きました。公園の花はとてもきれいでした。二人で写真を撮りました。来週もこの公園に来たいです。",
+      "characters": 182,
+      "sampleChunks": [
+        "土曜日、",
+        "私は",
+        "友達と",
+        "駅で",
+        "会いました。"
+      ],
+      "status": "editorial draft",
+      "appId": "meeting-station",
+      "phrases": [
+        {
+          "text": "土曜日、",
+          "reading": "どようび、",
+          "meaning": "on Saturday"
+        },
+        {
+          "text": "私は",
+          "reading": "わたしは",
+          "meaning": "I"
+        },
+        {
+          "text": "友達と",
+          "reading": "ともだちと",
+          "meaning": "with my friend"
+        },
+        {
+          "text": "駅で",
+          "reading": "えきで",
+          "meaning": "at the station"
+        },
+        {
+          "text": "会いました。",
+          "reading": "あいました。",
+          "meaning": "met"
+        },
+        {
+          "text": "十時に",
+          "reading": "じゅうじに",
+          "meaning": "at ten o’clock"
+        },
+        {
+          "text": "会いますから、",
+          "reading": "あいますから、",
+          "meaning": "because we would meet"
+        },
+        {
+          "text": "九時半に",
+          "reading": "くじはんに",
+          "meaning": "at half past nine"
+        },
+        {
+          "text": "家を",
+          "reading": "いえを",
+          "meaning": "home"
+        },
+        {
+          "text": "出ました。",
+          "reading": "でました。",
+          "meaning": "left"
+        },
+        {
+          "text": "駅の",
+          "reading": "えきの",
+          "meaning": "the station’s"
+        },
+        {
+          "text": "前には",
+          "reading": "まえには",
+          "meaning": "in front"
+        },
+        {
+          "text": "人が",
+          "reading": "ひとが",
+          "meaning": "people"
+        },
+        {
+          "text": "たくさん",
+          "reading": "たくさん",
+          "meaning": "many"
+        },
+        {
+          "text": "いました。",
+          "reading": "いました。",
+          "meaning": "there were"
+        },
+        {
+          "text": "友達は",
+          "reading": "ともだちは",
+          "meaning": "my friend"
+        },
+        {
+          "text": "まだ",
+          "reading": "まだ",
+          "meaning": "yet"
+        },
+        {
+          "text": "いませんでした。",
+          "reading": "いませんでした。",
+          "meaning": "was not there"
+        },
+        {
+          "text": "私は",
+          "reading": "わたしは",
+          "meaning": "I"
+        },
+        {
+          "text": "本を",
+          "reading": "ほんを",
+          "meaning": "a book"
+        },
+        {
+          "text": "読んで",
+          "reading": "よんで",
+          "meaning": "reading"
+        },
+        {
+          "text": "待ちました。",
+          "reading": "まちました。",
+          "meaning": "waited"
+        },
+        {
+          "text": "十分後に",
+          "reading": "じゅっぷんごに",
+          "meaning": "ten minutes later"
+        },
+        {
+          "text": "友達が",
+          "reading": "ともだちが",
+          "meaning": "my friend"
+        },
+        {
+          "text": "来ました。",
+          "reading": "きました。",
+          "meaning": "came"
+        },
+        {
+          "text": "友達は",
+          "reading": "ともだちは",
+          "meaning": "my friend"
+        },
+        {
+          "text": "青い",
+          "reading": "あおい",
+          "meaning": "blue"
+        },
+        {
+          "text": "かばんを",
+          "reading": "かばんを",
+          "meaning": "a bag"
+        },
+        {
+          "text": "持っていました。",
+          "reading": "もっていました。",
+          "meaning": "was carrying"
+        },
+        {
+          "text": "私たちは",
+          "reading": "わたしたちは",
+          "meaning": "we"
+        },
+        {
+          "text": "近くの",
+          "reading": "ちかくの",
+          "meaning": "nearby"
+        },
+        {
+          "text": "店で",
+          "reading": "みせで",
+          "meaning": "at a shop"
+        },
+        {
+          "text": "昼ご飯を",
+          "reading": "ひるごはんを",
+          "meaning": "lunch"
+        },
+        {
+          "text": "食べました。",
+          "reading": "たべました。",
+          "meaning": "ate"
+        },
+        {
+          "text": "それから",
+          "reading": "それから",
+          "meaning": "after that"
+        },
+        {
+          "text": "公園に",
+          "reading": "こうえんに",
+          "meaning": "to the park"
+        },
+        {
+          "text": "行きました。",
+          "reading": "いきました。",
+          "meaning": "went"
+        },
+        {
+          "text": "公園の",
+          "reading": "こうえんの",
+          "meaning": "the park’s"
+        },
+        {
+          "text": "花は",
+          "reading": "はなは",
+          "meaning": "flowers"
+        },
+        {
+          "text": "とても",
+          "reading": "とても",
+          "meaning": "very"
+        },
+        {
+          "text": "きれいでした。",
+          "reading": "きれいでした。",
+          "meaning": "were beautiful"
+        },
+        {
+          "text": "二人で",
+          "reading": "ふたりで",
+          "meaning": "the two of us"
+        },
+        {
+          "text": "写真を",
+          "reading": "しゃしんを",
+          "meaning": "photos"
+        },
+        {
+          "text": "撮りました。",
+          "reading": "とりました。",
+          "meaning": "took"
+        },
+        {
+          "text": "来週も",
+          "reading": "らいしゅうも",
+          "meaning": "next week too"
+        },
+        {
+          "text": "この",
+          "reading": "この",
+          "meaning": "this"
+        },
+        {
+          "text": "公園に",
+          "reading": "こうえんに",
+          "meaning": "to the park"
+        },
+        {
+          "text": "来たいです。",
+          "reading": "きたいです。",
+          "meaning": "want to come"
+        }
+      ]
+    },
+    {
+      "id": "draft-n5-3",
+      "level": "N5",
+      "title": "新しいノート",
+      "english": "A new notebook",
+      "text": "学校の帰りに、新しいノートを買いました。店には赤いノートと青いノートがありました。私は青いノートを買いました。家に帰って、一番上に名前を書きました。次に、今日の天気を書きました。その下に、小さい犬の絵を描きました。私は毎日このノートに日本語を書きたいです。今日は三つの言葉を書きました。母は私のノートを見て、「いいですね」と言いました。明日は何を書きますか。今から楽しみです。",
+      "characters": 188,
+      "sampleChunks": [
+        "学校の",
+        "帰りに、",
+        "新しい",
+        "ノートを",
+        "買いました。"
+      ],
+      "status": "editorial draft",
+      "appId": "new-notebook",
+      "phrases": [
+        {
+          "text": "学校の",
+          "reading": "がっこうの",
+          "meaning": "school’s"
+        },
+        {
+          "text": "帰りに、",
+          "reading": "かえりに、",
+          "meaning": "on the way home"
+        },
+        {
+          "text": "新しい",
+          "reading": "あたらしい",
+          "meaning": "new"
+        },
+        {
+          "text": "ノートを",
+          "reading": "のーとを",
+          "meaning": "a notebook"
+        },
+        {
+          "text": "買いました。",
+          "reading": "かいました。",
+          "meaning": "bought"
+        },
+        {
+          "text": "店には",
+          "reading": "みせには",
+          "meaning": "in the shop"
+        },
+        {
+          "text": "赤い",
+          "reading": "あかい",
+          "meaning": "red"
+        },
+        {
+          "text": "ノートと",
+          "reading": "のーとと",
+          "meaning": "notebooks and"
+        },
+        {
+          "text": "青い",
+          "reading": "あおい",
+          "meaning": "blue"
+        },
+        {
+          "text": "ノートが",
+          "reading": "のーとが",
+          "meaning": "notebooks"
+        },
+        {
+          "text": "ありました。",
+          "reading": "ありました。",
+          "meaning": "there were"
+        },
+        {
+          "text": "私は",
+          "reading": "わたしは",
+          "meaning": "I"
+        },
+        {
+          "text": "青い",
+          "reading": "あおい",
+          "meaning": "blue"
+        },
+        {
+          "text": "ノートを",
+          "reading": "のーとを",
+          "meaning": "a notebook"
+        },
+        {
+          "text": "買いました。",
+          "reading": "かいました。",
+          "meaning": "bought"
+        },
+        {
+          "text": "家に",
+          "reading": "いえに",
+          "meaning": "home"
+        },
+        {
+          "text": "帰って、",
+          "reading": "かえって、",
+          "meaning": "returned and"
+        },
+        {
+          "text": "一番",
+          "reading": "いちばん",
+          "meaning": "the very"
+        },
+        {
+          "text": "上に",
+          "reading": "うえに",
+          "meaning": "top"
+        },
+        {
+          "text": "名前を",
+          "reading": "なまえを",
+          "meaning": "my name"
+        },
+        {
+          "text": "書きました。",
+          "reading": "かきました。",
+          "meaning": "wrote"
+        },
+        {
+          "text": "次に、",
+          "reading": "つぎに、",
+          "meaning": "next"
+        },
+        {
+          "text": "今日の",
+          "reading": "きょうの",
+          "meaning": "today’s"
+        },
+        {
+          "text": "天気を",
+          "reading": "てんきを",
+          "meaning": "weather"
+        },
+        {
+          "text": "書きました。",
+          "reading": "かきました。",
+          "meaning": "wrote"
+        },
+        {
+          "text": "その",
+          "reading": "その",
+          "meaning": "that"
+        },
+        {
+          "text": "下に、",
+          "reading": "したに、",
+          "meaning": "below"
+        },
+        {
+          "text": "小さい",
+          "reading": "ちいさい",
+          "meaning": "small"
+        },
+        {
+          "text": "犬の",
+          "reading": "いぬの",
+          "meaning": "a dog’s"
+        },
+        {
+          "text": "絵を",
+          "reading": "えを",
+          "meaning": "a picture"
+        },
+        {
+          "text": "描きました。",
+          "reading": "かきました。",
+          "meaning": "drew"
+        },
+        {
+          "text": "私は",
+          "reading": "わたしは",
+          "meaning": "I"
+        },
+        {
+          "text": "毎日",
+          "reading": "まいにち",
+          "meaning": "every day"
+        },
+        {
+          "text": "この",
+          "reading": "この",
+          "meaning": "this"
+        },
+        {
+          "text": "ノートに",
+          "reading": "のーとに",
+          "meaning": "in the notebook"
+        },
+        {
+          "text": "日本語を",
+          "reading": "にほんごを",
+          "meaning": "Japanese"
+        },
+        {
+          "text": "書きたいです。",
+          "reading": "かきたいです。",
+          "meaning": "want to write"
+        },
+        {
+          "text": "今日は",
+          "reading": "きょうは",
+          "meaning": "today"
+        },
+        {
+          "text": "三つの",
+          "reading": "みっつの",
+          "meaning": "three"
+        },
+        {
+          "text": "言葉を",
+          "reading": "ことばを",
+          "meaning": "words"
+        },
+        {
+          "text": "書きました。",
+          "reading": "かきました。",
+          "meaning": "wrote"
+        },
+        {
+          "text": "母は",
+          "reading": "ははは",
+          "meaning": "my mother"
+        },
+        {
+          "text": "私の",
+          "reading": "わたしの",
+          "meaning": "my"
+        },
+        {
+          "text": "ノートを",
+          "reading": "のーとを",
+          "meaning": "notebook"
+        },
+        {
+          "text": "見て、",
+          "reading": "みて、",
+          "meaning": "looked at and"
+        },
+        {
+          "text": "「いいですね」と",
+          "reading": "「いいですね」と",
+          "meaning": "“that’s nice”"
+        },
+        {
+          "text": "言いました。",
+          "reading": "いいました。",
+          "meaning": "said"
+        },
+        {
+          "text": "明日は",
+          "reading": "あしたは",
+          "meaning": "tomorrow"
+        },
+        {
+          "text": "何を",
+          "reading": "なにを",
+          "meaning": "what"
+        },
+        {
+          "text": "書きますか。",
+          "reading": "かきますか。",
+          "meaning": "will I write?"
+        },
+        {
+          "text": "今から",
+          "reading": "いまから",
+          "meaning": "already"
+        },
+        {
+          "text": "楽しみです。",
+          "reading": "たのしみです。",
+          "meaning": "I look forward to it"
+        }
+      ]
+    },
+    {
+      "id": "draft-n5-4",
+      "level": "N5",
+      "title": "川の魚",
+      "english": "Fish in the river",
+      "text": "昨日は暑い日でした。私は兄と川へ行きました。川は山の近くにあります。家から自転車で三十分でした。川の水はとてもきれいでした。小さい魚がたくさんいました。兄は魚の写真を撮りました。私は木の下でお弁当を食べました。兄も来て、一緒に食べました。それから二人で川の近くを歩きました。白い鳥もいました。帰る前に、もう一度魚を見ました。魚はまだ同じ所にいました。楽しい一日でした。",
+      "characters": 184,
+      "sampleChunks": [
+        "昨日は",
+        "暑い",
+        "日でした。",
+        "私は",
+        "兄と",
+        "川へ",
+        "行きました。"
+      ],
+      "status": "editorial draft",
+      "appId": "river-fish",
+      "phrases": [
+        {
+          "text": "昨日は",
+          "reading": "きのうは",
+          "meaning": "yesterday"
+        },
+        {
+          "text": "暑い",
+          "reading": "あつい",
+          "meaning": "hot"
+        },
+        {
+          "text": "日でした。",
+          "reading": "ひでした。",
+          "meaning": "was a day"
+        },
+        {
+          "text": "私は",
+          "reading": "わたしは",
+          "meaning": "I"
+        },
+        {
+          "text": "兄と",
+          "reading": "あにと",
+          "meaning": "with my older brother"
+        },
+        {
+          "text": "川へ",
+          "reading": "かわへ",
+          "meaning": "to the river"
+        },
+        {
+          "text": "行きました。",
+          "reading": "いきました。",
+          "meaning": "went"
+        },
+        {
+          "text": "川は",
+          "reading": "かわは",
+          "meaning": "the river"
+        },
+        {
+          "text": "山の",
+          "reading": "やまの",
+          "meaning": "the mountain’s"
+        },
+        {
+          "text": "近くに",
+          "reading": "ちかくに",
+          "meaning": "nearby"
+        },
+        {
+          "text": "あります。",
+          "reading": "あります。",
+          "meaning": "is"
+        },
+        {
+          "text": "家から",
+          "reading": "いえから",
+          "meaning": "from home"
+        },
+        {
+          "text": "自転車で",
+          "reading": "じてんしゃで",
+          "meaning": "by bicycle"
+        },
+        {
+          "text": "三十分でした。",
+          "reading": "さんじゅっぷんでした。",
+          "meaning": "it was thirty minutes"
+        },
+        {
+          "text": "川の",
+          "reading": "かわの",
+          "meaning": "the river’s"
+        },
+        {
+          "text": "水は",
+          "reading": "みずは",
+          "meaning": "water"
+        },
+        {
+          "text": "とても",
+          "reading": "とても",
+          "meaning": "very"
+        },
+        {
+          "text": "きれいでした。",
+          "reading": "きれいでした。",
+          "meaning": "was clear"
+        },
+        {
+          "text": "小さい",
+          "reading": "ちいさい",
+          "meaning": "small"
+        },
+        {
+          "text": "魚が",
+          "reading": "さかなが",
+          "meaning": "fish"
+        },
+        {
+          "text": "たくさん",
+          "reading": "たくさん",
+          "meaning": "many"
+        },
+        {
+          "text": "いました。",
+          "reading": "いました。",
+          "meaning": "there were"
+        },
+        {
+          "text": "兄は",
+          "reading": "あには",
+          "meaning": "my older brother"
+        },
+        {
+          "text": "魚の",
+          "reading": "さかなの",
+          "meaning": "the fish’s"
+        },
+        {
+          "text": "写真を",
+          "reading": "しゃしんを",
+          "meaning": "photos"
+        },
+        {
+          "text": "撮りました。",
+          "reading": "とりました。",
+          "meaning": "took"
+        },
+        {
+          "text": "私は",
+          "reading": "わたしは",
+          "meaning": "I"
+        },
+        {
+          "text": "木の",
+          "reading": "きの",
+          "meaning": "the tree’s"
+        },
+        {
+          "text": "下で",
+          "reading": "したで",
+          "meaning": "underneath"
+        },
+        {
+          "text": "お弁当を",
+          "reading": "おべんとうを",
+          "meaning": "a packed lunch"
+        },
+        {
+          "text": "食べました。",
+          "reading": "たべました。",
+          "meaning": "ate"
+        },
+        {
+          "text": "兄も",
+          "reading": "あにも",
+          "meaning": "my older brother too"
+        },
+        {
+          "text": "来て、",
+          "reading": "きて、",
+          "meaning": "came and"
+        },
+        {
+          "text": "一緒に",
+          "reading": "いっしょに",
+          "meaning": "together"
+        },
+        {
+          "text": "食べました。",
+          "reading": "たべました。",
+          "meaning": "we ate"
+        },
+        {
+          "text": "それから",
+          "reading": "それから",
+          "meaning": "then"
+        },
+        {
+          "text": "二人で",
+          "reading": "ふたりで",
+          "meaning": "the two of us"
+        },
+        {
+          "text": "川の",
+          "reading": "かわの",
+          "meaning": "the river’s"
+        },
+        {
+          "text": "近くを",
+          "reading": "ちかくを",
+          "meaning": "nearby area"
+        },
+        {
+          "text": "歩きました。",
+          "reading": "あるきました。",
+          "meaning": "walked through"
+        },
+        {
+          "text": "白い",
+          "reading": "しろい",
+          "meaning": "white"
+        },
+        {
+          "text": "鳥も",
+          "reading": "とりも",
+          "meaning": "birds too"
+        },
+        {
+          "text": "いました。",
+          "reading": "いました。",
+          "meaning": "were there"
+        },
+        {
+          "text": "帰る",
+          "reading": "かえる",
+          "meaning": "return"
+        },
+        {
+          "text": "前に、",
+          "reading": "まえに、",
+          "meaning": "before"
+        },
+        {
+          "text": "もう一度",
+          "reading": "もういちど",
+          "meaning": "once more"
+        },
+        {
+          "text": "魚を",
+          "reading": "さかなを",
+          "meaning": "the fish"
+        },
+        {
+          "text": "見ました。",
+          "reading": "みました。",
+          "meaning": "looked at"
+        },
+        {
+          "text": "魚は",
+          "reading": "さかなは",
+          "meaning": "the fish"
+        },
+        {
+          "text": "まだ",
+          "reading": "まだ",
+          "meaning": "still"
+        },
+        {
+          "text": "同じ",
+          "reading": "おなじ",
+          "meaning": "same"
+        },
+        {
+          "text": "所に",
+          "reading": "ところに",
+          "meaning": "in the place"
+        },
+        {
+          "text": "いました。",
+          "reading": "いました。",
+          "meaning": "were"
+        },
+        {
+          "text": "楽しい",
+          "reading": "たのしい",
+          "meaning": "enjoyable"
+        },
+        {
+          "text": "一日でした。",
+          "reading": "いちにちでした。",
+          "meaning": "it was a day"
+        }
+      ]
+    },
+    {
+      "id": "draft-n5-5",
+      "level": "N5",
+      "title": "友達のカレー",
+      "english": "My friend’s curry",
+      "text": "金曜日の夜、友達が私の家に来ました。一緒にカレーを作りました。私は野菜を洗いました。友達は肉を小さく切りました。友達は料理が上手です。私はあまり上手ではありません。友達に聞いて、ゆっくり作りました。七時にカレーができました。少し辛かったですが、とてもおいしかったです。二人でたくさん食べました。食べた後で、お皿を洗いました。次は私が友達の家へ行きます。また一緒に料理をしたいです。",
+      "characters": 190,
+      "sampleChunks": [
+        "金曜日の",
+        "夜、",
+        "友達が",
+        "私の",
+        "家に",
+        "来ました。"
+      ],
+      "status": "editorial draft",
+      "appId": "friends-curry",
+      "phrases": [
+        {
+          "text": "金曜日の",
+          "reading": "きんようびの",
+          "meaning": "Friday’s"
+        },
+        {
+          "text": "夜、",
+          "reading": "よる、",
+          "meaning": "evening"
+        },
+        {
+          "text": "友達が",
+          "reading": "ともだちが",
+          "meaning": "my friend"
+        },
+        {
+          "text": "私の",
+          "reading": "わたしの",
+          "meaning": "my"
+        },
+        {
+          "text": "家に",
+          "reading": "いえに",
+          "meaning": "house"
+        },
+        {
+          "text": "来ました。",
+          "reading": "きました。",
+          "meaning": "came to"
+        },
+        {
+          "text": "一緒に",
+          "reading": "いっしょに",
+          "meaning": "together"
+        },
+        {
+          "text": "カレーを",
+          "reading": "かれーを",
+          "meaning": "curry"
+        },
+        {
+          "text": "作りました。",
+          "reading": "つくりました。",
+          "meaning": "we made"
+        },
+        {
+          "text": "私は",
+          "reading": "わたしは",
+          "meaning": "I"
+        },
+        {
+          "text": "野菜を",
+          "reading": "やさいを",
+          "meaning": "the vegetables"
+        },
+        {
+          "text": "洗いました。",
+          "reading": "あらいました。",
+          "meaning": "washed"
+        },
+        {
+          "text": "友達は",
+          "reading": "ともだちは",
+          "meaning": "my friend"
+        },
+        {
+          "text": "肉を",
+          "reading": "にくを",
+          "meaning": "the meat"
+        },
+        {
+          "text": "小さく",
+          "reading": "ちいさく",
+          "meaning": "into small pieces"
+        },
+        {
+          "text": "切りました。",
+          "reading": "きりました。",
+          "meaning": "cut"
+        },
+        {
+          "text": "友達は",
+          "reading": "ともだちは",
+          "meaning": "my friend"
+        },
+        {
+          "text": "料理が",
+          "reading": "りょうりが",
+          "meaning": "cooking"
+        },
+        {
+          "text": "上手です。",
+          "reading": "じょうずです。",
+          "meaning": "is good at"
+        },
+        {
+          "text": "私は",
+          "reading": "わたしは",
+          "meaning": "I"
+        },
+        {
+          "text": "あまり",
+          "reading": "あまり",
+          "meaning": "very"
+        },
+        {
+          "text": "上手ではありません。",
+          "reading": "じょうずではありません。",
+          "meaning": "am not good at it"
+        },
+        {
+          "text": "友達に",
+          "reading": "ともだちに",
+          "meaning": "my friend"
+        },
+        {
+          "text": "聞いて、",
+          "reading": "きいて、",
+          "meaning": "asked and"
+        },
+        {
+          "text": "ゆっくり",
+          "reading": "ゆっくり",
+          "meaning": "slowly"
+        },
+        {
+          "text": "作りました。",
+          "reading": "つくりました。",
+          "meaning": "made it"
+        },
+        {
+          "text": "七時に",
+          "reading": "しちじに",
+          "meaning": "at seven o’clock"
+        },
+        {
+          "text": "カレーが",
+          "reading": "かれーが",
+          "meaning": "the curry"
+        },
+        {
+          "text": "できました。",
+          "reading": "できました。",
+          "meaning": "was ready"
+        },
+        {
+          "text": "少し",
+          "reading": "すこし",
+          "meaning": "a little"
+        },
+        {
+          "text": "辛かったですが、",
+          "reading": "からかったですが、",
+          "meaning": "was spicy but"
+        },
+        {
+          "text": "とても",
+          "reading": "とても",
+          "meaning": "very"
+        },
+        {
+          "text": "おいしかったです。",
+          "reading": "おいしかったです。",
+          "meaning": "was delicious"
+        },
+        {
+          "text": "二人で",
+          "reading": "ふたりで",
+          "meaning": "the two of us"
+        },
+        {
+          "text": "たくさん",
+          "reading": "たくさん",
+          "meaning": "a lot"
+        },
+        {
+          "text": "食べました。",
+          "reading": "たべました。",
+          "meaning": "ate"
+        },
+        {
+          "text": "食べた",
+          "reading": "たべた",
+          "meaning": "ate"
+        },
+        {
+          "text": "後で、",
+          "reading": "あとで、",
+          "meaning": "after"
+        },
+        {
+          "text": "お皿を",
+          "reading": "おさらを",
+          "meaning": "the dishes"
+        },
+        {
+          "text": "洗いました。",
+          "reading": "あらいました。",
+          "meaning": "washed"
+        },
+        {
+          "text": "次は",
+          "reading": "つぎは",
+          "meaning": "next time"
+        },
+        {
+          "text": "私が",
+          "reading": "わたしが",
+          "meaning": "I"
+        },
+        {
+          "text": "友達の",
+          "reading": "ともだちの",
+          "meaning": "my friend’s"
+        },
+        {
+          "text": "家へ",
+          "reading": "いえへ",
+          "meaning": "house"
+        },
+        {
+          "text": "行きます。",
+          "reading": "いきます。",
+          "meaning": "will visit"
+        },
+        {
+          "text": "また",
+          "reading": "また",
+          "meaning": "again"
+        },
+        {
+          "text": "一緒に",
+          "reading": "いっしょに",
+          "meaning": "together"
+        },
+        {
+          "text": "料理を",
+          "reading": "りょうりを",
+          "meaning": "cooking"
+        },
+        {
+          "text": "したいです。",
+          "reading": "したいです。",
+          "meaning": "want to do"
+        }
+      ]
+    },
+    {
+      "id": "draft-n4-1",
+      "level": "N4",
+      "title": "となりの庭",
+      "english": "The garden next door",
+      "text": "引っ越してから、隣の人と話したことがありませんでした。ある朝、庭で花を植えていると、隣のおばあさんが声をかけてくれました。水は夕方にもあげたほうがいいそうです。私は花を育てるのが初めてだったので、とても助かりました。その日から、庭で会うたびに少し話すようになりました。先週、最初の花が咲きました。おばあさんに見せると、自分のことのように喜んでくれました。今度は一緒に野菜を育ててみたいです。",
+      "characters": 195,
+      "sampleChunks": [
+        "引っ越してから、",
+        "隣の",
+        "人と",
+        "話した",
+        "ことが",
+        "ありませんでした。"
+      ],
+      "status": "editorial draft",
+      "appId": "neighbor-garden",
+      "phrases": [
+        {
+          "text": "引っ越してから、",
+          "reading": "ひっこしてから、",
+          "meaning": "since moving"
+        },
+        {
+          "text": "隣の",
+          "reading": "となりの",
+          "meaning": "next-door"
+        },
+        {
+          "text": "人と",
+          "reading": "ひとと",
+          "meaning": "with the neighbor"
+        },
+        {
+          "text": "話したことが",
+          "reading": "はなしたことが",
+          "meaning": "the experience of talking"
+        },
+        {
+          "text": "ありませんでした。",
+          "reading": "ありませんでした。",
+          "meaning": "had not had"
+        },
+        {
+          "text": "ある",
+          "reading": "ある",
+          "meaning": "one"
+        },
+        {
+          "text": "朝、",
+          "reading": "あさ、",
+          "meaning": "morning"
+        },
+        {
+          "text": "庭で",
+          "reading": "にわで",
+          "meaning": "in the garden"
+        },
+        {
+          "text": "花を",
+          "reading": "はなを",
+          "meaning": "flowers"
+        },
+        {
+          "text": "植えていると、",
+          "reading": "うえていると、",
+          "meaning": "while planting"
+        },
+        {
+          "text": "隣の",
+          "reading": "となりの",
+          "meaning": "next-door"
+        },
+        {
+          "text": "おばあさんが",
+          "reading": "おばあさんが",
+          "meaning": "the elderly woman"
+        },
+        {
+          "text": "声をかけてくれました。",
+          "reading": "こえをかけてくれました。",
+          "meaning": "spoke to me"
+        },
+        {
+          "text": "水は",
+          "reading": "みずは",
+          "meaning": "water"
+        },
+        {
+          "text": "夕方にも",
+          "reading": "ゆうがたにも",
+          "meaning": "in the evening too"
+        },
+        {
+          "text": "あげたほうがいいそうです。",
+          "reading": "あげたほうがいいそうです。",
+          "meaning": "she said I should give"
+        },
+        {
+          "text": "私は",
+          "reading": "わたしは",
+          "meaning": "I"
+        },
+        {
+          "text": "花を",
+          "reading": "はなを",
+          "meaning": "flowers"
+        },
+        {
+          "text": "育てるのが",
+          "reading": "そだてるのが",
+          "meaning": "growing them"
+        },
+        {
+          "text": "初めてだったので、",
+          "reading": "はじめてだったので、",
+          "meaning": "because it was my first time"
+        },
+        {
+          "text": "とても",
+          "reading": "とても",
+          "meaning": "very"
+        },
+        {
+          "text": "助かりました。",
+          "reading": "たすかりました。",
+          "meaning": "it helped"
+        },
+        {
+          "text": "その",
+          "reading": "その",
+          "meaning": "that"
+        },
+        {
+          "text": "日から、",
+          "reading": "ひから、",
+          "meaning": "from the day"
+        },
+        {
+          "text": "庭で",
+          "reading": "にわで",
+          "meaning": "in the garden"
+        },
+        {
+          "text": "会うたびに",
+          "reading": "あうたびに",
+          "meaning": "whenever we met"
+        },
+        {
+          "text": "少し",
+          "reading": "すこし",
+          "meaning": "a little"
+        },
+        {
+          "text": "話すようになりました。",
+          "reading": "はなすようになりました。",
+          "meaning": "we began to talk"
+        },
+        {
+          "text": "先週、",
+          "reading": "せんしゅう、",
+          "meaning": "last week"
+        },
+        {
+          "text": "最初の",
+          "reading": "さいしょの",
+          "meaning": "the first"
+        },
+        {
+          "text": "花が",
+          "reading": "はなが",
+          "meaning": "flower"
+        },
+        {
+          "text": "咲きました。",
+          "reading": "さきました。",
+          "meaning": "bloomed"
+        },
+        {
+          "text": "おばあさんに",
+          "reading": "おばあさんに",
+          "meaning": "to the elderly woman"
+        },
+        {
+          "text": "見せると、",
+          "reading": "みせると、",
+          "meaning": "when I showed it"
+        },
+        {
+          "text": "自分の",
+          "reading": "じぶんの",
+          "meaning": "her own"
+        },
+        {
+          "text": "ことのように",
+          "reading": "ことのように",
+          "meaning": "as if it were her success"
+        },
+        {
+          "text": "喜んでくれました。",
+          "reading": "よろこんでくれました。",
+          "meaning": "she was happy for me"
+        },
+        {
+          "text": "今度は",
+          "reading": "こんどは",
+          "meaning": "next time"
+        },
+        {
+          "text": "一緒に",
+          "reading": "いっしょに",
+          "meaning": "together"
+        },
+        {
+          "text": "野菜を",
+          "reading": "やさいを",
+          "meaning": "vegetables"
+        },
+        {
+          "text": "育ててみたいです。",
+          "reading": "そだててみたいです。",
+          "meaning": "I want to try growing"
+        }
+      ]
+    },
+    {
+      "id": "draft-n4-2",
+      "level": "N4",
+      "title": "図書館の本",
+      "english": "The library book",
+      "text": "図書館で借りた本を、返す日までに読み終わることができませんでした。仕事が忙しくて、夜はすぐに寝てしまったからです。返しに行くと、図書館の人が、次に借りる人はいないと教えてくれました。もう一週間借りてもいいそうです。私はうれしくなって、その夜はテレビをつけずに本を読みました。最後のページまで読んだとき、外はもう明るくなっていました。少し眠かったですが、最後まで読むことができてよかったです。",
+      "characters": 195,
+      "sampleChunks": [
+        "図書館で",
+        "借りた",
+        "本を、",
+        "返す",
+        "日までに",
+        "読み終わる",
+        "ことが",
+        "できませんでした。"
+      ],
+      "status": "editorial draft",
+      "appId": "library-book",
+      "phrases": [
+        {
+          "text": "図書館で",
+          "reading": "としょかんで",
+          "meaning": "at the library"
+        },
+        {
+          "text": "借りた",
+          "reading": "かりた",
+          "meaning": "borrowed"
+        },
+        {
+          "text": "本を、",
+          "reading": "ほんを、",
+          "meaning": "the book"
+        },
+        {
+          "text": "返す",
+          "reading": "かえす",
+          "meaning": "return"
+        },
+        {
+          "text": "日までに",
+          "reading": "ひまでに",
+          "meaning": "by the day"
+        },
+        {
+          "text": "読み終わることが",
+          "reading": "よみおわることが",
+          "meaning": "finishing reading"
+        },
+        {
+          "text": "できませんでした。",
+          "reading": "できませんでした。",
+          "meaning": "could not do"
+        },
+        {
+          "text": "仕事が",
+          "reading": "しごとが",
+          "meaning": "work"
+        },
+        {
+          "text": "忙しくて、",
+          "reading": "いそがしくて、",
+          "meaning": "was busy so"
+        },
+        {
+          "text": "夜は",
+          "reading": "よるは",
+          "meaning": "at night"
+        },
+        {
+          "text": "すぐに",
+          "reading": "すぐに",
+          "meaning": "immediately"
+        },
+        {
+          "text": "寝てしまったからです。",
+          "reading": "ねてしまったからです。",
+          "meaning": "because I fell asleep"
+        },
+        {
+          "text": "返しに",
+          "reading": "かえしに",
+          "meaning": "to return it"
+        },
+        {
+          "text": "行くと、",
+          "reading": "いくと、",
+          "meaning": "when I went"
+        },
+        {
+          "text": "図書館の",
+          "reading": "としょかんの",
+          "meaning": "the library’s"
+        },
+        {
+          "text": "人が、",
+          "reading": "ひとが、",
+          "meaning": "staff member"
+        },
+        {
+          "text": "次に",
+          "reading": "つぎに",
+          "meaning": "next"
+        },
+        {
+          "text": "借りる",
+          "reading": "かりる",
+          "meaning": "borrow"
+        },
+        {
+          "text": "人は",
+          "reading": "ひとは",
+          "meaning": "a person"
+        },
+        {
+          "text": "いないと",
+          "reading": "いないと",
+          "meaning": "that there was none"
+        },
+        {
+          "text": "教えてくれました。",
+          "reading": "おしえてくれました。",
+          "meaning": "told me"
+        },
+        {
+          "text": "もう一週間",
+          "reading": "もういっしゅうかん",
+          "meaning": "one more week"
+        },
+        {
+          "text": "借りてもいいそうです。",
+          "reading": "かりてもいいそうです。",
+          "meaning": "apparently I could borrow it"
+        },
+        {
+          "text": "私は",
+          "reading": "わたしは",
+          "meaning": "I"
+        },
+        {
+          "text": "うれしくなって、",
+          "reading": "うれしくなって、",
+          "meaning": "was pleased and"
+        },
+        {
+          "text": "その",
+          "reading": "その",
+          "meaning": "that"
+        },
+        {
+          "text": "夜は",
+          "reading": "よるは",
+          "meaning": "night"
+        },
+        {
+          "text": "テレビを",
+          "reading": "てれびを",
+          "meaning": "the television"
+        },
+        {
+          "text": "つけずに",
+          "reading": "つけずに",
+          "meaning": "without turning on"
+        },
+        {
+          "text": "本を",
+          "reading": "ほんを",
+          "meaning": "the book"
+        },
+        {
+          "text": "読みました。",
+          "reading": "よみました。",
+          "meaning": "read"
+        },
+        {
+          "text": "最後の",
+          "reading": "さいごの",
+          "meaning": "the final"
+        },
+        {
+          "text": "ページまで",
+          "reading": "ぺーじまで",
+          "meaning": "to the page"
+        },
+        {
+          "text": "読んだとき、",
+          "reading": "よんだとき、",
+          "meaning": "when I had read"
+        },
+        {
+          "text": "外は",
+          "reading": "そとは",
+          "meaning": "outside"
+        },
+        {
+          "text": "もう",
+          "reading": "もう",
+          "meaning": "already"
+        },
+        {
+          "text": "明るくなっていました。",
+          "reading": "あかるくなっていました。",
+          "meaning": "had grown light"
+        },
+        {
+          "text": "少し",
+          "reading": "すこし",
+          "meaning": "a little"
+        },
+        {
+          "text": "眠かったですが、",
+          "reading": "ねむかったですが、",
+          "meaning": "was sleepy but"
+        },
+        {
+          "text": "最後まで",
+          "reading": "さいごまで",
+          "meaning": "to the end"
+        },
+        {
+          "text": "読むことが",
+          "reading": "よむことが",
+          "meaning": "reading"
+        },
+        {
+          "text": "できてよかったです。",
+          "reading": "できてよかったです。",
+          "meaning": "I was glad I could"
+        }
+      ]
+    },
+    {
+      "id": "draft-n4-3",
+      "level": "N4",
+      "title": "雨の日の約束",
+      "english": "A rainy-day promise",
+      "text": "友達と山へ行く約束をしていましたが、朝から雨が降っていました。出かけるのをやめようと思って電話すると、友達はもうお弁当を作っていました。そこで、私の家で一緒に食べることにしました。机の上にお弁当を並べて、窓から雨を見ながら食べました。友達は卵焼きの作り方も教えてくれました。山へは行けませんでしたが、いつもより長く話すことができました。晴れたらまたお弁当を持って出かけるつもりです。",
+      "characters": 191,
+      "sampleChunks": [
+        "友達と",
+        "山へ",
+        "行く",
+        "約束を",
+        "していましたが、",
+        "朝から",
+        "雨が",
+        "降っていました。"
+      ],
+      "status": "editorial draft",
+      "appId": "rainy-promise",
+      "phrases": [
+        {
+          "text": "友達と",
+          "reading": "ともだちと",
+          "meaning": "with my friend"
+        },
+        {
+          "text": "山へ",
+          "reading": "やまへ",
+          "meaning": "to the mountain"
+        },
+        {
+          "text": "行く",
+          "reading": "いく",
+          "meaning": "go"
+        },
+        {
+          "text": "約束を",
+          "reading": "やくそくを",
+          "meaning": "a promise"
+        },
+        {
+          "text": "していましたが、",
+          "reading": "していましたが、",
+          "meaning": "had made but"
+        },
+        {
+          "text": "朝から",
+          "reading": "あさから",
+          "meaning": "since morning"
+        },
+        {
+          "text": "雨が",
+          "reading": "あめが",
+          "meaning": "rain"
+        },
+        {
+          "text": "降っていました。",
+          "reading": "ふっていました。",
+          "meaning": "was falling"
+        },
+        {
+          "text": "出かけるのを",
+          "reading": "でかけるのを",
+          "meaning": "going out"
+        },
+        {
+          "text": "やめようと",
+          "reading": "やめようと",
+          "meaning": "that I would cancel"
+        },
+        {
+          "text": "思って",
+          "reading": "おもって",
+          "meaning": "thinking"
+        },
+        {
+          "text": "電話すると、",
+          "reading": "でんわすると、",
+          "meaning": "when I called"
+        },
+        {
+          "text": "友達は",
+          "reading": "ともだちは",
+          "meaning": "my friend"
+        },
+        {
+          "text": "もう",
+          "reading": "もう",
+          "meaning": "already"
+        },
+        {
+          "text": "お弁当を",
+          "reading": "おべんとうを",
+          "meaning": "a packed lunch"
+        },
+        {
+          "text": "作っていました。",
+          "reading": "つくっていました。",
+          "meaning": "had made"
+        },
+        {
+          "text": "そこで、",
+          "reading": "そこで、",
+          "meaning": "so"
+        },
+        {
+          "text": "私の",
+          "reading": "わたしの",
+          "meaning": "my"
+        },
+        {
+          "text": "家で",
+          "reading": "いえで",
+          "meaning": "at home"
+        },
+        {
+          "text": "一緒に",
+          "reading": "いっしょに",
+          "meaning": "together"
+        },
+        {
+          "text": "食べることにしました。",
+          "reading": "たべることにしました。",
+          "meaning": "we decided to eat"
+        },
+        {
+          "text": "机の",
+          "reading": "つくえの",
+          "meaning": "the table’s"
+        },
+        {
+          "text": "上に",
+          "reading": "うえに",
+          "meaning": "on top"
+        },
+        {
+          "text": "お弁当を",
+          "reading": "おべんとうを",
+          "meaning": "our lunches"
+        },
+        {
+          "text": "並べて、",
+          "reading": "ならべて、",
+          "meaning": "lined up and"
+        },
+        {
+          "text": "窓から",
+          "reading": "まどから",
+          "meaning": "through the window"
+        },
+        {
+          "text": "雨を",
+          "reading": "あめを",
+          "meaning": "the rain"
+        },
+        {
+          "text": "見ながら",
+          "reading": "みながら",
+          "meaning": "while watching"
+        },
+        {
+          "text": "食べました。",
+          "reading": "たべました。",
+          "meaning": "we ate"
+        },
+        {
+          "text": "友達は",
+          "reading": "ともだちは",
+          "meaning": "my friend"
+        },
+        {
+          "text": "卵焼きの",
+          "reading": "たまごやきの",
+          "meaning": "rolled omelet’s"
+        },
+        {
+          "text": "作り方も",
+          "reading": "つくりかたも",
+          "meaning": "how to make it too"
+        },
+        {
+          "text": "教えてくれました。",
+          "reading": "おしえてくれました。",
+          "meaning": "taught me"
+        },
+        {
+          "text": "山へは",
+          "reading": "やまへは",
+          "meaning": "to the mountain"
+        },
+        {
+          "text": "行けませんでしたが、",
+          "reading": "いけませんでしたが、",
+          "meaning": "could not go but"
+        },
+        {
+          "text": "いつもより",
+          "reading": "いつもより",
+          "meaning": "more than usual"
+        },
+        {
+          "text": "長く",
+          "reading": "ながく",
+          "meaning": "for a long time"
+        },
+        {
+          "text": "話すことが",
+          "reading": "はなすことが",
+          "meaning": "talking"
+        },
+        {
+          "text": "できました。",
+          "reading": "できました。",
+          "meaning": "we could do"
+        },
+        {
+          "text": "晴れたら",
+          "reading": "はれたら",
+          "meaning": "when it clears up"
+        },
+        {
+          "text": "また",
+          "reading": "また",
+          "meaning": "again"
+        },
+        {
+          "text": "お弁当を",
+          "reading": "おべんとうを",
+          "meaning": "packed lunches"
+        },
+        {
+          "text": "持って",
+          "reading": "もって",
+          "meaning": "taking"
+        },
+        {
+          "text": "出かけるつもりです。",
+          "reading": "でかけるつもりです。",
+          "meaning": "we intend to go out"
+        }
+      ]
+    },
+    {
+      "id": "draft-n4-4",
+      "level": "N4",
+      "title": "自転車のかぎ",
+      "english": "The bicycle key",
+      "text": "買い物が終わって自転車に乗ろうとしたら、かぎがありませんでした。かばんの中を何度も探しましたが、見つかりません。困っていると、店の人が小さい箱を持ってきました。中には、だれかが届けてくれたかぎが入っていました。私のかぎでした。野菜を選んでいるときに落としたようです。私は店の人にお礼を言いました。帰る前に、かぎをかばんの小さいポケットに入れました。これからはいつも同じ所に入れようと思います。",
+      "characters": 196,
+      "sampleChunks": [
+        "買い物が",
+        "終わって",
+        "自転車に",
+        "乗ろうとしたら、",
+        "かぎが",
+        "ありませんでした。"
+      ],
+      "status": "editorial draft",
+      "appId": "bicycle-key",
+      "phrases": [
+        {
+          "text": "買い物が",
+          "reading": "かいものが",
+          "meaning": "shopping"
+        },
+        {
+          "text": "終わって",
+          "reading": "おわって",
+          "meaning": "finished and"
+        },
+        {
+          "text": "自転車に",
+          "reading": "じてんしゃに",
+          "meaning": "on my bicycle"
+        },
+        {
+          "text": "乗ろうとしたら、",
+          "reading": "のろうとしたら、",
+          "meaning": "when I was about to ride"
+        },
+        {
+          "text": "かぎが",
+          "reading": "かぎが",
+          "meaning": "the key"
+        },
+        {
+          "text": "ありませんでした。",
+          "reading": "ありませんでした。",
+          "meaning": "was missing"
+        },
+        {
+          "text": "かばんの",
+          "reading": "かばんの",
+          "meaning": "the bag’s"
+        },
+        {
+          "text": "中を",
+          "reading": "なかを",
+          "meaning": "inside"
+        },
+        {
+          "text": "何度も",
+          "reading": "なんども",
+          "meaning": "many times"
+        },
+        {
+          "text": "探しましたが、",
+          "reading": "さがしましたが、",
+          "meaning": "searched but"
+        },
+        {
+          "text": "見つかりません。",
+          "reading": "みつかりません。",
+          "meaning": "could not find it"
+        },
+        {
+          "text": "困っていると、",
+          "reading": "こまっていると、",
+          "meaning": "while I was troubled"
+        },
+        {
+          "text": "店の",
+          "reading": "みせの",
+          "meaning": "the shop’s"
+        },
+        {
+          "text": "人が",
+          "reading": "ひとが",
+          "meaning": "staff member"
+        },
+        {
+          "text": "小さい",
+          "reading": "ちいさい",
+          "meaning": "small"
+        },
+        {
+          "text": "箱を",
+          "reading": "はこを",
+          "meaning": "a box"
+        },
+        {
+          "text": "持ってきました。",
+          "reading": "もってきました。",
+          "meaning": "brought"
+        },
+        {
+          "text": "中には、",
+          "reading": "なかには、",
+          "meaning": "inside"
+        },
+        {
+          "text": "だれかが",
+          "reading": "だれかが",
+          "meaning": "someone"
+        },
+        {
+          "text": "届けてくれた",
+          "reading": "とどけてくれた",
+          "meaning": "had handed in"
+        },
+        {
+          "text": "かぎが",
+          "reading": "かぎが",
+          "meaning": "a key"
+        },
+        {
+          "text": "入っていました。",
+          "reading": "はいっていました。",
+          "meaning": "was inside"
+        },
+        {
+          "text": "私の",
+          "reading": "わたしの",
+          "meaning": "my"
+        },
+        {
+          "text": "かぎでした。",
+          "reading": "かぎでした。",
+          "meaning": "it was the key"
+        },
+        {
+          "text": "野菜を",
+          "reading": "やさいを",
+          "meaning": "vegetables"
+        },
+        {
+          "text": "選んでいるときに",
+          "reading": "えらんでいるときに",
+          "meaning": "while choosing"
+        },
+        {
+          "text": "落としたようです。",
+          "reading": "おとしたようです。",
+          "meaning": "apparently I had dropped it"
+        },
+        {
+          "text": "私は",
+          "reading": "わたしは",
+          "meaning": "I"
+        },
+        {
+          "text": "店の",
+          "reading": "みせの",
+          "meaning": "the shop’s"
+        },
+        {
+          "text": "人に",
+          "reading": "ひとに",
+          "meaning": "staff member"
+        },
+        {
+          "text": "お礼を言いました。",
+          "reading": "おれいをいいました。",
+          "meaning": "thanked"
+        },
+        {
+          "text": "帰る",
+          "reading": "かえる",
+          "meaning": "return"
+        },
+        {
+          "text": "前に、",
+          "reading": "まえに、",
+          "meaning": "before"
+        },
+        {
+          "text": "かぎを",
+          "reading": "かぎを",
+          "meaning": "the key"
+        },
+        {
+          "text": "かばんの",
+          "reading": "かばんの",
+          "meaning": "the bag’s"
+        },
+        {
+          "text": "小さい",
+          "reading": "ちいさい",
+          "meaning": "small"
+        },
+        {
+          "text": "ポケットに",
+          "reading": "ぽけっとに",
+          "meaning": "in a pocket"
+        },
+        {
+          "text": "入れました。",
+          "reading": "いれました。",
+          "meaning": "put"
+        },
+        {
+          "text": "これからは",
+          "reading": "これからは",
+          "meaning": "from now on"
+        },
+        {
+          "text": "いつも",
+          "reading": "いつも",
+          "meaning": "always"
+        },
+        {
+          "text": "同じ",
+          "reading": "おなじ",
+          "meaning": "same"
+        },
+        {
+          "text": "所に",
+          "reading": "ところに",
+          "meaning": "in the place"
+        },
+        {
+          "text": "入れようと",
+          "reading": "いれようと",
+          "meaning": "that I will put it"
+        },
+        {
+          "text": "思います。",
+          "reading": "おもいます。",
+          "meaning": "I think"
+        }
+      ]
+    },
+    {
+      "id": "draft-n4-5",
+      "level": "N4",
+      "title": "祖父との電話",
+      "english": "A call with Grandfather",
+      "text": "祖父は一人で住んでいます。私は毎週日曜日に電話をかけるようにしています。昨日は、祖父が昔の写真を見つけたと言いました。電話では見えないので、送ってもらうことにしました。今日届いた写真には、若い祖父と小さい父が写っていました。二人とも同じ顔で笑っています。私はその写真を父に見せました。父は懐かしそうに、海へ行った日のことを話してくれました。来月は二人で祖父の家を訪ねたいと思っています。",
+      "characters": 193,
+      "sampleChunks": [
+        "祖父は",
+        "一人で",
+        "住んでいます。",
+        "私は",
+        "毎週",
+        "日曜日に",
+        "電話を",
+        "かけるようにしています。"
+      ],
+      "status": "editorial draft",
+      "appId": "grandfather-call",
+      "phrases": [
+        {
+          "text": "祖父は",
+          "reading": "そふは",
+          "meaning": "my grandfather"
+        },
+        {
+          "text": "一人で",
+          "reading": "ひとりで",
+          "meaning": "alone"
+        },
+        {
+          "text": "住んでいます。",
+          "reading": "すんでいます。",
+          "meaning": "lives"
+        },
+        {
+          "text": "私は",
+          "reading": "わたしは",
+          "meaning": "I"
+        },
+        {
+          "text": "毎週",
+          "reading": "まいしゅう",
+          "meaning": "every week"
+        },
+        {
+          "text": "日曜日に",
+          "reading": "にちようびに",
+          "meaning": "on Sunday"
+        },
+        {
+          "text": "電話を",
+          "reading": "でんわを",
+          "meaning": "a phone call"
+        },
+        {
+          "text": "かけるようにしています。",
+          "reading": "かけるようにしています。",
+          "meaning": "make a point of making"
+        },
+        {
+          "text": "昨日は、",
+          "reading": "きのうは、",
+          "meaning": "yesterday"
+        },
+        {
+          "text": "祖父が",
+          "reading": "そふが",
+          "meaning": "my grandfather"
+        },
+        {
+          "text": "昔の",
+          "reading": "むかしの",
+          "meaning": "old"
+        },
+        {
+          "text": "写真を",
+          "reading": "しゃしんを",
+          "meaning": "photos"
+        },
+        {
+          "text": "見つけたと",
+          "reading": "みつけたと",
+          "meaning": "that he had found"
+        },
+        {
+          "text": "言いました。",
+          "reading": "いいました。",
+          "meaning": "said"
+        },
+        {
+          "text": "電話では",
+          "reading": "でんわでは",
+          "meaning": "over the phone"
+        },
+        {
+          "text": "見えないので、",
+          "reading": "みえないので、",
+          "meaning": "because I could not see them"
+        },
+        {
+          "text": "送ってもらう",
+          "reading": "おくってもらう",
+          "meaning": "have them sent"
+        },
+        {
+          "text": "ことにしました。",
+          "reading": "ことにしました。",
+          "meaning": "I decided to"
+        },
+        {
+          "text": "今日",
+          "reading": "きょう",
+          "meaning": "today"
+        },
+        {
+          "text": "届いた",
+          "reading": "とどいた",
+          "meaning": "arrived"
+        },
+        {
+          "text": "写真には、",
+          "reading": "しゃしんには、",
+          "meaning": "in the photo"
+        },
+        {
+          "text": "若い",
+          "reading": "わかい",
+          "meaning": "young"
+        },
+        {
+          "text": "祖父と",
+          "reading": "そふと",
+          "meaning": "my grandfather and"
+        },
+        {
+          "text": "小さい",
+          "reading": "ちいさい",
+          "meaning": "little"
+        },
+        {
+          "text": "父が",
+          "reading": "ちちが",
+          "meaning": "my father"
+        },
+        {
+          "text": "写っていました。",
+          "reading": "うつっていました。",
+          "meaning": "were pictured"
+        },
+        {
+          "text": "二人とも",
+          "reading": "ふたりとも",
+          "meaning": "both of them"
+        },
+        {
+          "text": "同じ",
+          "reading": "おなじ",
+          "meaning": "same"
+        },
+        {
+          "text": "顔で",
+          "reading": "かおで",
+          "meaning": "with an expression"
+        },
+        {
+          "text": "笑っています。",
+          "reading": "わらっています。",
+          "meaning": "are smiling"
+        },
+        {
+          "text": "私は",
+          "reading": "わたしは",
+          "meaning": "I"
+        },
+        {
+          "text": "その",
+          "reading": "その",
+          "meaning": "that"
+        },
+        {
+          "text": "写真を",
+          "reading": "しゃしんを",
+          "meaning": "photo"
+        },
+        {
+          "text": "父に",
+          "reading": "ちちに",
+          "meaning": "to my father"
+        },
+        {
+          "text": "見せました。",
+          "reading": "みせました。",
+          "meaning": "showed"
+        },
+        {
+          "text": "父は",
+          "reading": "ちちは",
+          "meaning": "my father"
+        },
+        {
+          "text": "懐かしそうに、",
+          "reading": "なつかしそうに、",
+          "meaning": "nostalgically"
+        },
+        {
+          "text": "海へ",
+          "reading": "うみへ",
+          "meaning": "to the sea"
+        },
+        {
+          "text": "行った",
+          "reading": "いった",
+          "meaning": "went"
+        },
+        {
+          "text": "日の",
+          "reading": "ひの",
+          "meaning": "the day’s"
+        },
+        {
+          "text": "ことを",
+          "reading": "ことを",
+          "meaning": "events"
+        },
+        {
+          "text": "話してくれました。",
+          "reading": "はなしてくれました。",
+          "meaning": "told me about"
+        },
+        {
+          "text": "来月は",
+          "reading": "らいげつは",
+          "meaning": "next month"
+        },
+        {
+          "text": "二人で",
+          "reading": "ふたりで",
+          "meaning": "the two of us"
+        },
+        {
+          "text": "祖父の",
+          "reading": "そふの",
+          "meaning": "my grandfather’s"
+        },
+        {
+          "text": "家を",
+          "reading": "いえを",
+          "meaning": "house"
+        },
+        {
+          "text": "訪ねたいと",
+          "reading": "たずねたいと",
+          "meaning": "that I want to visit"
+        },
+        {
+          "text": "思っています。",
+          "reading": "おもっています。",
+          "meaning": "am thinking"
+        }
+      ]
+    },
+    {
+      "id": "draft-n3-1",
+      "level": "N3",
+      "title": "遠回りの帰り道",
+      "english": "The longer way home",
+      "text": "いつもの道が工事中だったため、駅から遠回りして帰ることになった。疲れていたので面倒に感じたが、知らない通りを歩くうちに、小さな本屋を見つけた。店先には、子どもの頃に何度も読んだ本が並んでいた。思わず手に取ると、忘れていた場面が次々に浮かんできた。私は一冊買って、近くのベンチで少しだけ読んだ。家に着く時間は遅くなった。それでも、いつもより何かを失ったような気はしなかった。",
+      "characters": 186,
+      "sampleChunks": [
+        "いつもの",
+        "道が",
+        "工事中だった",
+        "ため、",
+        "駅から",
+        "遠回りして",
+        "帰る",
+        "ことになった。"
+      ],
+      "status": "editorial draft",
+      "appId": "longer-way-home",
+      "phrases": [
+        {
+          "text": "いつもの",
+          "reading": "いつもの",
+          "meaning": "usual"
+        },
+        {
+          "text": "道が",
+          "reading": "みちが",
+          "meaning": "the road"
+        },
+        {
+          "text": "工事中だったため、",
+          "reading": "こうじちゅうだったため、",
+          "meaning": "because it was under construction"
+        },
+        {
+          "text": "駅から",
+          "reading": "えきから",
+          "meaning": "from the station"
+        },
+        {
+          "text": "遠回りして",
+          "reading": "とおまわりして",
+          "meaning": "taking a detour"
+        },
+        {
+          "text": "帰ることになった。",
+          "reading": "かえることになった。",
+          "meaning": "I had to go home"
+        },
+        {
+          "text": "疲れていたので",
+          "reading": "つかれていたので",
+          "meaning": "because I was tired"
+        },
+        {
+          "text": "面倒に",
+          "reading": "めんどうに",
+          "meaning": "bothersome"
+        },
+        {
+          "text": "感じたが、",
+          "reading": "かんじたが、",
+          "meaning": "felt but"
+        },
+        {
+          "text": "知らない",
+          "reading": "しらない",
+          "meaning": "unfamiliar"
+        },
+        {
+          "text": "通りを",
+          "reading": "とおりを",
+          "meaning": "a street"
+        },
+        {
+          "text": "歩くうちに、",
+          "reading": "あるくうちに、",
+          "meaning": "while walking"
+        },
+        {
+          "text": "小さな",
+          "reading": "ちいさな",
+          "meaning": "small"
+        },
+        {
+          "text": "本屋を",
+          "reading": "ほんやを",
+          "meaning": "a bookshop"
+        },
+        {
+          "text": "見つけた。",
+          "reading": "みつけた。",
+          "meaning": "found"
+        },
+        {
+          "text": "店先には、",
+          "reading": "みせさきには、",
+          "meaning": "in front of the shop"
+        },
+        {
+          "text": "子どもの",
+          "reading": "こどもの",
+          "meaning": "childhood"
+        },
+        {
+          "text": "頃に",
+          "reading": "ころに",
+          "meaning": "in the days"
+        },
+        {
+          "text": "何度も",
+          "reading": "なんども",
+          "meaning": "many times"
+        },
+        {
+          "text": "読んだ",
+          "reading": "よんだ",
+          "meaning": "had read"
+        },
+        {
+          "text": "本が",
+          "reading": "ほんが",
+          "meaning": "books"
+        },
+        {
+          "text": "並んでいた。",
+          "reading": "ならんでいた。",
+          "meaning": "were lined up"
+        },
+        {
+          "text": "思わず",
+          "reading": "おもわず",
+          "meaning": "without thinking"
+        },
+        {
+          "text": "手に取ると、",
+          "reading": "てにとると、",
+          "meaning": "when I picked one up"
+        },
+        {
+          "text": "忘れていた",
+          "reading": "わすれていた",
+          "meaning": "forgotten"
+        },
+        {
+          "text": "場面が",
+          "reading": "ばめんが",
+          "meaning": "scenes"
+        },
+        {
+          "text": "次々に",
+          "reading": "つぎつぎに",
+          "meaning": "one after another"
+        },
+        {
+          "text": "浮かんできた。",
+          "reading": "うかんできた。",
+          "meaning": "came to mind"
+        },
+        {
+          "text": "私は",
+          "reading": "わたしは",
+          "meaning": "I"
+        },
+        {
+          "text": "一冊",
+          "reading": "いっさつ",
+          "meaning": "one volume"
+        },
+        {
+          "text": "買って、",
+          "reading": "かって、",
+          "meaning": "bought and"
+        },
+        {
+          "text": "近くの",
+          "reading": "ちかくの",
+          "meaning": "nearby"
+        },
+        {
+          "text": "ベンチで",
+          "reading": "べんちで",
+          "meaning": "on a bench"
+        },
+        {
+          "text": "少しだけ",
+          "reading": "すこしだけ",
+          "meaning": "just a little"
+        },
+        {
+          "text": "読んだ。",
+          "reading": "よんだ。",
+          "meaning": "read"
+        },
+        {
+          "text": "家に",
+          "reading": "いえに",
+          "meaning": "home"
+        },
+        {
+          "text": "着く",
+          "reading": "つく",
+          "meaning": "arrive"
+        },
+        {
+          "text": "時間は",
+          "reading": "じかんは",
+          "meaning": "the time"
+        },
+        {
+          "text": "遅くなった。",
+          "reading": "おそくなった。",
+          "meaning": "became late"
+        },
+        {
+          "text": "それでも、",
+          "reading": "それでも、",
+          "meaning": "even so"
+        },
+        {
+          "text": "いつもより",
+          "reading": "いつもより",
+          "meaning": "than usual"
+        },
+        {
+          "text": "何かを",
+          "reading": "なにかを",
+          "meaning": "something"
+        },
+        {
+          "text": "失ったような",
+          "reading": "うしなったような",
+          "meaning": "as if I had lost"
+        },
+        {
+          "text": "気はしなかった。",
+          "reading": "きはしなかった。",
+          "meaning": "I did not feel"
+        }
+      ]
+    },
+    {
+      "id": "draft-n3-2",
+      "level": "N3",
+      "title": "声のない朝",
+      "english": "A quiet morning",
+      "text": "朝起きると、風邪で声がほとんど出なくなっていた。その日に限って、会社で新しい計画を説明する予定だった。休もうか迷ったが、資料だけでも届けることにした。同僚に事情を伝えると、代わりに説明を引き受けてくれた。私は隣に座って、必要な数字を紙に書いた。説明は思ったより順調に進んだ。帰り際、同僚は、いつも助けてもらっているからと言った。一人で全部しなくてもいいのだと、少し安心した。",
+      "characters": 187,
+      "sampleChunks": [
+        "朝",
+        "起きると、",
+        "風邪で",
+        "声が",
+        "ほとんど",
+        "出なくなっていた。"
+      ],
+      "status": "editorial draft",
+      "appId": "quiet-morning",
+      "phrases": [
+        {
+          "text": "朝",
+          "reading": "あさ",
+          "meaning": "in the morning"
+        },
+        {
+          "text": "起きると、",
+          "reading": "おきると、",
+          "meaning": "when I woke"
+        },
+        {
+          "text": "風邪で",
+          "reading": "かぜで",
+          "meaning": "because of a cold"
+        },
+        {
+          "text": "声が",
+          "reading": "こえが",
+          "meaning": "my voice"
+        },
+        {
+          "text": "ほとんど",
+          "reading": "ほとんど",
+          "meaning": "almost"
+        },
+        {
+          "text": "出なくなっていた。",
+          "reading": "でなくなっていた。",
+          "meaning": "had stopped coming out"
+        },
+        {
+          "text": "その日に限って、",
+          "reading": "そのひにかぎって、",
+          "meaning": "on that very day"
+        },
+        {
+          "text": "会社で",
+          "reading": "かいしゃで",
+          "meaning": "at work"
+        },
+        {
+          "text": "新しい",
+          "reading": "あたらしい",
+          "meaning": "new"
+        },
+        {
+          "text": "計画を",
+          "reading": "けいかくを",
+          "meaning": "a plan"
+        },
+        {
+          "text": "説明する",
+          "reading": "せつめいする",
+          "meaning": "explain"
+        },
+        {
+          "text": "予定だった。",
+          "reading": "よていだった。",
+          "meaning": "was scheduled"
+        },
+        {
+          "text": "休もうか",
+          "reading": "やすもうか",
+          "meaning": "whether to take time off"
+        },
+        {
+          "text": "迷ったが、",
+          "reading": "まよったが、",
+          "meaning": "was unsure but"
+        },
+        {
+          "text": "資料だけでも",
+          "reading": "しりょうだけでも",
+          "meaning": "at least the materials"
+        },
+        {
+          "text": "届けることにした。",
+          "reading": "とどけることにした。",
+          "meaning": "decided to deliver"
+        },
+        {
+          "text": "同僚に",
+          "reading": "どうりょうに",
+          "meaning": "to a colleague"
+        },
+        {
+          "text": "事情を",
+          "reading": "じじょうを",
+          "meaning": "the situation"
+        },
+        {
+          "text": "伝えると、",
+          "reading": "つたえると、",
+          "meaning": "when I explained"
+        },
+        {
+          "text": "代わりに",
+          "reading": "かわりに",
+          "meaning": "in my place"
+        },
+        {
+          "text": "説明を",
+          "reading": "せつめいを",
+          "meaning": "the explanation"
+        },
+        {
+          "text": "引き受けてくれた。",
+          "reading": "ひきうけてくれた。",
+          "meaning": "they took on"
+        },
+        {
+          "text": "私は",
+          "reading": "わたしは",
+          "meaning": "I"
+        },
+        {
+          "text": "隣に",
+          "reading": "となりに",
+          "meaning": "beside them"
+        },
+        {
+          "text": "座って、",
+          "reading": "すわって、",
+          "meaning": "sat and"
+        },
+        {
+          "text": "必要な",
+          "reading": "ひつような",
+          "meaning": "necessary"
+        },
+        {
+          "text": "数字を",
+          "reading": "すうじを",
+          "meaning": "figures"
+        },
+        {
+          "text": "紙に",
+          "reading": "かみに",
+          "meaning": "on paper"
+        },
+        {
+          "text": "書いた。",
+          "reading": "かいた。",
+          "meaning": "wrote"
+        },
+        {
+          "text": "説明は",
+          "reading": "せつめいは",
+          "meaning": "the explanation"
+        },
+        {
+          "text": "思ったより",
+          "reading": "おもったより",
+          "meaning": "than expected"
+        },
+        {
+          "text": "順調に",
+          "reading": "じゅんちょうに",
+          "meaning": "smoothly"
+        },
+        {
+          "text": "進んだ。",
+          "reading": "すすんだ。",
+          "meaning": "went"
+        },
+        {
+          "text": "帰り際、",
+          "reading": "かえりぎわ、",
+          "meaning": "as we were leaving"
+        },
+        {
+          "text": "同僚は、",
+          "reading": "どうりょうは、",
+          "meaning": "my colleague"
+        },
+        {
+          "text": "いつも",
+          "reading": "いつも",
+          "meaning": "always"
+        },
+        {
+          "text": "助けてもらっているからと",
+          "reading": "たすけてもらっているからと",
+          "meaning": "because I help them"
+        },
+        {
+          "text": "言った。",
+          "reading": "いった。",
+          "meaning": "said"
+        },
+        {
+          "text": "一人で",
+          "reading": "ひとりで",
+          "meaning": "alone"
+        },
+        {
+          "text": "全部",
+          "reading": "ぜんぶ",
+          "meaning": "everything"
+        },
+        {
+          "text": "しなくてもいいのだと、",
+          "reading": "しなくてもいいのだと、",
+          "meaning": "that I need not do"
+        },
+        {
+          "text": "少し",
+          "reading": "すこし",
+          "meaning": "a little"
+        },
+        {
+          "text": "安心した。",
+          "reading": "あんしんした。",
+          "meaning": "felt relieved"
+        }
+      ]
+    },
+    {
+      "id": "draft-n3-3",
+      "level": "N3",
+      "title": "小さな交換",
+      "english": "A small exchange",
+      "text": "使わなくなった物を交換する会が、近所の広場で開かれた。私は、何年も棚に置いたままの花瓶を持っていった。気に入っていたが、花を買う習慣がなく、使う機会がなかった。若い女性がその花瓶を選び、代わりに手作りの石けんをくれた。石けんには、庭で育てた花が使われているそうだ。帰って包みを開くと、部屋に優しい香りが広がった。知らない人の生活と、自分の生活が少しつながったように感じた。",
+      "characters": 186,
+      "sampleChunks": [
+        "使わなくなった",
+        "物を",
+        "交換する",
+        "会が、",
+        "近所の",
+        "広場で",
+        "開かれた。"
+      ],
+      "status": "editorial draft",
+      "appId": "small-exchange",
+      "phrases": [
+        {
+          "text": "使わなくなった",
+          "reading": "つかわなくなった",
+          "meaning": "no longer used"
+        },
+        {
+          "text": "物を",
+          "reading": "ものを",
+          "meaning": "things"
+        },
+        {
+          "text": "交換する",
+          "reading": "こうかんする",
+          "meaning": "exchange"
+        },
+        {
+          "text": "会が、",
+          "reading": "かいが、",
+          "meaning": "an event"
+        },
+        {
+          "text": "近所の",
+          "reading": "きんじょの",
+          "meaning": "local"
+        },
+        {
+          "text": "広場で",
+          "reading": "ひろばで",
+          "meaning": "in the square"
+        },
+        {
+          "text": "開かれた。",
+          "reading": "ひらかれた。",
+          "meaning": "was held"
+        },
+        {
+          "text": "私は、",
+          "reading": "わたしは、",
+          "meaning": "I"
+        },
+        {
+          "text": "何年も",
+          "reading": "なんねんも",
+          "meaning": "for years"
+        },
+        {
+          "text": "棚に",
+          "reading": "たなに",
+          "meaning": "on a shelf"
+        },
+        {
+          "text": "置いたままの",
+          "reading": "おいたままの",
+          "meaning": "left sitting"
+        },
+        {
+          "text": "花瓶を",
+          "reading": "かびんを",
+          "meaning": "a vase"
+        },
+        {
+          "text": "持っていった。",
+          "reading": "もっていった。",
+          "meaning": "took along"
+        },
+        {
+          "text": "気に入っていたが、",
+          "reading": "きにいっていたが、",
+          "meaning": "liked it but"
+        },
+        {
+          "text": "花を",
+          "reading": "はなを",
+          "meaning": "flowers"
+        },
+        {
+          "text": "買う",
+          "reading": "かう",
+          "meaning": "buy"
+        },
+        {
+          "text": "習慣がなく、",
+          "reading": "しゅうかんがなく、",
+          "meaning": "had no habit of"
+        },
+        {
+          "text": "使う",
+          "reading": "つかう",
+          "meaning": "use"
+        },
+        {
+          "text": "機会が",
+          "reading": "きかいが",
+          "meaning": "an opportunity"
+        },
+        {
+          "text": "なかった。",
+          "reading": "なかった。",
+          "meaning": "there was none"
+        },
+        {
+          "text": "若い",
+          "reading": "わかい",
+          "meaning": "young"
+        },
+        {
+          "text": "女性が",
+          "reading": "じょせいが",
+          "meaning": "a woman"
+        },
+        {
+          "text": "その",
+          "reading": "その",
+          "meaning": "that"
+        },
+        {
+          "text": "花瓶を",
+          "reading": "かびんを",
+          "meaning": "vase"
+        },
+        {
+          "text": "選び、",
+          "reading": "えらび、",
+          "meaning": "chose and"
+        },
+        {
+          "text": "代わりに",
+          "reading": "かわりに",
+          "meaning": "in return"
+        },
+        {
+          "text": "手作りの",
+          "reading": "てづくりの",
+          "meaning": "handmade"
+        },
+        {
+          "text": "石けんを",
+          "reading": "せっけんを",
+          "meaning": "soap"
+        },
+        {
+          "text": "くれた。",
+          "reading": "くれた。",
+          "meaning": "gave me"
+        },
+        {
+          "text": "石けんには、",
+          "reading": "せっけんには、",
+          "meaning": "in the soap"
+        },
+        {
+          "text": "庭で",
+          "reading": "にわで",
+          "meaning": "in her garden"
+        },
+        {
+          "text": "育てた",
+          "reading": "そだてた",
+          "meaning": "grown"
+        },
+        {
+          "text": "花が",
+          "reading": "はなが",
+          "meaning": "flowers"
+        },
+        {
+          "text": "使われているそうだ。",
+          "reading": "つかわれているそうだ。",
+          "meaning": "apparently are used"
+        },
+        {
+          "text": "帰って",
+          "reading": "かえって",
+          "meaning": "returning home"
+        },
+        {
+          "text": "包みを",
+          "reading": "つつみを",
+          "meaning": "the wrapping"
+        },
+        {
+          "text": "開くと、",
+          "reading": "ひらくと、",
+          "meaning": "when I opened"
+        },
+        {
+          "text": "部屋に",
+          "reading": "へやに",
+          "meaning": "through the room"
+        },
+        {
+          "text": "優しい",
+          "reading": "やさしい",
+          "meaning": "gentle"
+        },
+        {
+          "text": "香りが",
+          "reading": "かおりが",
+          "meaning": "a scent"
+        },
+        {
+          "text": "広がった。",
+          "reading": "ひろがった。",
+          "meaning": "spread"
+        },
+        {
+          "text": "知らない",
+          "reading": "しらない",
+          "meaning": "unfamiliar"
+        },
+        {
+          "text": "人の",
+          "reading": "ひとの",
+          "meaning": "a person’s"
+        },
+        {
+          "text": "生活と、",
+          "reading": "せいかつと、",
+          "meaning": "life and"
+        },
+        {
+          "text": "自分の",
+          "reading": "じぶんの",
+          "meaning": "my own"
+        },
+        {
+          "text": "生活が",
+          "reading": "せいかつが",
+          "meaning": "life"
+        },
+        {
+          "text": "少し",
+          "reading": "すこし",
+          "meaning": "a little"
+        },
+        {
+          "text": "つながったように",
+          "reading": "つながったように",
+          "meaning": "as though connected"
+        },
+        {
+          "text": "感じた。",
+          "reading": "かんじた。",
+          "meaning": "felt"
+        }
+      ]
+    },
+    {
+      "id": "draft-n3-4",
+      "level": "N3",
+      "title": "初めての当番",
+      "english": "My first turn",
+      "text": "町の掃除当番になり、日曜日の朝に集まることになった。参加するのは初めてで、知っている人もいなかった。少し緊張しながら行くと、同じ建物に住む人が声をかけてくれた。二人で落ち葉を集めるうちに、普段の買い物や好きな店の話になった。掃除は一時間ほどで終わったが、その後もしばらく話していた。面倒だと思っていた当番が、町を知る機会になった。次に会ったら、自分から挨拶してみようと思う。",
+      "characters": 187,
+      "sampleChunks": [
+        "町の",
+        "掃除当番に",
+        "なり、",
+        "日曜日の",
+        "朝に",
+        "集まる",
+        "ことになった。"
+      ],
+      "status": "editorial draft",
+      "appId": "first-duty",
+      "phrases": [
+        {
+          "text": "町の",
+          "reading": "まちの",
+          "meaning": "the town’s"
+        },
+        {
+          "text": "掃除当番に",
+          "reading": "そうじとうばんに",
+          "meaning": "cleaning duty"
+        },
+        {
+          "text": "なり、",
+          "reading": "なり、",
+          "meaning": "was assigned and"
+        },
+        {
+          "text": "日曜日の",
+          "reading": "にちようびの",
+          "meaning": "Sunday’s"
+        },
+        {
+          "text": "朝に",
+          "reading": "あさに",
+          "meaning": "in the morning"
+        },
+        {
+          "text": "集まることになった。",
+          "reading": "あつまることになった。",
+          "meaning": "we were to gather"
+        },
+        {
+          "text": "参加するのは",
+          "reading": "さんかするのは",
+          "meaning": "participating"
+        },
+        {
+          "text": "初めてで、",
+          "reading": "はじめてで、",
+          "meaning": "was my first time and"
+        },
+        {
+          "text": "知っている",
+          "reading": "しっている",
+          "meaning": "familiar"
+        },
+        {
+          "text": "人も",
+          "reading": "ひとも",
+          "meaning": "people"
+        },
+        {
+          "text": "いなかった。",
+          "reading": "いなかった。",
+          "meaning": "there were none"
+        },
+        {
+          "text": "少し",
+          "reading": "すこし",
+          "meaning": "a little"
+        },
+        {
+          "text": "緊張しながら",
+          "reading": "きんちょうしながら",
+          "meaning": "feeling nervous"
+        },
+        {
+          "text": "行くと、",
+          "reading": "いくと、",
+          "meaning": "when I went"
+        },
+        {
+          "text": "同じ",
+          "reading": "おなじ",
+          "meaning": "same"
+        },
+        {
+          "text": "建物に",
+          "reading": "たてものに",
+          "meaning": "in the building"
+        },
+        {
+          "text": "住む",
+          "reading": "すむ",
+          "meaning": "living"
+        },
+        {
+          "text": "人が",
+          "reading": "ひとが",
+          "meaning": "a person"
+        },
+        {
+          "text": "声をかけてくれた。",
+          "reading": "こえをかけてくれた。",
+          "meaning": "spoke to me"
+        },
+        {
+          "text": "二人で",
+          "reading": "ふたりで",
+          "meaning": "the two of us"
+        },
+        {
+          "text": "落ち葉を",
+          "reading": "おちばを",
+          "meaning": "fallen leaves"
+        },
+        {
+          "text": "集めるうちに、",
+          "reading": "あつめるうちに、",
+          "meaning": "while gathering"
+        },
+        {
+          "text": "普段の",
+          "reading": "ふだんの",
+          "meaning": "everyday"
+        },
+        {
+          "text": "買い物や",
+          "reading": "かいものや",
+          "meaning": "shopping and"
+        },
+        {
+          "text": "好きな",
+          "reading": "すきな",
+          "meaning": "favorite"
+        },
+        {
+          "text": "店の",
+          "reading": "みせの",
+          "meaning": "shops’"
+        },
+        {
+          "text": "話になった。",
+          "reading": "はなしになった。",
+          "meaning": "became our topic"
+        },
+        {
+          "text": "掃除は",
+          "reading": "そうじは",
+          "meaning": "the cleanup"
+        },
+        {
+          "text": "一時間ほどで",
+          "reading": "いちじかんほどで",
+          "meaning": "in about an hour"
+        },
+        {
+          "text": "終わったが、",
+          "reading": "おわったが、",
+          "meaning": "finished but"
+        },
+        {
+          "text": "その後も",
+          "reading": "そのあとも",
+          "meaning": "afterwards too"
+        },
+        {
+          "text": "しばらく",
+          "reading": "しばらく",
+          "meaning": "for a while"
+        },
+        {
+          "text": "話していた。",
+          "reading": "はなしていた。",
+          "meaning": "we kept talking"
+        },
+        {
+          "text": "面倒だと",
+          "reading": "めんどうだと",
+          "meaning": "that it was bothersome"
+        },
+        {
+          "text": "思っていた",
+          "reading": "おもっていた",
+          "meaning": "had thought"
+        },
+        {
+          "text": "当番が、",
+          "reading": "とうばんが、",
+          "meaning": "the duty"
+        },
+        {
+          "text": "町を",
+          "reading": "まちを",
+          "meaning": "the town"
+        },
+        {
+          "text": "知る",
+          "reading": "しる",
+          "meaning": "get to know"
+        },
+        {
+          "text": "機会になった。",
+          "reading": "きかいになった。",
+          "meaning": "became an opportunity"
+        },
+        {
+          "text": "次に",
+          "reading": "つぎに",
+          "meaning": "next time"
+        },
+        {
+          "text": "会ったら、",
+          "reading": "あったら、",
+          "meaning": "when we meet"
+        },
+        {
+          "text": "自分から",
+          "reading": "じぶんから",
+          "meaning": "on my own initiative"
+        },
+        {
+          "text": "挨拶してみようと",
+          "reading": "あいさつしてみようと",
+          "meaning": "that I will try greeting them"
+        },
+        {
+          "text": "思う。",
+          "reading": "おもう。",
+          "meaning": "I think"
+        }
+      ]
+    },
+    {
+      "id": "draft-n3-5",
+      "level": "N3",
+      "title": "窓辺のラジオ",
+      "english": "The radio by the window",
+      "text": "料理をしながら、古いラジオをつけるようになった。画面を見なくていいので、手を止めずに聞くことができる。ある夜、番組で紹介された手紙が気になった。遠くに住む友人に、長い間連絡できずにいる人の話だった。私にも、返事をしないままの友人がいた。料理ができた後、短いメッセージを送ってみた。数分後に返事が届き、週末に電話する約束をした。何気なく聞いていた声が、私の背中を押してくれた。",
+      "characters": 187,
+      "sampleChunks": [
+        "料理を",
+        "しながら、",
+        "古い",
+        "ラジオを",
+        "つけるようになった。"
+      ],
+      "status": "editorial draft",
+      "appId": "window-radio",
+      "phrases": [
+        {
+          "text": "料理を",
+          "reading": "りょうりを",
+          "meaning": "cooking"
+        },
+        {
+          "text": "しながら、",
+          "reading": "しながら、",
+          "meaning": "while doing"
+        },
+        {
+          "text": "古い",
+          "reading": "ふるい",
+          "meaning": "old"
+        },
+        {
+          "text": "ラジオを",
+          "reading": "らじおを",
+          "meaning": "a radio"
+        },
+        {
+          "text": "つけるようになった。",
+          "reading": "つけるようになった。",
+          "meaning": "I began turning on"
+        },
+        {
+          "text": "画面を",
+          "reading": "がめんを",
+          "meaning": "a screen"
+        },
+        {
+          "text": "見なくていいので、",
+          "reading": "みなくていいので、",
+          "meaning": "because I need not look at"
+        },
+        {
+          "text": "手を",
+          "reading": "てを",
+          "meaning": "my hands"
+        },
+        {
+          "text": "止めずに",
+          "reading": "とめずに",
+          "meaning": "without stopping"
+        },
+        {
+          "text": "聞くことができる。",
+          "reading": "きくことができる。",
+          "meaning": "I can listen"
+        },
+        {
+          "text": "ある",
+          "reading": "ある",
+          "meaning": "one"
+        },
+        {
+          "text": "夜、",
+          "reading": "よる、",
+          "meaning": "evening"
+        },
+        {
+          "text": "番組で",
+          "reading": "ばんぐみで",
+          "meaning": "on the program"
+        },
+        {
+          "text": "紹介された",
+          "reading": "しょうかいされた",
+          "meaning": "introduced"
+        },
+        {
+          "text": "手紙が",
+          "reading": "てがみが",
+          "meaning": "a letter"
+        },
+        {
+          "text": "気になった。",
+          "reading": "きになった。",
+          "meaning": "caught my attention"
+        },
+        {
+          "text": "遠くに",
+          "reading": "とおくに",
+          "meaning": "far away"
+        },
+        {
+          "text": "住む",
+          "reading": "すむ",
+          "meaning": "living"
+        },
+        {
+          "text": "友人に、",
+          "reading": "ゆうじんに、",
+          "meaning": "to a friend"
+        },
+        {
+          "text": "長い間",
+          "reading": "ながいあいだ",
+          "meaning": "for a long time"
+        },
+        {
+          "text": "連絡できずにいる",
+          "reading": "れんらくできずにいる",
+          "meaning": "unable to get in touch"
+        },
+        {
+          "text": "人の",
+          "reading": "ひとの",
+          "meaning": "a person’s"
+        },
+        {
+          "text": "話だった。",
+          "reading": "はなしだった。",
+          "meaning": "it was the story"
+        },
+        {
+          "text": "私にも、",
+          "reading": "わたしにも、",
+          "meaning": "I too had"
+        },
+        {
+          "text": "返事を",
+          "reading": "へんじを",
+          "meaning": "a reply"
+        },
+        {
+          "text": "しないままの",
+          "reading": "しないままの",
+          "meaning": "left without giving"
+        },
+        {
+          "text": "友人が",
+          "reading": "ゆうじんが",
+          "meaning": "a friend"
+        },
+        {
+          "text": "いた。",
+          "reading": "いた。",
+          "meaning": "there was"
+        },
+        {
+          "text": "料理が",
+          "reading": "りょうりが",
+          "meaning": "the cooking"
+        },
+        {
+          "text": "できた",
+          "reading": "できた",
+          "meaning": "was done"
+        },
+        {
+          "text": "後、",
+          "reading": "あと、",
+          "meaning": "after"
+        },
+        {
+          "text": "短い",
+          "reading": "みじかい",
+          "meaning": "short"
+        },
+        {
+          "text": "メッセージを",
+          "reading": "めっせーじを",
+          "meaning": "a message"
+        },
+        {
+          "text": "送ってみた。",
+          "reading": "おくってみた。",
+          "meaning": "tried sending"
+        },
+        {
+          "text": "数分後に",
+          "reading": "すうふんごに",
+          "meaning": "a few minutes later"
+        },
+        {
+          "text": "返事が",
+          "reading": "へんじが",
+          "meaning": "a reply"
+        },
+        {
+          "text": "届き、",
+          "reading": "とどき、",
+          "meaning": "arrived and"
+        },
+        {
+          "text": "週末に",
+          "reading": "しゅうまつに",
+          "meaning": "on the weekend"
+        },
+        {
+          "text": "電話する",
+          "reading": "でんわする",
+          "meaning": "call"
+        },
+        {
+          "text": "約束をした。",
+          "reading": "やくそくをした。",
+          "meaning": "we made a promise"
+        },
+        {
+          "text": "何気なく",
+          "reading": "なにげなく",
+          "meaning": "casually"
+        },
+        {
+          "text": "聞いていた",
+          "reading": "きいていた",
+          "meaning": "had been listening to"
+        },
+        {
+          "text": "声が、",
+          "reading": "こえが、",
+          "meaning": "the voice"
+        },
+        {
+          "text": "私の",
+          "reading": "わたしの",
+          "meaning": "my"
+        },
+        {
+          "text": "背中を押してくれた。",
+          "reading": "せなかをおしてくれた。",
+          "meaning": "gave me a nudge"
+        }
+      ]
+    },
+    {
+      "id": "draft-n2-1",
+      "level": "N2",
+      "title": "閉店前の明かり",
+      "english": "The light before closing",
+      "text": "商店街の写真館が、今月限りで店を閉めることになった。最後に家族写真を撮ってもらおうと訪れると、入口には昔の町の写真が飾られていた。店主によれば、建物だけでなく、そこに暮らす人の表情を残したかったという。私は写真を眺めるうちに、店を失うことは、町が記憶の置き場所を一つ失うことでもあると気づいた。撮影後、店主は照れたように笑った。その姿も残したくて、今度は私がカメラを向けた。",
+      "characters": 187,
+      "sampleChunks": [
+        "商店街の",
+        "写真館が、",
+        "今月限りで",
+        "店を",
+        "閉める",
+        "ことになった。"
+      ],
+      "status": "editorial draft",
+      "appId": "closing-photo-studio",
+      "phrases": [
+        {
+          "text": "商店街の",
+          "reading": "しょうてんがいの",
+          "meaning": "the shopping street’s"
+        },
+        {
+          "text": "写真館が、",
+          "reading": "しゃしんかんが、",
+          "meaning": "photo studio"
+        },
+        {
+          "text": "今月限りで",
+          "reading": "こんげつかぎりで",
+          "meaning": "at the end of this month"
+        },
+        {
+          "text": "店を",
+          "reading": "みせを",
+          "meaning": "the shop"
+        },
+        {
+          "text": "閉めることになった。",
+          "reading": "しめることになった。",
+          "meaning": "was to close"
+        },
+        {
+          "text": "最後に",
+          "reading": "さいごに",
+          "meaning": "one last time"
+        },
+        {
+          "text": "家族写真を",
+          "reading": "かぞくしゃしんを",
+          "meaning": "a family portrait"
+        },
+        {
+          "text": "撮ってもらおうと",
+          "reading": "とってもらおうと",
+          "meaning": "to have taken"
+        },
+        {
+          "text": "訪れると、",
+          "reading": "おとずれると、",
+          "meaning": "when I visited"
+        },
+        {
+          "text": "入口には",
+          "reading": "いりぐちには",
+          "meaning": "at the entrance"
+        },
+        {
+          "text": "昔の",
+          "reading": "むかしの",
+          "meaning": "old"
+        },
+        {
+          "text": "町の",
+          "reading": "まちの",
+          "meaning": "the town’s"
+        },
+        {
+          "text": "写真が",
+          "reading": "しゃしんが",
+          "meaning": "photos"
+        },
+        {
+          "text": "飾られていた。",
+          "reading": "かざられていた。",
+          "meaning": "were displayed"
+        },
+        {
+          "text": "店主によれば、",
+          "reading": "てんしゅによれば、",
+          "meaning": "according to the owner"
+        },
+        {
+          "text": "建物だけでなく、",
+          "reading": "たてものだけでなく、",
+          "meaning": "not only buildings"
+        },
+        {
+          "text": "そこに",
+          "reading": "そこに",
+          "meaning": "there"
+        },
+        {
+          "text": "暮らす",
+          "reading": "くらす",
+          "meaning": "living"
+        },
+        {
+          "text": "人の",
+          "reading": "ひとの",
+          "meaning": "people’s"
+        },
+        {
+          "text": "表情を",
+          "reading": "ひょうじょうを",
+          "meaning": "expressions"
+        },
+        {
+          "text": "残したかったという。",
+          "reading": "のこしたかったという。",
+          "meaning": "he said he wanted to preserve"
+        },
+        {
+          "text": "私は",
+          "reading": "わたしは",
+          "meaning": "I"
+        },
+        {
+          "text": "写真を",
+          "reading": "しゃしんを",
+          "meaning": "the photos"
+        },
+        {
+          "text": "眺めるうちに、",
+          "reading": "ながめるうちに、",
+          "meaning": "while looking at"
+        },
+        {
+          "text": "店を",
+          "reading": "みせを",
+          "meaning": "the shop"
+        },
+        {
+          "text": "失うことは、",
+          "reading": "うしなうことは、",
+          "meaning": "losing it"
+        },
+        {
+          "text": "町が",
+          "reading": "まちが",
+          "meaning": "the town"
+        },
+        {
+          "text": "記憶の",
+          "reading": "きおくの",
+          "meaning": "memory’s"
+        },
+        {
+          "text": "置き場所を",
+          "reading": "おきばしょを",
+          "meaning": "a place to keep it"
+        },
+        {
+          "text": "一つ",
+          "reading": "ひとつ",
+          "meaning": "one"
+        },
+        {
+          "text": "失うことでもあると",
+          "reading": "うしなうことでもあると",
+          "meaning": "that it also means losing"
+        },
+        {
+          "text": "気づいた。",
+          "reading": "きづいた。",
+          "meaning": "realized"
+        },
+        {
+          "text": "撮影後、",
+          "reading": "さつえいご、",
+          "meaning": "after the photo session"
+        },
+        {
+          "text": "店主は",
+          "reading": "てんしゅは",
+          "meaning": "the owner"
+        },
+        {
+          "text": "照れたように",
+          "reading": "てれたように",
+          "meaning": "bashfully"
+        },
+        {
+          "text": "笑った。",
+          "reading": "わらった。",
+          "meaning": "smiled"
+        },
+        {
+          "text": "その",
+          "reading": "その",
+          "meaning": "that"
+        },
+        {
+          "text": "姿も",
+          "reading": "すがたも",
+          "meaning": "appearance too"
+        },
+        {
+          "text": "残したくて、",
+          "reading": "のこしたくて、",
+          "meaning": "wanting to preserve"
+        },
+        {
+          "text": "今度は",
+          "reading": "こんどは",
+          "meaning": "this time"
+        },
+        {
+          "text": "私が",
+          "reading": "わたしが",
+          "meaning": "I"
+        },
+        {
+          "text": "カメラを",
+          "reading": "かめらを",
+          "meaning": "the camera"
+        },
+        {
+          "text": "向けた。",
+          "reading": "むけた。",
+          "meaning": "pointed"
+        }
+      ]
+    },
+    {
+      "id": "draft-n2-2",
+      "level": "N2",
+      "title": "空席の理由",
+      "english": "The empty seat",
+      "text": "毎朝同じバスに乗る男性を、しばらく見かけなくなった。名前も知らず、挨拶さえ交わしたことがない。それなのに、いつもの席が空いていると落ち着かなかった。数週間後、男性は杖をついて乗ってきた。迷った末に声をかけると、足をけがしていたのだと教えてくれた。気にかけてもらっていたとは思わなかった、と男性は笑った。無関心だと思っていた毎日の中にも、まだ言葉になっていないつながりがあるのかもしれない。",
+      "characters": 194,
+      "sampleChunks": [
+        "毎朝",
+        "同じ",
+        "バスに",
+        "乗る",
+        "男性を、",
+        "しばらく",
+        "見かけなくなった。"
+      ],
+      "status": "editorial draft",
+      "appId": "empty-seat",
+      "phrases": [
+        {
+          "text": "毎朝",
+          "reading": "まいあさ",
+          "meaning": "every morning"
+        },
+        {
+          "text": "同じ",
+          "reading": "おなじ",
+          "meaning": "same"
+        },
+        {
+          "text": "バスに",
+          "reading": "ばすに",
+          "meaning": "on the bus"
+        },
+        {
+          "text": "乗る",
+          "reading": "のる",
+          "meaning": "riding"
+        },
+        {
+          "text": "男性を、",
+          "reading": "だんせいを、",
+          "meaning": "a man"
+        },
+        {
+          "text": "しばらく",
+          "reading": "しばらく",
+          "meaning": "for a while"
+        },
+        {
+          "text": "見かけなくなった。",
+          "reading": "みかけなくなった。",
+          "meaning": "had stopped seeing"
+        },
+        {
+          "text": "名前も",
+          "reading": "なまえも",
+          "meaning": "even his name"
+        },
+        {
+          "text": "知らず、",
+          "reading": "しらず、",
+          "meaning": "not knowing"
+        },
+        {
+          "text": "挨拶さえ",
+          "reading": "あいさつさえ",
+          "meaning": "even greetings"
+        },
+        {
+          "text": "交わしたことがない。",
+          "reading": "かわしたことがない。",
+          "meaning": "had never exchanged"
+        },
+        {
+          "text": "それなのに、",
+          "reading": "それなのに、",
+          "meaning": "and yet"
+        },
+        {
+          "text": "いつもの",
+          "reading": "いつもの",
+          "meaning": "usual"
+        },
+        {
+          "text": "席が",
+          "reading": "せきが",
+          "meaning": "the seat"
+        },
+        {
+          "text": "空いていると",
+          "reading": "あいていると",
+          "meaning": "when empty"
+        },
+        {
+          "text": "落ち着かなかった。",
+          "reading": "おちつかなかった。",
+          "meaning": "I felt uneasy"
+        },
+        {
+          "text": "数週間後、",
+          "reading": "すうしゅうかんご、",
+          "meaning": "a few weeks later"
+        },
+        {
+          "text": "男性は",
+          "reading": "だんせいは",
+          "meaning": "the man"
+        },
+        {
+          "text": "杖をついて",
+          "reading": "つえをついて",
+          "meaning": "using a walking stick"
+        },
+        {
+          "text": "乗ってきた。",
+          "reading": "のってきた。",
+          "meaning": "boarded"
+        },
+        {
+          "text": "迷った末に",
+          "reading": "まよったすえに",
+          "meaning": "after hesitating"
+        },
+        {
+          "text": "声をかけると、",
+          "reading": "こえをかけると、",
+          "meaning": "when I spoke to him"
+        },
+        {
+          "text": "足を",
+          "reading": "あしを",
+          "meaning": "his leg"
+        },
+        {
+          "text": "けがしていたのだと",
+          "reading": "けがしていたのだと",
+          "meaning": "that he had injured"
+        },
+        {
+          "text": "教えてくれた。",
+          "reading": "おしえてくれた。",
+          "meaning": "told me"
+        },
+        {
+          "text": "気にかけてもらっていたとは",
+          "reading": "きにかけてもらっていたとは",
+          "meaning": "that someone had cared about me"
+        },
+        {
+          "text": "思わなかった、と",
+          "reading": "おもわなかった、と",
+          "meaning": "I had not thought, he said"
+        },
+        {
+          "text": "男性は",
+          "reading": "だんせいは",
+          "meaning": "the man"
+        },
+        {
+          "text": "笑った。",
+          "reading": "わらった。",
+          "meaning": "smiled"
+        },
+        {
+          "text": "無関心だと",
+          "reading": "むかんしんだと",
+          "meaning": "that I was indifferent"
+        },
+        {
+          "text": "思っていた",
+          "reading": "おもっていた",
+          "meaning": "had thought"
+        },
+        {
+          "text": "毎日の",
+          "reading": "まいにちの",
+          "meaning": "everyday life’s"
+        },
+        {
+          "text": "中にも、",
+          "reading": "なかにも、",
+          "meaning": "even within"
+        },
+        {
+          "text": "まだ",
+          "reading": "まだ",
+          "meaning": "yet"
+        },
+        {
+          "text": "言葉になっていない",
+          "reading": "ことばになっていない",
+          "meaning": "not put into words"
+        },
+        {
+          "text": "つながりが",
+          "reading": "つながりが",
+          "meaning": "connections"
+        },
+        {
+          "text": "あるのかもしれない。",
+          "reading": "あるのかもしれない。",
+          "meaning": "there may be"
+        }
+      ]
+    },
+    {
+      "id": "draft-n2-3",
+      "level": "N2",
+      "title": "完成しない地図",
+      "english": "The unfinished map",
+      "text": "町の魅力を紹介する地図を、住民で作ることになった。名所を載せれば十分だと思っていたが、集まった意見は予想以上に違っていた。夕焼けが見える階段や、雨の日に音が変わる橋など、観光案内にはない場所ばかりだった。すべてを収めるわけにはいかず、話し合いは長引いた。結局、余白を残して配ることにした。受け取った人が自分の大切な場所を書き足せるように。完成させないことにも意味があると、初めて思った。",
+      "characters": 193,
+      "sampleChunks": [
+        "町の",
+        "魅力を",
+        "紹介する",
+        "地図を、",
+        "住民で",
+        "作る",
+        "ことになった。"
+      ],
+      "status": "editorial draft",
+      "appId": "unfinished-map",
+      "phrases": [
+        {
+          "text": "町の",
+          "reading": "まちの",
+          "meaning": "the town’s"
+        },
+        {
+          "text": "魅力を",
+          "reading": "みりょくを",
+          "meaning": "appeal"
+        },
+        {
+          "text": "紹介する",
+          "reading": "しょうかいする",
+          "meaning": "introduce"
+        },
+        {
+          "text": "地図を、",
+          "reading": "ちずを、",
+          "meaning": "a map"
+        },
+        {
+          "text": "住民で",
+          "reading": "じゅうみんで",
+          "meaning": "as residents"
+        },
+        {
+          "text": "作ることになった。",
+          "reading": "つくることになった。",
+          "meaning": "we were to make"
+        },
+        {
+          "text": "名所を",
+          "reading": "めいしょを",
+          "meaning": "famous places"
+        },
+        {
+          "text": "載せれば",
+          "reading": "のせれば",
+          "meaning": "if we included"
+        },
+        {
+          "text": "十分だと",
+          "reading": "じゅうぶんだと",
+          "meaning": "that it would be enough"
+        },
+        {
+          "text": "思っていたが、",
+          "reading": "おもっていたが、",
+          "meaning": "had thought but"
+        },
+        {
+          "text": "集まった",
+          "reading": "あつまった",
+          "meaning": "collected"
+        },
+        {
+          "text": "意見は",
+          "reading": "いけんは",
+          "meaning": "opinions"
+        },
+        {
+          "text": "予想以上に",
+          "reading": "よそういじょうに",
+          "meaning": "more than expected"
+        },
+        {
+          "text": "違っていた。",
+          "reading": "ちがっていた。",
+          "meaning": "differed"
+        },
+        {
+          "text": "夕焼けが",
+          "reading": "ゆうやけが",
+          "meaning": "the sunset"
+        },
+        {
+          "text": "見える",
+          "reading": "みえる",
+          "meaning": "visible"
+        },
+        {
+          "text": "階段や、",
+          "reading": "かいだんや、",
+          "meaning": "steps and"
+        },
+        {
+          "text": "雨の",
+          "reading": "あめの",
+          "meaning": "rainy"
+        },
+        {
+          "text": "日に",
+          "reading": "ひに",
+          "meaning": "on days"
+        },
+        {
+          "text": "音が",
+          "reading": "おとが",
+          "meaning": "the sound"
+        },
+        {
+          "text": "変わる",
+          "reading": "かわる",
+          "meaning": "changes"
+        },
+        {
+          "text": "橋など、",
+          "reading": "はしなど、",
+          "meaning": "bridges and the like"
+        },
+        {
+          "text": "観光案内には",
+          "reading": "かんこうあんないには",
+          "meaning": "in tourist guides"
+        },
+        {
+          "text": "ない",
+          "reading": "ない",
+          "meaning": "absent"
+        },
+        {
+          "text": "場所ばかりだった。",
+          "reading": "ばしょばかりだった。",
+          "meaning": "they were all such places"
+        },
+        {
+          "text": "すべてを",
+          "reading": "すべてを",
+          "meaning": "everything"
+        },
+        {
+          "text": "収めるわけにはいかず、",
+          "reading": "おさめるわけにはいかず、",
+          "meaning": "could not fit in so"
+        },
+        {
+          "text": "話し合いは",
+          "reading": "はなしあいは",
+          "meaning": "the discussion"
+        },
+        {
+          "text": "長引いた。",
+          "reading": "ながびいた。",
+          "meaning": "dragged on"
+        },
+        {
+          "text": "結局、",
+          "reading": "けっきょく、",
+          "meaning": "in the end"
+        },
+        {
+          "text": "余白を",
+          "reading": "よはくを",
+          "meaning": "blank space"
+        },
+        {
+          "text": "残して",
+          "reading": "のこして",
+          "meaning": "leaving"
+        },
+        {
+          "text": "配ることにした。",
+          "reading": "くばることにした。",
+          "meaning": "we decided to distribute it"
+        },
+        {
+          "text": "受け取った",
+          "reading": "うけとった",
+          "meaning": "received"
+        },
+        {
+          "text": "人が",
+          "reading": "ひとが",
+          "meaning": "people"
+        },
+        {
+          "text": "自分の",
+          "reading": "じぶんの",
+          "meaning": "their own"
+        },
+        {
+          "text": "大切な",
+          "reading": "たいせつな",
+          "meaning": "important"
+        },
+        {
+          "text": "場所を",
+          "reading": "ばしょを",
+          "meaning": "places"
+        },
+        {
+          "text": "書き足せるように。",
+          "reading": "かきたせるように。",
+          "meaning": "so they could add them"
+        },
+        {
+          "text": "完成させないことにも",
+          "reading": "かんせいさせないことにも",
+          "meaning": "even leaving it unfinished"
+        },
+        {
+          "text": "意味があると、",
+          "reading": "いみがあると、",
+          "meaning": "that there was meaning"
+        },
+        {
+          "text": "初めて",
+          "reading": "はじめて",
+          "meaning": "for the first time"
+        },
+        {
+          "text": "思った。",
+          "reading": "おもった。",
+          "meaning": "I thought"
+        }
+      ]
+    },
+    {
+      "id": "draft-n2-4",
+      "level": "N2",
+      "title": "修理を待つ椅子",
+      "english": "The chair awaiting repair",
+      "text": "祖母の家を片付けていると、脚の折れた椅子が出てきた。処分するつもりで運び出したが、座面の裏に小さな日付を見つけた。父が生まれた年だった。祖父が家族のために作った物だと知り、簡単には手放せなくなった。修理代は新しい椅子を買うより高かった。それでも職人に預けることにした。戻ってきた椅子には傷が残っていたが、私はむしろ安心した。使えるようにすることと、古さを消すことは同じではない。",
+      "characters": 189,
+      "sampleChunks": [
+        "祖母の",
+        "家を",
+        "片付けていると、",
+        "脚の",
+        "折れた",
+        "椅子が",
+        "出てきた。"
+      ],
+      "status": "editorial draft",
+      "appId": "chair-repair",
+      "phrases": [
+        {
+          "text": "祖母の",
+          "reading": "そぼの",
+          "meaning": "my grandmother’s"
+        },
+        {
+          "text": "家を",
+          "reading": "いえを",
+          "meaning": "house"
+        },
+        {
+          "text": "片付けていると、",
+          "reading": "かたづけていると、",
+          "meaning": "while clearing out"
+        },
+        {
+          "text": "脚の",
+          "reading": "あしの",
+          "meaning": "legs"
+        },
+        {
+          "text": "折れた",
+          "reading": "おれた",
+          "meaning": "broken"
+        },
+        {
+          "text": "椅子が",
+          "reading": "いすが",
+          "meaning": "a chair"
+        },
+        {
+          "text": "出てきた。",
+          "reading": "でてきた。",
+          "meaning": "turned up"
+        },
+        {
+          "text": "処分する",
+          "reading": "しょぶんする",
+          "meaning": "dispose of"
+        },
+        {
+          "text": "つもりで",
+          "reading": "つもりで",
+          "meaning": "intending to"
+        },
+        {
+          "text": "運び出したが、",
+          "reading": "はこびだしたが、",
+          "meaning": "carried out but"
+        },
+        {
+          "text": "座面の",
+          "reading": "ざめんの",
+          "meaning": "the seat’s"
+        },
+        {
+          "text": "裏に",
+          "reading": "うらに",
+          "meaning": "underneath"
+        },
+        {
+          "text": "小さな",
+          "reading": "ちいさな",
+          "meaning": "small"
+        },
+        {
+          "text": "日付を",
+          "reading": "ひづけを",
+          "meaning": "a date"
+        },
+        {
+          "text": "見つけた。",
+          "reading": "みつけた。",
+          "meaning": "found"
+        },
+        {
+          "text": "父が",
+          "reading": "ちちが",
+          "meaning": "my father"
+        },
+        {
+          "text": "生まれた",
+          "reading": "うまれた",
+          "meaning": "was born"
+        },
+        {
+          "text": "年だった。",
+          "reading": "としだった。",
+          "meaning": "it was the year"
+        },
+        {
+          "text": "祖父が",
+          "reading": "そふが",
+          "meaning": "my grandfather"
+        },
+        {
+          "text": "家族のために",
+          "reading": "かぞくのために",
+          "meaning": "for his family"
+        },
+        {
+          "text": "作った",
+          "reading": "つくった",
+          "meaning": "made"
+        },
+        {
+          "text": "物だと",
+          "reading": "ものだと",
+          "meaning": "that it was something"
+        },
+        {
+          "text": "知り、",
+          "reading": "しり、",
+          "meaning": "learning"
+        },
+        {
+          "text": "簡単には",
+          "reading": "かんたんには",
+          "meaning": "easily"
+        },
+        {
+          "text": "手放せなくなった。",
+          "reading": "てばなせなくなった。",
+          "meaning": "could no longer let it go"
+        },
+        {
+          "text": "修理代は",
+          "reading": "しゅうりだいは",
+          "meaning": "the repair cost"
+        },
+        {
+          "text": "新しい",
+          "reading": "あたらしい",
+          "meaning": "new"
+        },
+        {
+          "text": "椅子を",
+          "reading": "いすを",
+          "meaning": "a chair"
+        },
+        {
+          "text": "買うより",
+          "reading": "かうより",
+          "meaning": "than buying"
+        },
+        {
+          "text": "高かった。",
+          "reading": "たかかった。",
+          "meaning": "was higher"
+        },
+        {
+          "text": "それでも",
+          "reading": "それでも",
+          "meaning": "even so"
+        },
+        {
+          "text": "職人に",
+          "reading": "しょくにんに",
+          "meaning": "to a craftsperson"
+        },
+        {
+          "text": "預けることにした。",
+          "reading": "あずけることにした。",
+          "meaning": "decided to entrust it"
+        },
+        {
+          "text": "戻ってきた",
+          "reading": "もどってきた",
+          "meaning": "returned"
+        },
+        {
+          "text": "椅子には",
+          "reading": "いすには",
+          "meaning": "the chair"
+        },
+        {
+          "text": "傷が",
+          "reading": "きずが",
+          "meaning": "scratches"
+        },
+        {
+          "text": "残っていたが、",
+          "reading": "のこっていたが、",
+          "meaning": "remained but"
+        },
+        {
+          "text": "私は",
+          "reading": "わたしは",
+          "meaning": "I"
+        },
+        {
+          "text": "むしろ",
+          "reading": "むしろ",
+          "meaning": "rather"
+        },
+        {
+          "text": "安心した。",
+          "reading": "あんしんした。",
+          "meaning": "felt relieved"
+        },
+        {
+          "text": "使えるようにすることと、",
+          "reading": "つかえるようにすることと、",
+          "meaning": "making it usable and"
+        },
+        {
+          "text": "古さを",
+          "reading": "ふるさを",
+          "meaning": "its age"
+        },
+        {
+          "text": "消すことは",
+          "reading": "けすことは",
+          "meaning": "erasing it"
+        },
+        {
+          "text": "同じではない。",
+          "reading": "おなじではない。",
+          "meaning": "are not the same"
+        }
+      ]
+    },
+    {
+      "id": "draft-n2-5",
+      "level": "N2",
+      "title": "予定のない午後",
+      "english": "An afternoon without plans",
+      "text": "出張先での打ち合わせが急に中止になり、帰りの列車まで時間が空いた。仕事を進めるべきだと思いながらも、川沿いを歩くことにした。ベンチでは、子どもが石を並べて小さな町を作っていた。何を作っているのか尋ねると、まだ分からないという。目的を決めずに手を動かす姿を、私はしばらく眺めた。何かの役に立つ時間ばかり求めていたのかもしれない。列車では資料を開かず、窓の外を見て過ごした。",
+      "characters": 185,
+      "sampleChunks": [
+        "出張先での",
+        "打ち合わせが",
+        "急に",
+        "中止に",
+        "なり、",
+        "帰りの",
+        "列車まで",
+        "時間が",
+        "空いた。"
+      ],
+      "status": "editorial draft",
+      "appId": "unplanned-afternoon",
+      "phrases": [
+        {
+          "text": "出張先での",
+          "reading": "しゅっちょうさきでの",
+          "meaning": "at my business-trip destination"
+        },
+        {
+          "text": "打ち合わせが",
+          "reading": "うちあわせが",
+          "meaning": "the meeting"
+        },
+        {
+          "text": "急に",
+          "reading": "きゅうに",
+          "meaning": "suddenly"
+        },
+        {
+          "text": "中止になり、",
+          "reading": "ちゅうしになり、",
+          "meaning": "was canceled and"
+        },
+        {
+          "text": "帰りの",
+          "reading": "かえりの",
+          "meaning": "return"
+        },
+        {
+          "text": "列車まで",
+          "reading": "れっしゃまで",
+          "meaning": "until the train"
+        },
+        {
+          "text": "時間が",
+          "reading": "じかんが",
+          "meaning": "time"
+        },
+        {
+          "text": "空いた。",
+          "reading": "あいた。",
+          "meaning": "opened up"
+        },
+        {
+          "text": "仕事を",
+          "reading": "しごとを",
+          "meaning": "work"
+        },
+        {
+          "text": "進めるべきだと",
+          "reading": "すすめるべきだと",
+          "meaning": "that I ought to get on with"
+        },
+        {
+          "text": "思いながらも、",
+          "reading": "おもいながらも、",
+          "meaning": "although thinking"
+        },
+        {
+          "text": "川沿いを",
+          "reading": "かわぞいを",
+          "meaning": "along the river"
+        },
+        {
+          "text": "歩くことにした。",
+          "reading": "あるくことにした。",
+          "meaning": "decided to walk"
+        },
+        {
+          "text": "ベンチでは、",
+          "reading": "べんちでは、",
+          "meaning": "at a bench"
+        },
+        {
+          "text": "子どもが",
+          "reading": "こどもが",
+          "meaning": "a child"
+        },
+        {
+          "text": "石を",
+          "reading": "いしを",
+          "meaning": "stones"
+        },
+        {
+          "text": "並べて",
+          "reading": "ならべて",
+          "meaning": "arranging"
+        },
+        {
+          "text": "小さな",
+          "reading": "ちいさな",
+          "meaning": "small"
+        },
+        {
+          "text": "町を",
+          "reading": "まちを",
+          "meaning": "a town"
+        },
+        {
+          "text": "作っていた。",
+          "reading": "つくっていた。",
+          "meaning": "was making"
+        },
+        {
+          "text": "何を",
+          "reading": "なにを",
+          "meaning": "what"
+        },
+        {
+          "text": "作っているのか",
+          "reading": "つくっているのか",
+          "meaning": "they were making"
+        },
+        {
+          "text": "尋ねると、",
+          "reading": "たずねると、",
+          "meaning": "when I asked"
+        },
+        {
+          "text": "まだ",
+          "reading": "まだ",
+          "meaning": "yet"
+        },
+        {
+          "text": "分からないという。",
+          "reading": "わからないという。",
+          "meaning": "they said they did not know"
+        },
+        {
+          "text": "目的を",
+          "reading": "もくてきを",
+          "meaning": "a goal"
+        },
+        {
+          "text": "決めずに",
+          "reading": "きめずに",
+          "meaning": "without deciding"
+        },
+        {
+          "text": "手を",
+          "reading": "てを",
+          "meaning": "their hands"
+        },
+        {
+          "text": "動かす",
+          "reading": "うごかす",
+          "meaning": "moving"
+        },
+        {
+          "text": "姿を、",
+          "reading": "すがたを、",
+          "meaning": "the sight"
+        },
+        {
+          "text": "私は",
+          "reading": "わたしは",
+          "meaning": "I"
+        },
+        {
+          "text": "しばらく",
+          "reading": "しばらく",
+          "meaning": "for a while"
+        },
+        {
+          "text": "眺めた。",
+          "reading": "ながめた。",
+          "meaning": "watched"
+        },
+        {
+          "text": "何かの",
+          "reading": "なにかの",
+          "meaning": "some"
+        },
+        {
+          "text": "役に立つ",
+          "reading": "やくにたつ",
+          "meaning": "useful"
+        },
+        {
+          "text": "時間ばかり",
+          "reading": "じかんばかり",
+          "meaning": "only time"
+        },
+        {
+          "text": "求めていたのかもしれない。",
+          "reading": "もとめていたのかもしれない。",
+          "meaning": "perhaps I had been seeking"
+        },
+        {
+          "text": "列車では",
+          "reading": "れっしゃでは",
+          "meaning": "on the train"
+        },
+        {
+          "text": "資料を",
+          "reading": "しりょうを",
+          "meaning": "the documents"
+        },
+        {
+          "text": "開かず、",
+          "reading": "ひらかず、",
+          "meaning": "without opening"
+        },
+        {
+          "text": "窓の",
+          "reading": "まどの",
+          "meaning": "the window’s"
+        },
+        {
+          "text": "外を",
+          "reading": "そとを",
+          "meaning": "outside"
+        },
+        {
+          "text": "見て",
+          "reading": "みて",
+          "meaning": "looking"
+        },
+        {
+          "text": "過ごした。",
+          "reading": "すごした。",
+          "meaning": "spent the time"
+        }
+      ]
+    },
+    {
+      "id": "draft-n1-1",
+      "level": "N1",
+      "title": "余白の記録",
+      "english": "A record of what was left unsaid",
+      "text": "資料館の整理を手伝っていた私は、日付だけが記された日記を見つけた。記述がない以上、展示には向かないと判断しかけたが、担当者は即座に退けようとはしなかった。書かなかったのか、書けなかったのか。その違いを確かめる術はない。それでも、余白を無意味と見なすのは、読む側の都合にほかならないという。私は解説文を書き直した。分からないことを分からないまま残す。その慎重さもまた、過去に向き合う責任なのだと思った。",
+      "characters": 200,
+      "sampleChunks": [
+        "資料館の",
+        "整理を",
+        "手伝っていた",
+        "私は、",
+        "日付だけが",
+        "記された",
+        "日記を",
+        "見つけた。"
+      ],
+      "status": "editorial draft",
+      "appId": "blank-record",
+      "phrases": [
+        {
+          "text": "資料館の",
+          "reading": "しりょうかんの",
+          "meaning": "the archive’s"
+        },
+        {
+          "text": "整理を",
+          "reading": "せいりを",
+          "meaning": "organizing"
+        },
+        {
+          "text": "手伝っていた",
+          "reading": "てつだっていた",
+          "meaning": "had been helping with"
+        },
+        {
+          "text": "私は、",
+          "reading": "わたしは、",
+          "meaning": "I"
+        },
+        {
+          "text": "日付だけが",
+          "reading": "ひづけだけが",
+          "meaning": "only dates"
+        },
+        {
+          "text": "記された",
+          "reading": "しるされた",
+          "meaning": "recorded"
+        },
+        {
+          "text": "日記を",
+          "reading": "にっきを",
+          "meaning": "a diary"
+        },
+        {
+          "text": "見つけた。",
+          "reading": "みつけた。",
+          "meaning": "found"
+        },
+        {
+          "text": "記述が",
+          "reading": "きじゅつが",
+          "meaning": "written entries"
+        },
+        {
+          "text": "ない以上、",
+          "reading": "ないいじょう、",
+          "meaning": "since there were none"
+        },
+        {
+          "text": "展示には",
+          "reading": "てんじには",
+          "meaning": "for exhibition"
+        },
+        {
+          "text": "向かないと",
+          "reading": "むかないと",
+          "meaning": "that it was unsuitable"
+        },
+        {
+          "text": "判断しかけたが、",
+          "reading": "はんだんしかけたが、",
+          "meaning": "almost concluded but"
+        },
+        {
+          "text": "担当者は",
+          "reading": "たんとうしゃは",
+          "meaning": "the curator"
+        },
+        {
+          "text": "即座に",
+          "reading": "そくざに",
+          "meaning": "immediately"
+        },
+        {
+          "text": "退けようとはしなかった。",
+          "reading": "しりぞけようとはしなかった。",
+          "meaning": "did not try to dismiss it"
+        },
+        {
+          "text": "書かなかったのか、",
+          "reading": "かかなかったのか、",
+          "meaning": "did they choose not to write?"
+        },
+        {
+          "text": "書けなかったのか。",
+          "reading": "かけなかったのか。",
+          "meaning": "or were they unable to?"
+        },
+        {
+          "text": "その",
+          "reading": "その",
+          "meaning": "that"
+        },
+        {
+          "text": "違いを",
+          "reading": "ちがいを",
+          "meaning": "difference"
+        },
+        {
+          "text": "確かめる",
+          "reading": "たしかめる",
+          "meaning": "ascertain"
+        },
+        {
+          "text": "術はない。",
+          "reading": "すべはない。",
+          "meaning": "there is no way"
+        },
+        {
+          "text": "それでも、",
+          "reading": "それでも、",
+          "meaning": "nevertheless"
+        },
+        {
+          "text": "余白を",
+          "reading": "よはくを",
+          "meaning": "the blank space"
+        },
+        {
+          "text": "無意味と",
+          "reading": "むいみと",
+          "meaning": "meaningless"
+        },
+        {
+          "text": "見なすのは、",
+          "reading": "みなすのは、",
+          "meaning": "regarding it as"
+        },
+        {
+          "text": "読む",
+          "reading": "よむ",
+          "meaning": "reading"
+        },
+        {
+          "text": "側の",
+          "reading": "がわの",
+          "meaning": "the side’s"
+        },
+        {
+          "text": "都合にほかならないという。",
+          "reading": "つごうにほかならないという。",
+          "meaning": "she said it merely suits the reader"
+        },
+        {
+          "text": "私は",
+          "reading": "わたしは",
+          "meaning": "I"
+        },
+        {
+          "text": "解説文を",
+          "reading": "かいせつぶんを",
+          "meaning": "the explanatory text"
+        },
+        {
+          "text": "書き直した。",
+          "reading": "かきなおした。",
+          "meaning": "rewrote"
+        },
+        {
+          "text": "分からないことを",
+          "reading": "わからないことを",
+          "meaning": "what we do not know"
+        },
+        {
+          "text": "分からないまま",
+          "reading": "わからないまま",
+          "meaning": "remaining unknown"
+        },
+        {
+          "text": "残す。",
+          "reading": "のこす。",
+          "meaning": "leave"
+        },
+        {
+          "text": "その",
+          "reading": "その",
+          "meaning": "that"
+        },
+        {
+          "text": "慎重さもまた、",
+          "reading": "しんちょうさもまた、",
+          "meaning": "caution too"
+        },
+        {
+          "text": "過去に",
+          "reading": "かこに",
+          "meaning": "the past"
+        },
+        {
+          "text": "向き合う",
+          "reading": "むきあう",
+          "meaning": "face"
+        },
+        {
+          "text": "責任なのだと",
+          "reading": "せきにんなのだと",
+          "meaning": "that it is a responsibility"
+        },
+        {
+          "text": "思った。",
+          "reading": "おもった。",
+          "meaning": "I thought"
+        }
+      ]
+    },
+    {
+      "id": "draft-n1-2",
+      "level": "N1",
+      "title": "橋を残す条件",
+      "english": "The terms for keeping the bridge",
+      "text": "老朽化した橋の撤去をめぐり、説明会は紛糾した。安全性を優先すべきだという主張に異論はない。とはいえ、費用だけを根拠に存続の是非を決めてよいのか。住民の一人が、橋を渡らなければ買い物に行けない人の存在を指摘した。議論はようやく、構造物から暮らしへと移った。私は議事録にその転換を書き留めた。何を残すかを問うには、まず誰の生活が見落とされているかを問わなければならない。",
+      "characters": 183,
+      "sampleChunks": [
+        "老朽化した",
+        "橋の",
+        "撤去を",
+        "めぐり、",
+        "説明会は",
+        "紛糾した。"
+      ],
+      "status": "editorial draft",
+      "appId": "bridge-conditions",
+      "phrases": [
+        {
+          "text": "老朽化した",
+          "reading": "ろうきゅうかした",
+          "meaning": "deteriorated with age"
+        },
+        {
+          "text": "橋の",
+          "reading": "はしの",
+          "meaning": "the bridge’s"
+        },
+        {
+          "text": "撤去を",
+          "reading": "てっきょを",
+          "meaning": "removal"
+        },
+        {
+          "text": "めぐり、",
+          "reading": "めぐり、",
+          "meaning": "over"
+        },
+        {
+          "text": "説明会は",
+          "reading": "せつめいかいは",
+          "meaning": "the public meeting"
+        },
+        {
+          "text": "紛糾した。",
+          "reading": "ふんきゅうした。",
+          "meaning": "became heated"
+        },
+        {
+          "text": "安全性を",
+          "reading": "あんぜんせいを",
+          "meaning": "safety"
+        },
+        {
+          "text": "優先すべきだという",
+          "reading": "ゆうせんすべきだという",
+          "meaning": "that it should take priority"
+        },
+        {
+          "text": "主張に",
+          "reading": "しゅちょうに",
+          "meaning": "to the claim"
+        },
+        {
+          "text": "異論はない。",
+          "reading": "いろんはない。",
+          "meaning": "there is no objection"
+        },
+        {
+          "text": "とはいえ、",
+          "reading": "とはいえ、",
+          "meaning": "that said"
+        },
+        {
+          "text": "費用だけを",
+          "reading": "ひようだけを",
+          "meaning": "cost alone"
+        },
+        {
+          "text": "根拠に",
+          "reading": "こんきょに",
+          "meaning": "as grounds"
+        },
+        {
+          "text": "存続の",
+          "reading": "そんぞくの",
+          "meaning": "continued existence’s"
+        },
+        {
+          "text": "是非を",
+          "reading": "ぜひを",
+          "meaning": "merits"
+        },
+        {
+          "text": "決めてよいのか。",
+          "reading": "きめてよいのか。",
+          "meaning": "is it right to decide?"
+        },
+        {
+          "text": "住民の",
+          "reading": "じゅうみんの",
+          "meaning": "the residents’"
+        },
+        {
+          "text": "一人が、",
+          "reading": "ひとりが、",
+          "meaning": "one person"
+        },
+        {
+          "text": "橋を",
+          "reading": "はしを",
+          "meaning": "the bridge"
+        },
+        {
+          "text": "渡らなければ",
+          "reading": "わたらなければ",
+          "meaning": "unless crossing"
+        },
+        {
+          "text": "買い物に",
+          "reading": "かいものに",
+          "meaning": "shopping"
+        },
+        {
+          "text": "行けない",
+          "reading": "いけない",
+          "meaning": "unable to go"
+        },
+        {
+          "text": "人の",
+          "reading": "ひとの",
+          "meaning": "people’s"
+        },
+        {
+          "text": "存在を",
+          "reading": "そんざいを",
+          "meaning": "existence"
+        },
+        {
+          "text": "指摘した。",
+          "reading": "してきした。",
+          "meaning": "pointed out"
+        },
+        {
+          "text": "議論は",
+          "reading": "ぎろんは",
+          "meaning": "the discussion"
+        },
+        {
+          "text": "ようやく、",
+          "reading": "ようやく、",
+          "meaning": "at last"
+        },
+        {
+          "text": "構造物から",
+          "reading": "こうぞうぶつから",
+          "meaning": "from a structure"
+        },
+        {
+          "text": "暮らしへと",
+          "reading": "くらしへと",
+          "meaning": "to everyday life"
+        },
+        {
+          "text": "移った。",
+          "reading": "うつった。",
+          "meaning": "shifted"
+        },
+        {
+          "text": "私は",
+          "reading": "わたしは",
+          "meaning": "I"
+        },
+        {
+          "text": "議事録に",
+          "reading": "ぎじろくに",
+          "meaning": "in the minutes"
+        },
+        {
+          "text": "その",
+          "reading": "その",
+          "meaning": "that"
+        },
+        {
+          "text": "転換を",
+          "reading": "てんかんを",
+          "meaning": "turning point"
+        },
+        {
+          "text": "書き留めた。",
+          "reading": "かきとめた。",
+          "meaning": "noted"
+        },
+        {
+          "text": "何を",
+          "reading": "なにを",
+          "meaning": "what"
+        },
+        {
+          "text": "残すかを",
+          "reading": "のこすかを",
+          "meaning": "to preserve"
+        },
+        {
+          "text": "問うには、",
+          "reading": "とうには、",
+          "meaning": "to ask"
+        },
+        {
+          "text": "まず",
+          "reading": "まず",
+          "meaning": "first"
+        },
+        {
+          "text": "誰の",
+          "reading": "だれの",
+          "meaning": "whose"
+        },
+        {
+          "text": "生活が",
+          "reading": "せいかつが",
+          "meaning": "life"
+        },
+        {
+          "text": "見落とされているかを",
+          "reading": "みおとされているかを",
+          "meaning": "is being overlooked"
+        },
+        {
+          "text": "問わなければならない。",
+          "reading": "とわなければならない。",
+          "meaning": "we must ask"
+        }
+      ]
+    },
+    {
+      "id": "draft-n1-3",
+      "level": "N1",
+      "title": "翻訳の一行",
+      "english": "A line in translation",
+      "text": "友人に頼まれた手紙の翻訳で、私は一行だけ筆が止まった。直訳すれば意味は通る。だが、それでは書き手のためらいまで断定に変わってしまう。自然な文章に整えるほど、元の声から遠ざかる気がした。迷った末、私は少し不器用な言い回しを残した。友人は読み終えると、いかにも父らしいと笑った。伝わりやすさを追求するあまり、伝えるべき人を消してはならない。その一行は、私に仕事の限界と役割を教えた。",
+      "characters": 189,
+      "sampleChunks": [
+        "友人に",
+        "頼まれた",
+        "手紙の",
+        "翻訳で、",
+        "私は",
+        "一行だけ",
+        "筆が",
+        "止まった。"
+      ],
+      "status": "editorial draft",
+      "appId": "translated-line",
+      "phrases": [
+        {
+          "text": "友人に",
+          "reading": "ゆうじんに",
+          "meaning": "by a friend"
+        },
+        {
+          "text": "頼まれた",
+          "reading": "たのまれた",
+          "meaning": "requested"
+        },
+        {
+          "text": "手紙の",
+          "reading": "てがみの",
+          "meaning": "a letter’s"
+        },
+        {
+          "text": "翻訳で、",
+          "reading": "ほんやくで、",
+          "meaning": "in translating"
+        },
+        {
+          "text": "私は",
+          "reading": "わたしは",
+          "meaning": "I"
+        },
+        {
+          "text": "一行だけ",
+          "reading": "いちぎょうだけ",
+          "meaning": "at just one line"
+        },
+        {
+          "text": "筆が止まった。",
+          "reading": "ふでがとまった。",
+          "meaning": "my pen stopped"
+        },
+        {
+          "text": "直訳すれば",
+          "reading": "ちょくやくすれば",
+          "meaning": "if translated literally"
+        },
+        {
+          "text": "意味は通る。",
+          "reading": "いみはとおる。",
+          "meaning": "the meaning comes across"
+        },
+        {
+          "text": "だが、",
+          "reading": "だが、",
+          "meaning": "but"
+        },
+        {
+          "text": "それでは",
+          "reading": "それでは",
+          "meaning": "doing that"
+        },
+        {
+          "text": "書き手の",
+          "reading": "かきての",
+          "meaning": "the writer’s"
+        },
+        {
+          "text": "ためらいまで",
+          "reading": "ためらいまで",
+          "meaning": "even hesitation"
+        },
+        {
+          "text": "断定に",
+          "reading": "だんていに",
+          "meaning": "into certainty"
+        },
+        {
+          "text": "変わってしまう。",
+          "reading": "かわってしまう。",
+          "meaning": "would end up changing"
+        },
+        {
+          "text": "自然な",
+          "reading": "しぜんな",
+          "meaning": "natural"
+        },
+        {
+          "text": "文章に",
+          "reading": "ぶんしょうに",
+          "meaning": "prose"
+        },
+        {
+          "text": "整えるほど、",
+          "reading": "ととのえるほど、",
+          "meaning": "the more I polished"
+        },
+        {
+          "text": "元の",
+          "reading": "もとの",
+          "meaning": "original"
+        },
+        {
+          "text": "声から",
+          "reading": "こえから",
+          "meaning": "from the voice"
+        },
+        {
+          "text": "遠ざかる",
+          "reading": "とおざかる",
+          "meaning": "move away"
+        },
+        {
+          "text": "気がした。",
+          "reading": "きがした。",
+          "meaning": "I felt"
+        },
+        {
+          "text": "迷った末、",
+          "reading": "まよったすえ、",
+          "meaning": "after deliberating"
+        },
+        {
+          "text": "私は",
+          "reading": "わたしは",
+          "meaning": "I"
+        },
+        {
+          "text": "少し",
+          "reading": "すこし",
+          "meaning": "slightly"
+        },
+        {
+          "text": "不器用な",
+          "reading": "ぶきような",
+          "meaning": "awkward"
+        },
+        {
+          "text": "言い回しを",
+          "reading": "いいまわしを",
+          "meaning": "wording"
+        },
+        {
+          "text": "残した。",
+          "reading": "のこした。",
+          "meaning": "kept"
+        },
+        {
+          "text": "友人は",
+          "reading": "ゆうじんは",
+          "meaning": "my friend"
+        },
+        {
+          "text": "読み終えると、",
+          "reading": "よみおえると、",
+          "meaning": "upon finishing reading"
+        },
+        {
+          "text": "いかにも",
+          "reading": "いかにも",
+          "meaning": "just as expected"
+        },
+        {
+          "text": "父らしいと",
+          "reading": "ちちらしいと",
+          "meaning": "that it sounded like his father"
+        },
+        {
+          "text": "笑った。",
+          "reading": "わらった。",
+          "meaning": "smiled"
+        },
+        {
+          "text": "伝わりやすさを",
+          "reading": "つたわりやすさを",
+          "meaning": "ease of understanding"
+        },
+        {
+          "text": "追求するあまり、",
+          "reading": "ついきゅうするあまり、",
+          "meaning": "in pursuing too much"
+        },
+        {
+          "text": "伝えるべき",
+          "reading": "つたえるべき",
+          "meaning": "should convey"
+        },
+        {
+          "text": "人を",
+          "reading": "ひとを",
+          "meaning": "the person"
+        },
+        {
+          "text": "消してはならない。",
+          "reading": "けしてはならない。",
+          "meaning": "we must not erase"
+        },
+        {
+          "text": "その",
+          "reading": "その",
+          "meaning": "that"
+        },
+        {
+          "text": "一行は、",
+          "reading": "いちぎょうは、",
+          "meaning": "one line"
+        },
+        {
+          "text": "私に",
+          "reading": "わたしに",
+          "meaning": "to me"
+        },
+        {
+          "text": "仕事の",
+          "reading": "しごとの",
+          "meaning": "my work’s"
+        },
+        {
+          "text": "限界と",
+          "reading": "げんかいと",
+          "meaning": "limits and"
+        },
+        {
+          "text": "役割を",
+          "reading": "やくわりを",
+          "meaning": "role"
+        },
+        {
+          "text": "教えた。",
+          "reading": "おしえた。",
+          "meaning": "taught"
+        }
+      ]
+    },
+    {
+      "id": "draft-n1-4",
+      "level": "N1",
+      "title": "沈黙の議事録",
+      "english": "Minutes of a silence",
+      "text": "会議の議事録を読み返し、私は妙な違和感を覚えた。反対意見は一つも記されていない。しかし、全員が賛成したわけではなかった。結論を急ぐ空気の中で、発言をのみ込んだ人がいたのだ。沈黙を同意と解釈すれば、記録は整う。だが、その整然さゆえに失われる事実もある。次の会議で、私は決定に至るまでの懸念も残すよう提案した。効率を損なうとの声もあったが、記録すべきなのは結論だけではないはずだ。",
+      "characters": 188,
+      "sampleChunks": [
+        "会議の",
+        "議事録を",
+        "読み返し、",
+        "私は",
+        "妙な",
+        "違和感を",
+        "覚えた。"
+      ],
+      "status": "editorial draft",
+      "appId": "silent-minutes",
+      "phrases": [
+        {
+          "text": "会議の",
+          "reading": "かいぎの",
+          "meaning": "the meeting’s"
+        },
+        {
+          "text": "議事録を",
+          "reading": "ぎじろくを",
+          "meaning": "minutes"
+        },
+        {
+          "text": "読み返し、",
+          "reading": "よみかえし、",
+          "meaning": "rereading"
+        },
+        {
+          "text": "私は",
+          "reading": "わたしは",
+          "meaning": "I"
+        },
+        {
+          "text": "妙な",
+          "reading": "みょうな",
+          "meaning": "strange"
+        },
+        {
+          "text": "違和感を",
+          "reading": "いわかんを",
+          "meaning": "unease"
+        },
+        {
+          "text": "覚えた。",
+          "reading": "おぼえた。",
+          "meaning": "felt"
+        },
+        {
+          "text": "反対意見は",
+          "reading": "はんたいいけんは",
+          "meaning": "opposing views"
+        },
+        {
+          "text": "一つも",
+          "reading": "ひとつも",
+          "meaning": "not even one"
+        },
+        {
+          "text": "記されていない。",
+          "reading": "しるされていない。",
+          "meaning": "were recorded"
+        },
+        {
+          "text": "しかし、",
+          "reading": "しかし、",
+          "meaning": "however"
+        },
+        {
+          "text": "全員が",
+          "reading": "ぜんいんが",
+          "meaning": "everyone"
+        },
+        {
+          "text": "賛成した",
+          "reading": "さんせいした",
+          "meaning": "agreed"
+        },
+        {
+          "text": "わけではなかった。",
+          "reading": "わけではなかった。",
+          "meaning": "not necessarily"
+        },
+        {
+          "text": "結論を",
+          "reading": "けつろんを",
+          "meaning": "a conclusion"
+        },
+        {
+          "text": "急ぐ",
+          "reading": "いそぐ",
+          "meaning": "rush toward"
+        },
+        {
+          "text": "空気の",
+          "reading": "くうきの",
+          "meaning": "the atmosphere’s"
+        },
+        {
+          "text": "中で、",
+          "reading": "なかで、",
+          "meaning": "within"
+        },
+        {
+          "text": "発言を",
+          "reading": "はつげんを",
+          "meaning": "their words"
+        },
+        {
+          "text": "のみ込んだ",
+          "reading": "のみこんだ",
+          "meaning": "swallowed"
+        },
+        {
+          "text": "人が",
+          "reading": "ひとが",
+          "meaning": "people"
+        },
+        {
+          "text": "いたのだ。",
+          "reading": "いたのだ。",
+          "meaning": "there were"
+        },
+        {
+          "text": "沈黙を",
+          "reading": "ちんもくを",
+          "meaning": "silence"
+        },
+        {
+          "text": "同意と",
+          "reading": "どういと",
+          "meaning": "agreement"
+        },
+        {
+          "text": "解釈すれば、",
+          "reading": "かいしゃくすれば、",
+          "meaning": "if interpreted as"
+        },
+        {
+          "text": "記録は",
+          "reading": "きろくは",
+          "meaning": "the record"
+        },
+        {
+          "text": "整う。",
+          "reading": "ととのう。",
+          "meaning": "looks tidy"
+        },
+        {
+          "text": "だが、",
+          "reading": "だが、",
+          "meaning": "but"
+        },
+        {
+          "text": "その",
+          "reading": "その",
+          "meaning": "that"
+        },
+        {
+          "text": "整然さゆえに",
+          "reading": "せいぜんさゆえに",
+          "meaning": "because of neatness"
+        },
+        {
+          "text": "失われる",
+          "reading": "うしなわれる",
+          "meaning": "lost"
+        },
+        {
+          "text": "事実もある。",
+          "reading": "じじつもある。",
+          "meaning": "there are facts too"
+        },
+        {
+          "text": "次の",
+          "reading": "つぎの",
+          "meaning": "the next"
+        },
+        {
+          "text": "会議で、",
+          "reading": "かいぎで、",
+          "meaning": "at the meeting"
+        },
+        {
+          "text": "私は",
+          "reading": "わたしは",
+          "meaning": "I"
+        },
+        {
+          "text": "決定に至るまでの",
+          "reading": "けっていにいたるまでの",
+          "meaning": "leading to the decision"
+        },
+        {
+          "text": "懸念も",
+          "reading": "けねんも",
+          "meaning": "concerns too"
+        },
+        {
+          "text": "残すよう",
+          "reading": "のこすよう",
+          "meaning": "so they would be kept"
+        },
+        {
+          "text": "提案した。",
+          "reading": "ていあんした。",
+          "meaning": "proposed"
+        },
+        {
+          "text": "効率を",
+          "reading": "こうりつを",
+          "meaning": "efficiency"
+        },
+        {
+          "text": "損なうとの",
+          "reading": "そこなうとの",
+          "meaning": "that it would harm"
+        },
+        {
+          "text": "声もあったが、",
+          "reading": "こえもあったが、",
+          "meaning": "there were voices but"
+        },
+        {
+          "text": "記録すべきなのは",
+          "reading": "きろくすべきなのは",
+          "meaning": "what should be recorded"
+        },
+        {
+          "text": "結論だけではないはずだ。",
+          "reading": "けつろんだけではないはずだ。",
+          "meaning": "surely is not only the conclusion"
+        }
+      ]
+    },
+    {
+      "id": "draft-n1-5",
+      "level": "N1",
+      "title": "名前のない仕事",
+      "english": "The work without a name",
+      "text": "展示会の準備が佳境に入った頃、担当者が倒れ、私は調整役を引き継ぐことになった。資料を見れば済むと思っていたが、連絡先の一覧だけでは何も進まなかった。相手ごとに異なる事情をくみ取り、頼む順番を変える。そうした判断の積み重ねが、予定を支えていたのである。無事に開幕した後、私は報告書の担当欄を書き直した。成果として数えにくいからといって、その働きが存在しなかったことにはならない。",
+      "characters": 188,
+      "sampleChunks": [
+        "展示会の",
+        "準備が",
+        "佳境に",
+        "入った",
+        "頃、",
+        "担当者が",
+        "倒れ、",
+        "私は",
+        "調整役を",
+        "引き継ぐ",
+        "ことになった。"
+      ],
+      "status": "editorial draft",
+      "appId": "unnamed-work",
+      "phrases": [
+        {
+          "text": "展示会の",
+          "reading": "てんじかいの",
+          "meaning": "the exhibition’s"
+        },
+        {
+          "text": "準備が",
+          "reading": "じゅんびが",
+          "meaning": "preparations"
+        },
+        {
+          "text": "佳境に",
+          "reading": "かきょうに",
+          "meaning": "to a crucial stage"
+        },
+        {
+          "text": "入った",
+          "reading": "はいった",
+          "meaning": "entered"
+        },
+        {
+          "text": "頃、",
+          "reading": "ころ、",
+          "meaning": "around the time"
+        },
+        {
+          "text": "担当者が",
+          "reading": "たんとうしゃが",
+          "meaning": "the person in charge"
+        },
+        {
+          "text": "倒れ、",
+          "reading": "たおれ、",
+          "meaning": "fell ill and"
+        },
+        {
+          "text": "私は",
+          "reading": "わたしは",
+          "meaning": "I"
+        },
+        {
+          "text": "調整役を",
+          "reading": "ちょうせいやくを",
+          "meaning": "the coordinating role"
+        },
+        {
+          "text": "引き継ぐことになった。",
+          "reading": "ひきつぐことになった。",
+          "meaning": "had to take over"
+        },
+        {
+          "text": "資料を",
+          "reading": "しりょうを",
+          "meaning": "the documents"
+        },
+        {
+          "text": "見れば",
+          "reading": "みれば",
+          "meaning": "if I looked at"
+        },
+        {
+          "text": "済むと",
+          "reading": "すむと",
+          "meaning": "that it would be enough"
+        },
+        {
+          "text": "思っていたが、",
+          "reading": "おもっていたが、",
+          "meaning": "had thought but"
+        },
+        {
+          "text": "連絡先の",
+          "reading": "れんらくさきの",
+          "meaning": "the contacts’"
+        },
+        {
+          "text": "一覧だけでは",
+          "reading": "いちらんだけでは",
+          "meaning": "with only a list"
+        },
+        {
+          "text": "何も",
+          "reading": "なにも",
+          "meaning": "anything"
+        },
+        {
+          "text": "進まなかった。",
+          "reading": "すすまなかった。",
+          "meaning": "did not move forward"
+        },
+        {
+          "text": "相手ごとに",
+          "reading": "あいてごとに",
+          "meaning": "for each person"
+        },
+        {
+          "text": "異なる",
+          "reading": "ことなる",
+          "meaning": "different"
+        },
+        {
+          "text": "事情を",
+          "reading": "じじょうを",
+          "meaning": "circumstances"
+        },
+        {
+          "text": "くみ取り、",
+          "reading": "くみとり、",
+          "meaning": "understanding"
+        },
+        {
+          "text": "頼む",
+          "reading": "たのむ",
+          "meaning": "ask"
+        },
+        {
+          "text": "順番を",
+          "reading": "じゅんばんを",
+          "meaning": "the order"
+        },
+        {
+          "text": "変える。",
+          "reading": "かえる。",
+          "meaning": "change"
+        },
+        {
+          "text": "そうした",
+          "reading": "そうした",
+          "meaning": "such"
+        },
+        {
+          "text": "判断の",
+          "reading": "はんだんの",
+          "meaning": "decisions’"
+        },
+        {
+          "text": "積み重ねが、",
+          "reading": "つみかさねが、",
+          "meaning": "accumulation"
+        },
+        {
+          "text": "予定を",
+          "reading": "よていを",
+          "meaning": "the schedule"
+        },
+        {
+          "text": "支えていたのである。",
+          "reading": "ささえていたのである。",
+          "meaning": "was what supported"
+        },
+        {
+          "text": "無事に",
+          "reading": "ぶじに",
+          "meaning": "successfully"
+        },
+        {
+          "text": "開幕した",
+          "reading": "かいまくした",
+          "meaning": "opened"
+        },
+        {
+          "text": "後、",
+          "reading": "あと、",
+          "meaning": "after"
+        },
+        {
+          "text": "私は",
+          "reading": "わたしは",
+          "meaning": "I"
+        },
+        {
+          "text": "報告書の",
+          "reading": "ほうこくしょの",
+          "meaning": "the report’s"
+        },
+        {
+          "text": "担当欄を",
+          "reading": "たんとうらんを",
+          "meaning": "credits section"
+        },
+        {
+          "text": "書き直した。",
+          "reading": "かきなおした。",
+          "meaning": "rewrote"
+        },
+        {
+          "text": "成果として",
+          "reading": "せいかとして",
+          "meaning": "as achievements"
+        },
+        {
+          "text": "数えにくいからといって、",
+          "reading": "かぞえにくいからといって、",
+          "meaning": "just because it is hard to count"
+        },
+        {
+          "text": "その",
+          "reading": "その",
+          "meaning": "that"
+        },
+        {
+          "text": "働きが",
+          "reading": "はたらきが",
+          "meaning": "work"
+        },
+        {
+          "text": "存在しなかった",
+          "reading": "そんざいしなかった",
+          "meaning": "did not exist"
+        },
+        {
+          "text": "ことにはならない。",
+          "reading": "ことにはならない。",
+          "meaning": "does not mean that"
+        }
+      ]
+    }
+  ]
+}

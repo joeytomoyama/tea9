@@ -1,0 +1,12 @@
+{
+  "date": "2026-11-03",
+  "version": "1.2",
+  "unitTests": 24,
+  "deviceTests": 17,
+  "failures": 0,
+  "deviceApi": 37,
+  "apk": "app/build/outputs/apk/debug/tea9-1.2-debug.apk",
+  "sha256": "d7219bd779bcd756fdb671e9b6e66ffd0255f129ce96f9523de298df2e8cac0a",
+  "sound": "Kenney Interface Sounds confirmation_001.ogg, CC0",
+  "progress": "Version-2 bookmarks/history preserved by schema-3 migration"
+}

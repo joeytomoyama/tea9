@@ -1,0 +1,10 @@
+{
+  "date": "2026-11-04",
+  "version": "1.3",
+  "unitTests": 24,
+  "lintErrors": 0,
+  "change": "Two native LONG_PRESS haptic taps 65 ms apart; three CC0 sound alternatives supplied for audition, app sound unchanged.",
+  "physicalHapticStrength": "Requires feedback on the user\u2019s phone; device-specific tuning applies.",
+  "apk": "app/build/outputs/apk/debug/tea9-1.3-debug.apk",
+  "sha256": "6e53107e6328110ea9f6f6fba834fc25078b26152bfa01cd4bfbfe8006e964e4"
+}

@@ -1,0 +1,12 @@
+run started: 5 tests
+11-05 23:06:42.358  4004  4043 I TestRunner: started: fastRewardHasLargerImpulseAndBothSettlePromptly(com.example.tea9.RecallShakeTest)
+11-05 23:06:57.617  4004  4043 I TestRunner: finished: fastRewardHasLargerImpulseAndBothSettlePromptly(com.example.tea9.RecallShakeTest)
+11-05 23:06:57.621  4004  4043 I TestRunner: started: rapidRewardKeepsCurrentTransformRatherThanSnappingBack(com.example.tea9.RecallShakeTest)
+11-05 23:06:59.155  4004  4043 I TestRunner: finished: rapidRewardKeepsCurrentTransformRatherThanSnappingBack(com.example.tea9.RecallShakeTest)
+11-05 23:06:59.165  4004  4043 I TestRunner: started: disabledSystemAnimationsLeaveNoTransformOrFloatingLabel(com.example.tea9.RecallShakeTest)
+11-05 23:07:00.131  4004  4043 I TestRunner: finished: disabledSystemAnimationsLeaveNoTransformOrFloatingLabel(com.example.tea9.RecallShakeTest)
+11-05 23:07:00.135  4004  4043 I TestRunner: started: rewardAudioAndVolumeButtonsUseMediaStream(com.example.tea9.RecallAudioTest)
+11-05 23:07:01.045  4004  4043 I TestRunner: finished: rewardAudioAndVolumeButtonsUseMediaStream(com.example.tea9.RecallAudioTest)
+11-05 23:07:01.048  4004  4043 I TestRunner: started: earlyCommitAwardsOnceAndRevealedHiraganaAwardsNothing(com.example.tea9.PracticeScreenTest)
+11-05 23:07:15.107  4004  4043 I TestRunner: finished: earlyCommitAwardsOnceAndRevealedHiraganaAwardsNothing(com.example.tea9.PracticeScreenTest)
+11-05 23:07:15.112  4004  4043 I TestRunner: run finished: 5 tests, 0 failed, 0 ignored

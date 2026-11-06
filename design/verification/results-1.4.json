@@ -1,0 +1,26 @@
+{
+  "date": "2026-11-05",
+  "version": "1.4",
+  "versionCode": 5,
+  "unitTests": {
+    "tests": 25,
+    "failures": 0,
+    "errors": 0
+  },
+  "deviceTests": {
+    "tests": 19,
+    "failures": 0,
+    "errors": 0
+  },
+  "lintErrors": 0,
+  "changes": [
+    "Before translation at 3s: confirmation_002, stronger triple haptic, larger carousel shake",
+    "Before hiragana at 8s: confirmation_003, medium double haptic, smaller carousel shake",
+    "Media audio routing, STREAM_MUSIC volume keys, explicit zero-volume playback guard"
+  ],
+  "points": "Both tiers award +1; existing SQLite schema and progress retained",
+  "haptics": "Capability-checked click compositions at 0.7/1.0; bounded fallbacks; honors system haptic preference. Physical force requires user phone evaluation.",
+  "emulatorDatabase": "Backed up and restored byte-for-byte after test suite",
+  "apk": "app/build/outputs/apk/debug/tea9-1.4-debug.apk",
+  "sha256": "2200c065152c6f12fed47696426aa9d4e675ecc890d8d5614f192563dae4afd3"
+}

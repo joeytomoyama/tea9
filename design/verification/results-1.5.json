@@ -1,0 +1,52 @@
+{
+  "date": "2026-11-05",
+  "version": "1.5",
+  "versionCode": 6,
+  "unitTests": {
+    "tests": 28,
+    "failures": 0,
+    "errors": 0
+  },
+  "deviceTests": {
+    "tests": 21,
+    "failures": 0,
+    "errors": 0
+  },
+  "lintErrors": 0,
+  "feedbackLintWarnings": 0,
+  "hapticPolicyCoverage": {
+    "apis": [
+      24,
+      28,
+      29,
+      30,
+      31,
+      33,
+      37
+    ],
+    "capabilities": [
+      "click + thud",
+      "click only",
+      "no primitives"
+    ],
+    "selection": "Capability-based; no manufacturer/model checks"
+  },
+  "motionChecks": [
+    "Stronger fast impulse and prompt settling",
+    "Rapid retrigger retains transform",
+    "System duration scale zero leaves no movement/label"
+  ],
+  "preserved": [
+    "confirmation_003 for hiragana / 002 for translation",
+    "+1 for both tiers",
+    "normal media volume / zero-volume guard",
+    "SQLite progress and test history schema"
+  ],
+  "limitations": [
+    "Physical Samsung/Pixel/Xiaomi motor quality not tested",
+    "No release-build frame-time benchmark; no measured FPS claims"
+  ],
+  "emulatorData": "No package existed before test run; test-created database removed after testing; earlier backups preserved",
+  "apk": "app/build/outputs/apk/debug/tea9-1.5-debug.apk",
+  "sha256": "78d8f7d2a72957bc033eab5472b39066bf4557e9c6166ab211738c8cd0f7aec3"
+}
