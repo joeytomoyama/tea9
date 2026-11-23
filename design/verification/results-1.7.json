@@ -1,0 +1,35 @@
+{
+  "date": "2026-11-08",
+  "version": "1.7",
+  "versionCode": 8,
+  "unitTests": 30,
+  "deviceTests": 23,
+  "lintErrors": 0,
+  "behavior": [
+    "Same minute, score and mistakes continue across stories",
+    "Saved once at deadline; no automatic result navigation",
+    "Active draft, composition and keyboard focus retained; further typing is free",
+    "Whole toast opens selected result; Continue returns to retained draft",
+    "First result or strictly higher CPM is a new personal best; ties are not",
+    "Toast expires after 6 seconds or accessible recommended duration"
+  ],
+  "toastLibrary": "Official androidx.compose.material3 SnackbarHost and Snackbar (existing dependency); inline, no popup",
+  "libraryDecision": "Compose Sonner was evaluated but removed after keyboard/tap tests; no third-party toast runtime remains",
+  "deviceChecks": [
+    "Native touchscreen Gboard tap while toast visible",
+    "Toast auto-dismiss while input stays focused",
+    "Cross-story scoring and optional result navigation",
+    "Existing IME, timer, points, carousel and SQLite regression suite"
+  ],
+  "storage": "Existing SQLite schema retained; pre-test emulator database restored byte-for-byte before launch",
+  "figma": {
+    "fileKey": "9L62iI4VaP1KqWJgjNW1gY",
+    "flowNode": "43:539",
+    "completionNode": "105:832",
+    "toastInstance": "105:875",
+    "preservedExistingScreens": true,
+    "notes": "Updated editable flow, running next-story state, completion toast and optional results. No interactive prototype links between nested screen frames."
+  },
+  "apk": "app/build/outputs/apk/debug/tea9-1.7-debug.apk",
+  "sha256": "fadda63bfe4fba313cc90517cdf3908947c2f2de9d34d7365cb4c802fb51a8b4"
+}

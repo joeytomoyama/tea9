@@ -1,13 +1,17 @@
 # tea9
 
-Native Android Japanese typing practice, built with Kotlin, Jetpack Compose and Material 3.
+Native Android Japanese and Mandarin typing practice, built with Kotlin, Jetpack Compose and Material 3.
 Open this directory in Android Studio and run `app`.
 
 ## Practice
 
-The scrollable menu has 41 Japanese stories grouped from **(N6)** through **N5, N4,
-N3, N2, N1**. The header stays visible; level buttons jump to each group. (N6) is
-our custom starter tier, and N5–N1 are approximate editorial reading levels.
+Choose **Japanese** or **Mandarin** in the main menu; tea9 remembers the choice.
+There are 71 Japanese texts grouped from **Very basic** through **N5–N1**, plus
+30 Simplified Chinese texts: three **Very basic** introductions, followed by three
+each at suggested **HSK 3.0 levels 1–9**.
+Levels are editorial reading estimates. The Japanese shortcuts stay in one row;
+the nine HSK shortcuts scroll horizontally. The header remains visible while the
+story list scrolls. Very basic is a mostly kana introduction to Japanese typing.
 Tap a story card to resume
 at its saved word. The profile icon opens your local test history. The stopwatch is
 off by default, and stays available at the top right during typing.
@@ -15,27 +19,30 @@ off by default, and stays available at the top right during typing.
 - The current word stays centered, with the previous word on the left and the next
   on the right. Previous words use leading ellipses; next words use trailing ellipses.
   The first previous slot and last next slot stay empty. Navigation animates for 280 ms.
-- Meaning appears after 3 seconds, hiragana after 8 seconds on each word.
+- Meaning appears after 3 seconds; the reading (hiragana or pinyin) appears after 8 seconds. Both
+  hints use the full card width; they truncate only at the card edges, independently
+  of the three written-word slots.
 - Practice chunks separate clear word boundaries while keeping particles,
   verb inflections and lexical compounds together. The chunk review preserves
   each full story and reading; existing bookmarks migrate to the same text position.
-- Use any Japanese keyboard, including T9. IME composition and candidate selection
+- Use any compatible keyboard, including T9. IME composition and candidate selection
   do not advance the word. Committing a matching Japanese form or reading advances
-  automatically; final punctuation is optional.
+  automatically; final punctuation is optional. In Mandarin, commit the matching
+  Simplified Chinese characters; pinyin is the reading hint rather than accepted input.
 - Backspace only edits the current draft. Correctly completed words stay locked;
   deleting on an empty draft leaves your position and saved progress unchanged.
 - Story progress is shown as a percentage and progress bar. **Back** and **Restart**
   sit side by side. Restart asks for confirmation and only resets that story.
 - Free practice continues into the next bundled story when a story is completed.
-  Saved bookmarks are independent for each story. After finishing all 41, use
-  Restart to repeat a story.
+  Saved bookmarks are independent for each story. After finishing all 71 Japanese texts, use
+  Restart to repeat a story. Mandarin continuation stays within its own 30 texts.
 
 ## Early recall points
 
-Confirm a correct chunk before its hiragana starts appearing at 8 seconds to earn
+Confirm a correct chunk before its reading starts appearing at 8 seconds to earn
 **+1 recall point**, in either mode. Before the translation starts at 3 seconds,
 confirmation_002 plays with a stronger deep bump and larger playful bounce.
-From 3 seconds until hiragana starts at 8 seconds, confirmation_003 plays with a
+From 3 seconds until the reading starts at 8 seconds, confirmation_003 plays with a
 softer bump and smaller bounce on supported motors. Both sounds are CC0 Kenney assets. The header
 counter also pulses with a rising +1. IME composition alone earns nothing.
 
@@ -56,23 +63,39 @@ sound source, license and preview.
 
 Switch the stopwatch on at any point, including while composing a word. The current
 word and draft stay in place, and the timer appears at **01:00** opposite the
-percentage. It stays armed until you insert or replace text, including Japanese IME
+percentage. It stays armed until you insert or replace text, including IME
 composition. Focusing the field, moving the cursor, or deleting text does not start
 it. Once started, the countdown keeps running even if you clear the draft. Switching
 off continues Free typing immediately and discards the unfinished attempt. Back and Restart also discard an unfinished attempt.
 
 The timer uses monotonic elapsed time and includes time in the background and
-activity recreation. If the story ends before the deadline, the test is invalid
-and is not added to history or continued into another story. A killed application
-cannot resume an active test; completed history and word bookmarks remain saved.
+activity recreation. Finishing a story advances to the next with the same deadline
+and accumulated score. Timed practice can wrap through the library when necessary.
+A killed application cannot resume an active test; completed history and bookmarks
+remain saved.
 
-Only completed 60-second attempts are recorded. CPM counts the confirmed hiragana
-reading's letters, excluding punctuation. Completed words are locked and counted
+Only completed 60-second attempts are recorded. Japanese CPM counts the confirmed hiragana reading's letters; Mandarin counts
+confirmed Hanzi. Punctuation is excluded. Completed words are locked and counted
 once; words completed before the starting point are not credited. A word already
 partly typed when new input starts the countdown is excluded from that attempt's
-score. The result screen shows CPM, personal best, test count and incorrect
-confirmations. Profile plots real saved results with GraphView and lists their dates.
-There is no fabricated history.
+score. At 60 seconds the score is saved exactly once and the user keeps typing in
+Free mode, retaining the draft, composition, keyboard focus and story position.
+
+Android's official Material 3 SnackbarHost library shows a tappable toast-style
+message below the header for six seconds (extended by accessibility settings).
+The host renders inline without a separate window, preserving real keyboard taps. It
+shows the CPM and “New personal best” only for the first test or a score strictly
+above the previous best; ties say “Test complete”. The whole toast opens the existing
+result screen. Continue typing / system Back returns to the retained draft; Test
+again arms a new minute at the current position. Viewing results explicitly cancels
+any newer unfinished attempt. The score remains available in Profile after the
+toast disappears. A third-party Sonner popup was evaluated and removed after real
+touch tests; Material 3 is already a project dependency and adds no new runtime.
+
+The result screen shows CPM, personal best, test count and incorrect confirmations.
+Its story label identifies where the attempt started, even if it spanned stories.
+Profile plots real saved results with GraphView and lists their dates. No fabricated
+history is included.
 
 ## Local data and future backend
 
@@ -84,7 +107,7 @@ readings and English hints, in addition to the original 小さな一歩.
 with 1,393 annotated chunks. The original 11 stories retain their IDs and bookmarks. Vocabulary level
 is provisional, not a certified JLPT classification.
 
-This version has no custom keyboard, accounts, Mandarin, or network requests.
+This version has no custom keyboard, accounts, or network requests.
 TODOs mark story loading and test-result synchronization for a future NativeFingers
 repository. Reference assets in `design/reference` come from the approved Figma file;
 the sample chart is reference only. The app draws actual history using
@@ -105,15 +128,36 @@ SplashScreen provides the launch treatment across supported Android versions.
 ```
 
 Unit coverage includes input validation, timer boundaries, switching modes, early
-story completion, scoring, forward progression and all 41 stories' reading data.
+story completion, scoring, forward progression and all 101 texts' reading data.
 Device coverage includes IME composition/commit, soft and physical Backspace,
 mode switching with a draft, carousel boundaries and SQLite persistence.
 
-Verified on 5 November 2026: version 1.6 debug APK build, 28 unit tests, 5 focused
-emulator tests on API 37, and lint with zero errors. Focused checks cover bounce
-strength/settling with real carousel transitions, rapid retrigger continuity,
-disabled animations, media routing and reward scoring. The previous 1.5 full suite
-passed 21 device tests. Haptic policy tests cover API 24–37 and supported/unsupported
-THUD motors. Test-created emulator state was removed after testing. Physical motor
-quality across brands and release-build frame timing have not been measured. The
-current GraphView artifact uses Jetifier; migrate it before Android Gradle Plugin 10.
+Verified on 14 November 2026: version 1.11 debug APK build, 38 unit tests, 29 emulator
+tests on API 37, and lint with zero errors. Tests cover cross-story timing/scoring,
+completion without interruption, retained active composition, real Gboard touch
+input during the toast, timed dismissal, tapping results and restoring the draft.
+Previous input, reward, carousel, timer and SQLite checks also pass. The emulator's
+pre-test database was restored; completed history/bookmarks/points retain schema 3.
+Figma's editable one-minute flow was updated and visually checked for 1.7; the 1.8 text expansion is bundled in Android. Physical haptic
+quality and release frame timing across manufacturers have not been benchmarked.
+Version 1.9 also verifies both hints fit the full card width and ellipsize only at
+its edge; the selected grammar panel remains a Figma design.
+The current GraphView artifact uses Jetifier; migrate it before AGP 10.
+
+## Mandarin
+
+Mandarin has the same timer, saved bookmarks, restart, forward-only commits,
+full-width hints, two recall reward tiers, sound, bounce, haptics and optional test
+results toast. Meaning appears at 3 seconds and pinyin at 8 seconds. Android gets
+`zh-CN` for the keyboard-language hint (`ja-JP` for Japanese); the system keyboard
+retains the final choice. No keyboard is bundled or forced.
+
+Mandarin CPM counts confirmed Hanzi excluding punctuation; Japanese preserves its
+existing kana-letter count. Graphs and personal bests are separate by language.
+Recall points remain a shared total. Tests and bookmarks keep schema 3, and old
+Japanese IDs/data are retained. Selection is stored in `tea9_settings` preferences.
+No backend or runtime pronunciation service is required.
+
+See [Mandarin catalogue and framework sources](design/stories/mandarin/README.md).
+The 7–9 official syllabus is shared; the app offers three editorial difficulty
+subgroups. The grammar panel remains Figma-only for both languages.

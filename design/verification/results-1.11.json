@@ -1,0 +1,11 @@
+{
+  "version": "1.11",
+  "japaneseTexts": 71,
+  "mandarinTexts": 30,
+  "veryBasicTexts": 3,
+  "unitTests": 38,
+  "emulatorTests": 29,
+  "lintErrors": 0,
+  "existingEmulatorDataRestored": true,
+  "sha256": "990b0a59680ef1012122b441596a69b6dfc8fad2320b3b8fed6b0427c7ae2697"
+}

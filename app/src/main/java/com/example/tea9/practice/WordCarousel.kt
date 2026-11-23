@@ -6,7 +6,6 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -60,7 +59,7 @@ fun WordCarousel(story: Story, currentIndex: Int, wordElapsedMs: Long, modifier:
                     maxWidth / 2 + step * (index - currentIndex) - targetWidth / 2,
                     tween(280), label = "word position"
                 )
-                // Fit the whole current word; ellipsis is for neighboring previews.
+                // Keep the written words in their own slots; hints use the full card below.
                 val currentSize = minOf(30f, centerWidth.value / word.text.length / fontScale)
                 val size by animateFloatAsState(if (active) currentSize else 18f, tween(280), label = "word size")
                 val opacity by animateFloatAsState(if (active) 1f else 0.5f, tween(280), label = "word emphasis")
@@ -77,8 +76,6 @@ fun WordCarousel(story: Story, currentIndex: Int, wordElapsedMs: Long, modifier:
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.Center
                 ) {
-                    TimedHint(word.meaning, active && wordElapsedMs >= TypingRules.MEANING_DELAY_MS, false)
-                    Spacer(Modifier.height(8.dp))
                     Text(
                         word.text,
                         Modifier.fillMaxWidth().height(40.dp).alpha(opacity),
@@ -87,20 +84,26 @@ fun WordCarousel(story: Story, currentIndex: Int, wordElapsedMs: Long, modifier:
                         overflow = if (index < currentIndex) TextOverflow.StartEllipsis else TextOverflow.Ellipsis,
                         color = if (active) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant
                     )
-                    Spacer(Modifier.height(8.dp))
-                    TimedHint(word.reading, active && wordElapsedMs >= TypingRules.READING_DELAY_MS, true)
                 }
             }
+            // Hints are independent of the three written-word slots. Only truncate
+            // when a hint exceeds the full available width inside the card padding.
+            val current = story.phrases[currentIndex]
+            TimedHint(current.meaning, wordElapsedMs >= TypingRules.MEANING_DELAY_MS, false,
+                Modifier.align(Alignment.TopCenter).offset(y = 8.dp))
+            TimedHint(current.reading, wordElapsedMs >= TypingRules.READING_DELAY_MS, true,
+                Modifier.align(Alignment.BottomCenter).offset(y = (-8).dp))
         }
     }
 }
 
 @Composable
-private fun TimedHint(value: String, revealed: Boolean, reading: Boolean) {
+private fun TimedHint(value: String, revealed: Boolean, reading: Boolean, modifier: Modifier) {
     val opacity by animateFloatAsState(if (revealed) 1f else 0f, tween(1_000), label = "hint reveal")
     Text(
         if (revealed) value else "",
-        Modifier.fillMaxWidth().height(28.dp).alpha(opacity),
+        modifier.fillMaxWidth().height(28.dp).alpha(opacity)
+            .testTag(if (reading) "readingHint" else "meaningHint"),
         fontSize = if (reading) 16.sp else 14.sp, lineHeight = 28.sp,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
         textAlign = TextAlign.Center, maxLines = 1, overflow = TextOverflow.Ellipsis

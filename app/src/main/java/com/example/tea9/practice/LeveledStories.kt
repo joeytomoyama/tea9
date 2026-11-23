@@ -1,236 +1,336 @@
 package com.example.tea9.practice
 
-/** Thirty original short stories; reviewed readings and English hints are bundled offline. */
+/** Original stories, letters and informational texts with offline readings and English hints. */
 internal val leveledStories = listOf(
+    story("first-greetings", "はじめまして", "First greetings", """
+        はじめまして。|はじめまして。|nice to meet you
+        わたしは|わたしは|I
+        あきです。|あきです。|am Aki
+        にほんごを|にほんごを|Japanese
+        べんきょうします。|べんきょうします。|study
+        これは|これは|this
+        わたしの|わたしの|my
+        ノートです。|のーとです。|is a notebook
+        ここに|ここに|here
+        なまえを|なまえを|a name
+        かきます。|かきます。|write
+        あなたの|あなたの|your
+        なまえは|なまえは|name
+        なんですか。|なんですか。|what is it?
+        ゆっくり|ゆっくり|slowly
+        おしえて|おしえて|tell me
+        ください。|ください。|please
+        よろしく|よろしく|pleased to
+        おねがいします。|おねがいします。|meet you
+    """, difficulty = Difficulty.N6),
+    story("typing-first-steps", "ゆっくりかこう", "Let's type slowly", """
+        まず、|まず、|first
+        「あ」を|「あ」を|the character a
+        かきます。|かきます。|type
+        つぎは|つぎは|next
+        「い」です。|「い」です。|the character i
+        「あい」と|「あい」と|the word ai
+        かけました。|かけました。|managed to type
+        こんどは|こんどは|this time
+        「ねこ」と|「ねこ」と|the word neko
+        かきます。|かきます。|type
+        ねこは|ねこは|a cat
+        すきですか。|すきですか。|do you like?
+        いそがなくても|いそがなくても|even without rushing
+        いいです。|いいです。|it is okay
+        すこしずつ|すこしずつ|little by little
+        かきましょう。|かきましょう。|let's type
+    """, difficulty = Difficulty.N6),
+    story("desk-things", "つくえの上", "On the desk", """
+        つくえの|つくえの|the desk's
+        上に|うえに|on top
+        ペンが|ぺんが|a pen
+        あります。|あります。|there is
+        ノートも|のーとも|a notebook too
+        あります。|あります。|there is
+        ペンは|ぺんは|the pen
+        あおいです。|あおいです。|is blue
+        ノートは|のーとは|the notebook
+        しろいです。|しろいです。|is white
+        わたしは|わたしは|I
+        ペンを|ぺんを|the pen
+        もちます。|もちます。|hold
+        ノートに|のーとに|in the notebook
+        一つ|ひとつ|one
+        まるを|まるを|circle
+        かきます。|かきます。|draw
+        つぎは|つぎは|next
+        二つです。|ふたつです。|there are two
+    """, difficulty = Difficulty.N6),
+    story("rain-sounds", "あめのおと", "The sound of rain", """
+        あめです。|あめです。|it is raining
+        ぽつぽつと|ぽつぽつと|pitter-patter
+        おとが|おとが|a sound
+        します。|します。|can be heard
+        まどの|まどの|the window's
+        そとを|そとを|outside
+        みます。|みます。|look at
+        ねこが|ねこが|a cat
+        います。|います。|is there
+        ねこは|ねこは|the cat
+        いえに|いえに|into the house
+        はいります。|はいります。|comes
+        わたしも|わたしも|I too
+        なかに|なかに|inside
+        います。|います。|stay
+        あたたかい|あたたかい|warm
+        おちゃを|おちゃを|tea
+        のみます。|のみます。|drink
+    """, difficulty = Difficulty.N6),
+    story("tiny-postcard", "みじかいおてがみ", "A little letter", """
+        ゆきさんへ。|ゆきさんへ。|to Yuki
+        おげんきですか。|おげんきですか。|how are you?
+        わたしは|わたしは|I
+        げんきです。|げんきです。|am well
+        きょうは|きょうは|today
+        うみを|うみを|the sea
+        みました。|みました。|saw
+        あおくて、|あおくて、|blue and
+        きれいでした。|きれいでした。|beautiful
+        ちいさい|ちいさい|small
+        かいも|かいも|shells too
+        ありました。|ありました。|there were
+        また|また|again
+        いっしょに|いっしょに|together
+        いきたいです。|いきたいです。|want to go
+        では、|では、|well then
+        またね。|またね。|see you
+        あきより。|あきより。|from Aki
+    """, difficulty = Difficulty.N6),
     story("morning-water", "あさの水", "Morning water", """
         あさです。|あさです。|it is morning
-        私は|わたしは|I
+        わたしは|わたしは|I
         水を|みずを|water
         のみます。|のみます。|drink
         水は|みずは|the water
         つめたいです。|つめたいです。|is cold
-        母は|ははは|my mother
+        ははは|ははは|my mother
         おちゃを|おちゃを|tea
         のみます。|のみます。|drinks
-        父も|ちちも|my father too
+        ちちも|ちちも|my father too
         おちゃを|おちゃを|tea
         のみます。|のみます。|drinks
         テーブルの|てーぶるの|the table’s
         上に|うえに|on top
         パンが|ぱんが|bread
         あります。|あります。|there is
-        私は|わたしは|I
+        わたしは|わたしは|I
         パンを|ぱんを|bread
         一つ|ひとつ|one
         たべます。|たべます。|eat
         おとうとは|おとうとは|my younger brother
         二つ|ふたつ|two
         たべます。|たべます。|eats
-        今日は|きょうは|today
+        きょうは|きょうは|today
         日よう日です。|にちようびです。|is Sunday
-        学校は|がっこうは|school
+        がっこうは|がっこうは|school
         ありません。|ありません。|there is none
-        外は|そとは|outside
+        そとは|そとは|outside
         いい|いい|good
         てんきです。|てんきです。|the weather is
-        私と|わたしと|I and
+        わたしと|わたしと|I and
         おとうとは|おとうとは|my younger brother
-        外に|そとに|outside
-        出ます。|でます。|go out
-        白い|しろい|white
+        そとに|そとに|outside
+        でます。|でます。|go out
+        しろい|しろい|white
         ねこが|ねこが|a cat
         います。|います。|there is
         ねこは|ねこは|the cat
         小さいです。|ちいさいです。|is small
         おとうとは|おとうとは|my younger brother
         ねこを|ねこを|the cat
-        見ます。|みます。|looks at
-        私も|わたしも|I too
-        見ます。|みます。|look
+        みます。|みます。|looks at
+        わたしも|わたしも|I too
+        みます。|みます。|look
         ねこは|ねこは|the cat
         木の|きの|the tree’s
         下に|したに|underneath
         います。|います。|is there
-        私たちは|わたしたちは|we
+        わたしたちは|わたしたちは|we
         ねこに|ねこに|to the cat
         「おはよう」と|「おはよう」と|“good morning”
         いいます。|いいます。|say
     """, difficulty = Difficulty.N6),
-    story("white-cat", "白いねこ", "The white cat", """
-        家の|いえの|the house’s
-        前に|まえに|in front
-        白い|しろい|white
+    story("white-cat", "しろいねこ", "The white cat", """
+        いえの|いえの|the house’s
+        まえに|まえに|in front
+        しろい|しろい|white
         ねこが|ねこが|a cat
         います。|います。|there is
         ねこは|ねこは|the cat
         小さいです。|ちいさいです。|is small
         目は|めは|its eyes
-        青いです。|あおいです。|are blue
-        私は|わたしは|I
+        あおいです。|あおいです。|are blue
+        わたしは|わたしは|I
         ねこの|ねこの|the cat’s
         そばに|そばに|beside
         すわります。|すわります。|sit
         ねこは|ねこは|the cat
-        私を|わたしを|me
-        見ます。|みます。|looks at
-        私は|わたしは|I
+        わたしを|わたしを|me
+        みます。|みます。|looks at
+        わたしは|わたしは|I
         「こんにちは」と|「こんにちは」と|“hello”
         いいます。|いいます。|say
         ねこは|ねこは|the cat
-        私の|わたしの|my
+        わたしの|わたしの|my
         手を|てを|hand
         みます。|みます。|looks at
         おとうとも|おとうとも|my younger brother too
-        外に|そとに|outside
-        出ます。|でます。|comes out
+        そとに|そとに|outside
+        でます。|でます。|comes out
         おとうとは|おとうとは|my younger brother
         ねこが|ねこが|cats
         すきです。|すきです。|likes
         二人で|ふたりで|the two of us
         ねこを|ねこを|the cat
-        見ます。|みます。|look at
+        みます。|みます。|look at
         ねこは|ねこは|the cat
         木の|きの|the tree’s
         下に|したに|underneath
-        行きます。|いきます。|goes
+        いきます。|いきます。|goes
         そこは|そこは|that place
         すずしいです。|すずしいです。|is cool
-        私たちも|わたしたちも|we too
+        わたしたちも|わたしたちも|we too
         木の|きの|the tree’s
         下に|したに|underneath
-        行きます。|いきます。|go
+        いきます。|いきます。|go
         ねこは|ねこは|the cat
         そこで|そこで|there
         ねます。|ねます。|sleeps
-        私たちは|わたしたちは|we
+        わたしたちは|わたしたちは|we
         小さい|ちいさい|quiet
         こえで|こえで|in voices
         はなします。|はなします。|talk
-        今日は|きょうは|today
+        きょうは|きょうは|today
         いい|いい|good
         日です。|ひです。|is a day
     """, difficulty = Difficulty.N6),
-    story("way-to-school", "学校へのみち", "The way to school", """
-        私は|わたしは|I
-        七時に|しちじに|at seven o’clock
+    story("way-to-school", "がっこうへのみち", "The way to school", """
+        わたしは|わたしは|I
+        しちじに|しちじに|at seven o’clock
         おきます。|おきます。|wake up
         パンを|ぱんを|bread
         たべます。|たべます。|eat
         水を|みずを|water
         のみます。|のみます。|drink
-        八時に|はちじに|at eight o’clock
-        家を|いえを|the house
-        出ます。|でます。|leave
-        友だちも|ともだちも|my friend too
-        家を|いえを|the house
-        出ます。|でます。|leaves
-        友だちの|ともだちの|my friend’s
-        家は|いえは|house
-        私の|わたしの|my
-        家の|いえの|house’s
+        はちじに|はちじに|at eight o’clock
+        いえを|いえを|the house
+        でます。|でます。|leave
+        ともだちも|ともだちも|my friend too
+        いえを|いえを|the house
+        でます。|でます。|leaves
+        ともだちの|ともだちの|my friend’s
+        いえは|いえは|house
+        わたしの|わたしの|my
+        いえの|いえの|house’s
         となりです。|となりです。|is next door
         二人で|ふたりで|the two of us
-        学校に|がっこうに|to school
-        行きます。|いきます。|go
+        がっこうに|がっこうに|to school
+        いきます。|いきます。|go
         みちの|みちの|the road’s
-        右に|みぎに|on the right
+        みぎに|みぎに|on the right
         大きい|おおきい|big
         木が|きが|a tree
         あります。|あります。|there is
-        左に|ひだりに|on the left
+        ひだりに|ひだりに|on the left
         小さい|ちいさい|small
         川が|かわが|a river
         あります。|あります。|there is
         川の|かわの|the river’s
         水は|みずは|water
         きれいです。|きれいです。|is clear
-        赤い|あかい|red
-        花も|はなも|flowers too
+        あかい|あかい|red
+        はなも|はなも|flowers too
         あります。|あります。|there are
-        私たちは|わたしたちは|we
+        わたしたちは|わたしたちは|we
         川を|かわを|the river
-        見ます。|みます。|look at
-        学校は|がっこうは|the school
+        みます。|みます。|look at
+        がっこうは|がっこうは|the school
         川の|かわの|the river’s
         むこうです。|むこうです。|is on the other side
-        学校の|がっこうの|the school’s
-        前に|まえに|in front
-        先生が|せんせいが|a teacher
+        がっこうの|がっこうの|the school’s
+        まえに|まえに|in front
+        せんせいが|せんせいが|a teacher
         います。|います。|is there
-        私たちは|わたしたちは|we
+        わたしたちは|わたしたちは|we
         「おはようございます」と|「おはようございます」と|“good morning”
         いいます。|いいます。|say
-        先生は|せんせいは|the teacher
-        私たちを|わたしたちを|us
-        見ます。|みます。|looks at
+        せんせいは|せんせいは|the teacher
+        わたしたちを|わたしたちを|us
+        みます。|みます。|looks at
     """, difficulty = Difficulty.N6),
-    story("red-flower", "赤いはな", "The red flower", """
-        今日は|きょうは|today
-        母の|ははの|my mother’s
+    story("red-flower", "あかいはな", "The red flower", """
+        きょうは|きょうは|today
+        ははの|ははの|my mother’s
         たんじょう日です。|たんじょうびです。|is a birthday
-        私は|わたしは|I
+        わたしは|わたしは|I
         おとうとと|おとうとと|with my younger brother
-        店に|みせに|to a shop
-        行きます。|いきます。|go
-        店には|みせには|in the shop
-        花が|はなが|flowers
+        みせに|みせに|to a shop
+        いきます。|いきます。|go
+        みせには|みせには|in the shop
+        はなが|はなが|flowers
         たくさん|たくさん|many
         あります。|あります。|there are
-        赤い|あかい|red
-        花と|はなと|flowers and
-        白い|しろい|white
-        花が|はなが|flowers
+        あかい|あかい|red
+        はなと|はなと|flowers and
+        しろい|しろい|white
+        はなが|はなが|flowers
         あります。|あります。|there are
-        母は|ははは|my mother
-        赤い|あかい|red
-        花が|はなが|flowers
+        ははは|ははは|my mother
+        あかい|あかい|red
+        はなが|はなが|flowers
         すきです。|すきです。|likes
-        私は|わたしは|I
-        赤い|あかい|red
-        花を|はなを|flowers
+        わたしは|わたしは|I
+        あかい|あかい|red
+        はなを|はなを|flowers
         三つ|みっつ|three
         かいます。|かいます。|buy
         おとうとは|おとうとは|my younger brother
-        白い|しろい|white
-        花を|はなを|a flower
+        しろい|しろい|white
+        はなを|はなを|a flower
         一つ|ひとつ|one
         かいます。|かいます。|buys
         二人で|ふたりで|the two of us
-        家に|いえに|home
+        いえに|いえに|home
         かえります。|かえります。|return
-        母は|ははは|my mother
-        家に|いえに|at home
+        ははは|ははは|my mother
+        いえに|いえに|at home
         います。|います。|is
-        私たちは|わたしたちは|we
-        母に|ははに|to my mother
-        花を|はなを|the flowers
+        わたしたちは|わたしたちは|we
+        ははに|ははに|to my mother
+        はなを|はなを|the flowers
         あげます。|あげます。|give
-        母は|ははは|my mother
+        ははは|ははは|my mother
         「ありがとう」と|「ありがとう」と|“thank you”
         いいます。|いいます。|says
-        母は|ははは|my mother
-        花を|はなを|the flowers
+        ははは|ははは|my mother
+        はなを|はなを|the flowers
         テーブルの|てーぶるの|the table’s
         上に|うえに|on top
         おきます。|おきます。|puts
-        父も|ちちも|my father too
-        花を|はなを|the flowers
-        見ます。|みます。|looks at
+        ちちも|ちちも|my father too
+        はなを|はなを|the flowers
+        みます。|みます。|looks at
         みんなで|みんなで|all together
         ごはんを|ごはんを|a meal
         たべます。|たべます。|eat
-        私は|わたしは|I
+        わたしは|わたしは|I
         とても|とても|very
         うれしいです。|うれしいです。|am happy
     """, difficulty = Difficulty.N6),
     story("sunday-park", "日よう日のこうえん", "Sunday in the park", """
         日よう日です。|にちようびです。|it is Sunday
-        私と|わたしと|I and
-        父は|ちちは|my father
+        わたしと|わたしと|I and
+        ちちは|ちちは|my father
         こうえんに|こうえんに|to the park
-        行きます。|いきます。|go
+        いきます。|いきます。|go
         こうえんは|こうえんは|the park
-        家の|いえの|the house’s
+        いえの|いえの|the house’s
         ちかくです。|ちかくです。|is nearby
         大きい|おおきい|big
         木が|きが|trees
@@ -240,38 +340,38 @@ internal val leveledStories = listOf(
         下に|したに|underneath
         人が|ひとが|people
         います。|います。|there are
-        子どもも|こどもも|children too
+        こどもも|こどもも|children too
         たくさん|たくさん|many
         います。|います。|there are
-        私は|わたしは|I
-        父と|ちちと|with my father
+        わたしは|わたしは|I
+        ちちと|ちちと|with my father
         ボールで|ぼーるで|with a ball
         あそびます。|あそびます。|play
-        父は|ちちは|my father
+        ちちは|ちちは|my father
         ボールを|ぼーるを|the ball
         なげます。|なげます。|throws
-        私は|わたしは|I
+        わたしは|わたしは|I
         ボールを|ぼーるを|the ball
         とります。|とります。|catch
         小さい|ちいさい|small
-        子も|こも|a child too
+        こも|こも|a child too
         きます。|きます。|comes
         三人で|さんにんで|the three of us
         あそびます。|あそびます。|play
         とても|とても|very
         たのしいです。|たのしいです。|it is fun
-        十二時です。|じゅうにじです。|it is twelve o’clock
-        私は|わたしは|I
+        じゅうにじです。|じゅうにじです。|it is twelve o’clock
+        わたしは|わたしは|I
         おなかが|おなかが|my stomach
         すいています。|すいています。|is empty
-        父と|ちちと|with my father
-        家に|いえに|home
+        ちちと|ちちと|with my father
+        いえに|いえに|home
         かえります。|かえります。|return
-        家では|いえでは|at home
-        母が|ははが|my mother
+        いえでは|いえでは|at home
+        ははが|ははが|my mother
         ごはんを|ごはんを|a meal
         つくります。|つくります。|makes
-        私は|わたしは|I
+        わたしは|わたしは|I
         手を|てを|my hands
         あらいます。|あらいます。|wash
     """, difficulty = Difficulty.N6),
@@ -544,6 +644,143 @@ internal val leveledStories = listOf(
         料理を|りょうりを|cooking
         したいです。|したいです。|want to do
     """, difficulty = Difficulty.N5),
+    story("balcony-seeds", "小さなはち", "The little plant pot", """
+        まどの|まどの|the window's
+        近くに|ちかくに|near
+        小さな|ちいさな|small
+        はちが|はちが|plant pot
+        あります。|あります。|there is
+        先週、|せんしゅう、|last week
+        ここに|ここに|here
+        花の|はなの|flower
+        たねを|たねを|seeds
+        まきました。|まきました。|sowed
+        毎朝、|まいあさ、|every morning
+        水を|みずを|water
+        少し|すこし|a little
+        あげます。|あげます。|give
+        今日は|きょうは|today
+        小さな|ちいさな|small
+        はが|はが|leaves
+        二つ|ふたつ|two
+        出ていました。|でていました。|had appeared
+        まだ|まだ|still
+        花は|はなは|flowers
+        ありません。|ありません。|there are none
+        何色の|なにいろの|what color
+        花が|はなが|flowers
+        さきますか。|さきますか。|will bloom?
+        毎日|まいにち|every day
+        見るのが|みるのが|looking
+        楽しみです。|たのしみです。|is something to look forward to
+    """, difficulty = Difficulty.N5),
+    story("birthday-invitation", "たんじょう日の手紙", "A birthday invitation", """
+        けんさんへ。|けんさんへ。|to Ken
+        来週の|らいしゅうの|next week's
+        土曜日は|どようびは|Saturday
+        わたしの|わたしの|my
+        たんじょう日です。|たんじょうびです。|is my birthday
+        午後|ごご|in the afternoon
+        二時に|にじに|at two
+        家に|いえに|to my house
+        来ませんか。|きませんか。|would you like to come?
+        いっしょに|いっしょに|together
+        ケーキを|けーきを|cake
+        作りたいです。|つくりたいです。|want to make
+        いちごを|いちごを|strawberries
+        たくさん|たくさん|lots
+        買います。|かいます。|will buy
+        弟も|おとうとも|my younger brother too
+        手伝います。|てつだいます。|will help
+        駅から|えきから|from the station
+        家まで|いえまで|to my house
+        歩いて|あるいて|on foot
+        五分です。|ごふんです。|it is five minutes
+        返事を|へんじを|a reply
+        待っています。|まっています。|am waiting for
+    """, difficulty = Difficulty.N5),
+    story("first-snowball", "雪の日", "A snowy day", """
+        朝、|あさ、|in the morning
+        外が|そとが|outside
+        白く|しろく|white
+        なっていました。|なっていました。|had become
+        夜に|よるに|during the night
+        雪が|ゆきが|snow
+        ふったのです。|ふったのです。|had fallen
+        わたしは|わたしは|I
+        あたたかい|あたたかい|warm
+        ふくを|ふくを|clothes
+        着て、|きて、|put on and
+        外へ|そとへ|outside
+        出ました。|でました。|went
+        妹と|いもうとと|with my younger sister
+        雪を|ゆきを|snow
+        丸く|まるく|round
+        しました。|しました。|made
+        小さい|ちいさい|small
+        雪だるまが|ゆきだるまが|snowman
+        できました。|できました。|was finished
+        目には|めには|for its eyes
+        石を|いしを|stones
+        使いました。|つかいました。|used
+        昼には|ひるには|by noon
+        少し|すこし|a little
+        小さく|ちいさく|smaller
+        なりました。|なりました。|it had become
+    """, difficulty = Difficulty.N5),
+    story("tea-for-two", "お茶の時間", "Time for tea", """
+        父は|ちちは|my father
+        毎日|まいにち|every day
+        お茶を|おちゃを|tea
+        飲みます。|のみます。|drinks
+        今日は|きょうは|today
+        わたしが|わたしが|I
+        いれました。|いれました。|made it
+        まず、|まず、|first
+        お湯を|おゆを|hot water
+        わかしました。|わかしました。|boiled
+        つぎに、|つぎに、|next
+        急須に|きゅうすに|into the teapot
+        お茶の|おちゃの|tea
+        葉を|はを|leaves
+        入れました。|いれました。|put
+        お湯を|おゆを|hot water
+        入れて、|いれて、|poured in and
+        少し|すこし|a little
+        待ちました。|まちました。|waited
+        父と|ちちと|with my father
+        二人で|ふたりで|the two of us
+        飲みました。|のみました。|drank
+        いつもより|いつもより|more than usual
+        おいしく|おいしく|delicious
+        感じました。|かんじました。|it felt
+    """, difficulty = Difficulty.N5),
+    story("night-train-postcard", "電車からのはがき", "A postcard from the train", """
+        お母さんへ。|おかあさんへ。|to Mum
+        今、|いま、|now
+        電車に|でんしゃに|on a train
+        乗っています。|のっています。|am riding
+        まどから|まどから|from the window
+        山が|やまが|mountains
+        見えます。|みえます。|can be seen
+        川も|かわも|a river too
+        あります。|あります。|there is
+        さっき、|さっき、|a little while ago
+        駅で|えきで|at the station
+        おべんとうを|おべんとうを|a boxed lunch
+        買いました。|かいました。|bought
+        魚が|さかなが|fish
+        入っていて、|はいっていて、|was in it and
+        おいしかったです。|おいしかったです。|it was delicious
+        明日は|あしたは|tomorrow
+        海へ|うみへ|to the sea
+        行きます。|いきます。|will go
+        写真を|しゃしんを|photos
+        たくさん|たくさん|lots
+        とります。|とります。|will take
+        帰ったら|かえったら|when I get home
+        見せますね。|みせますね。|I'll show you
+    """, difficulty = Difficulty.N5),
     story("neighbor-garden", "となりの庭", "The garden next door", """
         引っ越してから、|ひっこしてから、|since moving
         隣の|となりの|next-door
@@ -772,6 +1009,142 @@ internal val leveledStories = listOf(
         家を|いえを|house
         訪ねたいと|たずねたいと|that I want to visit
         思っています。|おもっています。|am thinking
+    """, difficulty = Difficulty.N4),
+    story("ice-on-a-glass", "コップの外の水", "Water outside the glass", """
+        冷たい|つめたい|cold
+        水を|みずを|water
+        コップに|こっぷに|into a glass
+        入れると、|いれると、|when you pour
+        外側にも|そとがわにも|on the outside too
+        水が|みずが|water
+        つくことが|つくことが|collecting
+        あります。|あります。|can happen
+        水が|みずが|the water
+        もれた|もれた|leaked
+        わけでは|わけでは|that is
+        ありません。|ありません。|not the case
+        空気の|くうきの|in the air
+        中にある|なかにある|contained
+        水分が、|すいぶんが、|moisture
+        冷たい|つめたい|cold
+        コップで|こっぷで|on the glass
+        冷やされて|ひやされて|is cooled and
+        水の|みずの|water
+        つぶに|つぶに|droplets
+        なるのです。|なるのです。|becomes
+        暑い|あつい|hot
+        日に|ひに|on a day
+        飲み物を|のみものを|a drink
+        用意したら、|よういしたら、|when you prepare
+        外側も|そとがわも|the outside too
+        見てみて|みてみて|try looking at
+        ください。|ください。|please
+    """, difficulty = Difficulty.N4),
+    story("library-thank-you", "本をありがとう", "Thank you for the book", """
+        田中さんへ。|たなかさんへ。|to Tanaka
+        先月|せんげつ|last month
+        貸してくれた|かしてくれた|you lent me
+        本を、|ほんを、|the book
+        やっと|やっと|finally
+        読み終わりました。|よみおわりました。|finished reading
+        初めは|はじめは|at first
+        難しそうだと|むずかしそうだと|it seemed difficult
+        思いましたが、|おもいましたが、|I thought but
+        読むうちに|よむうちに|as I read
+        続きが|つづきが|what came next
+        気になって、|きになって、|caught my interest and
+        毎晩|まいばん|every night
+        開くように|ひらくように|to open it
+        なりました。|なりました。|I came to
+        特に|とくに|especially
+        最後の|さいごの|the final
+        手紙が|てがみが|letter
+        好きです。|すきです。|I like
+        今度|こんど|next time
+        会うときに|あうときに|when we meet
+        返します。|かえします。|I'll return it
+        よかったら、|よかったら、|if you like
+        感想も|かんそうも|our impressions too
+        話しましょう。|はなしましょう。|let's discuss
+    """, difficulty = Difficulty.N4),
+    story("market-mistake", "市場で買ったもの", "What I bought at the market", """
+        旅行先の|りょこうさきの|at my travel destination
+        市場で、|いちばで、|at the market
+        見たことのない|みたことのない|never seen before
+        野菜を|やさいを|a vegetable
+        買いました。|かいました。|bought
+        果物だと|くだものだと|it was fruit
+        思って、|おもって、|thinking
+        そのまま|そのまま|as it was
+        食べようと|たべようと|to eat
+        したのです。|したのです。|I tried
+        宿の|やどの|the inn's
+        人が|ひとが|host
+        それを見て、|それをみて、|seeing that
+        火を|ひを|heat
+        通したほうが|とおしたほうが|cooking it
+        いいと|いいと|would be better
+        教えてくれました。|おしえてくれました。|told me
+        一緒に|いっしょに|together
+        スープを|すーぷを|soup
+        作ることに|つくることに|to make
+        なりました。|なりました。|we decided
+        名前だけでなく、|なまえだけでなく、|not just its name
+        食べ方も|たべかたも|how to eat it too
+        覚えました。|おぼえました。|I learned
+    """, difficulty = Difficulty.N4),
+    story("birds-in-town", "町の鳥を見よう", "Watching birds in town", """
+        遠くへ|とおくへ|far away
+        行かなくても、|いかなくても、|even without going
+        鳥を|とりを|birds
+        見ることは|みることは|watching
+        できます。|できます。|is possible
+        近くの|ちかくの|nearby
+        公園にも|こうえんにも|in a park too
+        いろいろな|いろいろな|various
+        鳥が|とりが|birds
+        来ます。|きます。|come
+        朝、|あさ、|in the morning
+        静かに|しずかに|quietly
+        歩いて、|あるいて、|walk and
+        声を|こえを|their calls
+        聞いてみましょう。|きいてみましょう。|try listening
+        見つけたら、|みつけたら、|if you spot one
+        少し|すこし|a little
+        離れて|はなれて|stay away and
+        見てください。|みてください。|watch
+        追いかけないで、|おいかけないで、|without chasing them
+        何を|なにを|what
+        しているか|しているか|they are doing
+        待ってみるのも|まってみるのも|waiting to see too
+        楽しいです。|たのしいです。|is fun
+    """, difficulty = Difficulty.N4),
+    story("repair-cafe-note", "修理の日のお知らせ", "A repair day notice", """
+        今度の|こんどの|this coming
+        日曜日、|にちようび、|Sunday
+        集会所で|しゅうかいじょで|at the community hall
+        修理の|しゅうりの|repair
+        会を|かいを|a gathering
+        開きます。|ひらきます。|we will hold
+        ボタンが|ぼたんが|a button
+        取れた|とれた|has come off
+        服などを|ふくなどを|clothes and similar items
+        持ってきて|もってきて|bring
+        ください。|ください。|please
+        道具は|どうぐは|tools
+        こちらで|こちらで|here
+        用意します。|よういします。|we will provide
+        初めての|はじめての|first-time
+        方も|かたも|participants too
+        大丈夫です。|だいじょうぶです。|are welcome
+        一緒に|いっしょに|together
+        直し方を|なおしかたを|how to fix things
+        考えましょう。|かんがえましょう。|let's work out
+        直せない|なおせない|cannot be repaired
+        物も|ものも|items too
+        ありますが、|ありますが、|there may be but
+        まずは|まずは|to begin with
+        見せてください。|みせてください。|please show us
     """, difficulty = Difficulty.N4),
     story("longer-way-home", "遠回りの帰り道", "The longer way home", """
         いつもの|いつもの|usual
@@ -1008,6 +1381,147 @@ internal val leveledStories = listOf(
         私の|わたしの|my
         背中を押してくれた。|せなかをおしてくれた。|gave me a nudge
     """, difficulty = Difficulty.N3),
+    story("library-of-things", "物を借りる図書館", "A library of things", """
+        本だけでなく、|ほんだけでなく、|not only books
+        道具を|どうぐを|tools
+        貸す|かす|lending
+        図書館が|としょかんが|a library
+        あったら|あったら|if there were
+        どうだろう。|どうだろう。|what would it be like?
+        年に|ねんに|in a year
+        一度しか|いちどしか|only once
+        使わない|つかわない|used
+        物を、|ものを、|items
+        全員が|ぜんいんが|everyone
+        買う|かう|buying
+        必要は|ひつようは|a need
+        ないかもしれない。|ないかもしれない。|there may not be
+        町の|まちの|the town's
+        会議で|かいぎで|at a meeting
+        そう提案すると、|そうていあんすると、|when I proposed that
+        壊れた|こわれた|broken
+        場合は|ばあいは|in the case
+        どうするのかと|どうするのかと|what would we do
+        聞かれた。|きかれた。|I was asked
+        便利さと|べんりさと|convenience and
+        責任を|せきにんを|responsibility
+        一緒に|いっしょに|together
+        考える|かんがえる|thinking about
+        必要があると|ひつようがあると|is necessary
+        気づいた。|きづいた。|I realized
+    """, difficulty = Difficulty.N3),
+    story("leaf-colors", "葉の色の変化", "Changing leaf colors", """
+        木の|きの|trees'
+        葉には、|はには、|leaves
+        緑色の|みどりいろの|green
+        色素が|しきそが|pigment
+        含まれている。|ふくまれている。|is contained
+        秋になると、|あきになると、|when autumn comes
+        その量が|そのりょうが|its amount
+        減り、|へり、|decreases and
+        黄色などが|きいろなどが|yellow and other colors
+        目立つようになる。|めだつようになる。|become noticeable
+        赤い|あかい|red
+        色素が|しきそが|pigment
+        作られる|つくられる|is produced
+        木もある。|きもある。|in some trees too
+        ただし、|ただし、|however
+        すべての|すべての|all
+        木が|きが|trees
+        同じように|おなじように|in the same way
+        変わる|かわる|change
+        わけではない。|わけではない。|it is not the case
+        いつもの|いつもの|the usual
+        散歩道で、|さんぽみちで、|on a walking path
+        一本ずつ|いっぽんずつ|one tree at a time
+        比べてみると、|くらべてみると、|if you compare
+        秋の|あきの|autumn's
+        景色が|けしきが|scenery
+        違って見える。|ちがってみえる。|looks different
+    """, difficulty = Difficulty.N3),
+    story("future-self-letter", "来年の自分へ", "To myself next year", """
+        来年の|らいねんの|next year's
+        私へ。|わたしへ。|to me
+        今の|いまの|the present
+        私は、|わたしは、|I
+        新しい|あたらしい|new
+        仕事に|しごとに|job
+        まだ慣れていません。|まだなれていません。|am not yet used to
+        失敗すると、|しっぱいすると、|when I make a mistake
+        向いていないのではと|むいていないのではと|perhaps I am not suited to it
+        考えてしまいます。|かんがえてしまいます。|I end up thinking
+        でも今日、|でもきょう、|but today
+        初めて|はじめて|for the first time
+        一人で|ひとりで|by myself
+        できた|できた|managed to do
+        仕事が|しごとが|a task
+        ありました。|ありました。|there was
+        小さな|ちいさな|a small
+        ことですが、|ことですが、|thing but
+        忘れたくありません。|わすれたくありません。|I do not want to forget
+        この手紙を|このてがみを|this letter
+        読むころ、|よむころ、|by the time you read
+        今より|いまより|more than now
+        自分に|じぶんに|to yourself
+        優しく|やさしく|kind
+        なっていますか。|なっていますか。|have you become?
+    """, difficulty = Difficulty.N3),
+    story("midnight-bakery-cat", "夜のパン屋", "The nighttime bakery", """
+        閉店後の|へいてんごの|after closing
+        パン屋から、|ぱんやから、|from a bakery
+        小さな|ちいさな|a small
+        音がした。|おとがした。|sound came
+        忘れ物を|わすれものを|something left behind
+        取りに|とりに|to retrieve
+        戻った|もどった|returned
+        店員は、|てんいんは、|the shop assistant
+        裏口に|うらぐちに|at the back door
+        ねこが|ねこが|a cat
+        座っているのを|すわっているのを|sitting
+        見つけた。|みつけた。|found
+        首輪には|くびわには|on its collar
+        電話番号が|でんわばんごうが|a phone number
+        書かれていた。|かかれていた。|was written
+        連絡すると、|れんらくすると、|when they called
+        隣の|となりの|next door's
+        花屋が|はなやが|florist
+        迎えに来た。|むかえにきた。|came to collect it
+        ねこは|ねこは|the cat
+        毎晩、|まいばん、|every night
+        店の前を|みせのまえを|in front of the shop
+        通るらしい。|とおるらしい。|apparently passes
+        今日は|きょうは|today
+        散歩が|さんぽが|its walk
+        長すぎたようだ。|ながすぎたようだ。|seems to have been too long
+    """, difficulty = Difficulty.N3),
+    story("map-at-the-station", "地図の向き", "Which way is the map facing?", """
+        駅前の|えきまえの|in front of the station
+        地図を|ちずを|the map
+        見て、|みて、|looking at
+        道を|みちを|the way
+        間違えた。|まちがえた。|I got wrong
+        上が|うえが|the top
+        北だと|きただと|was north
+        思い込んでいたが、|おもいこんでいたが、|I had assumed but
+        その地図は|そのちずは|that map
+        見る人の|みるひとの|the viewer's
+        正面が|しょうめんが|straight ahead
+        上に|うえに|at the top
+        なるように|なるように|so that it would be
+        作られていた。|つくられていた。|had been designed
+        実際の|じっさいの|the actual
+        景色と|けしきと|scenery
+        比べるには|くらべるには|for comparing
+        便利だが、|べんりだが、|convenient but
+        慣れた|なれた|familiar
+        読み方が|よみかたが|way of reading
+        通じなかった。|つうじなかった。|did not work
+        次からは、|つぎからは、|from next time
+        まず|まず|first
+        方角の|ほうがくの|directional
+        印を|しるしを|symbol
+        確かめようと思う。|たしかめようとおもう。|I intend to check
+    """, difficulty = Difficulty.N3),
     story("closing-photo-studio", "閉店前の明かり", "The light before closing", """
         商店街の|しょうてんがいの|the shopping street’s
         写真館が、|しゃしんかんが、|photo studio
@@ -1228,6 +1742,161 @@ internal val leveledStories = listOf(
         外を|そとを|outside
         見て|みて|looking
         過ごした。|すごした。|spent the time
+    """, difficulty = Difficulty.N2),
+    story("urban-darkness", "暗さを残す", "Keeping some darkness", """
+        街灯が|がいとうが|streetlights
+        増えれば、|ふえれば、|if they increase
+        夜道は|よみちは|roads at night
+        歩きやすくなる。|あるきやすくなる。|become easier to walk
+        一方で、|いっぽうで、|on the other hand
+        明かりが|あかりが|light
+        多ければ|おおければ|the more there is
+        よいとは|よいとは|good
+        限らない。|かぎらない。|it is not necessarily
+        窓に|まどに|into windows
+        差し込む|さしこむ|shining
+        光や、|ひかりや、|light and
+        星の|ほしの|the stars'
+        見えにくさを|みえにくさを|difficulty being seen
+        気にする|きにする|concerned about
+        人もいる。|ひともいる。|some people are
+        照らす|てらす|illuminating
+        場所と|ばしょと|places and
+        時間を|じかんを|times
+        見直すことで、|みなおすことで、|by reconsidering
+        必要な|ひつような|necessary
+        明るさを|あかるさを|brightness
+        保ちながら|たもちながら|while maintaining
+        暗さも|くらさも|darkness too
+        残せるかもしれない。|のこせるかもしれない。|may be preserved
+        夜を|よるを|the night
+        どう照らすかは、|どうてらすかは、|how to illuminate
+        何を|なにを|what
+        大切にするかという|たいせつにするかという|we value
+        問いでもある。|といでもある。|is also a question of
+    """, difficulty = Difficulty.N2),
+    story("fermentation-time", "待つという調理", "Cooking by waiting", """
+        パン生地を|ぱんきじを|bread dough
+        こね終えると、|こねおえると、|after kneading
+        しばらく|しばらく|for a while
+        待つ|まつ|waiting
+        時間がある。|じかんがある。|there is time for
+        酵母が|こうぼが|yeast
+        糖を|とうを|sugar
+        利用し、|りようし、|uses and
+        生み出した|うみだした|produced
+        気体が|きたいが|gas
+        生地を|きじを|the dough
+        膨らませる。|ふくらませる。|makes rise
+        同じ|おなじ|the same
+        材料でも、|ざいりょうでも、|even with ingredients
+        温度や|おんどや|temperature and
+        時間によって|じかんによって|depending on time
+        仕上がりは|しあがりは|the finished result
+        変わる。|かわる。|changes
+        時計だけを|とけいだけを|only the clock
+        頼りにせず、|たよりにせず、|without relying on
+        生地の|きじの|the dough's
+        様子を|ようすを|condition
+        見ることが|みることが|observing
+        大切だという。|たいせつだという。|is said to be important
+        何もしないように|なにもしないように|as though doing nothing
+        見える|みえる|appearing
+        時間にも、|じかんにも、|even in time
+        料理は|りょうりは|the cooking
+        進んでいる。|すすんでいる。|is progressing
+    """, difficulty = Difficulty.N2),
+    story("letter-to-old-teacher", "先生への近況", "News for my old teacher", """
+        先生、|せんせい、|teacher
+        お元気で|おげんきで|well
+        いらっしゃいますか。|いらっしゃいますか。|are you?
+        卒業してから|そつぎょうしてから|since graduating
+        十年が|じゅうねんが|ten years
+        過ぎました。|すぎました。|have passed
+        最近、|さいきん、|recently
+        後輩に|こうはいに|a junior colleague
+        仕事を|しごとを|work
+        教える|おしえる|teaching
+        立場になり、|たちばになり、|I came into a position of
+        先生の|せんせいの|your
+        言葉を|ことばを|words
+        思い出します。|おもいだします。|I remember
+        答えを|こたえを|an answer
+        急いで|いそいで|hurriedly
+        渡すより、|わたすより、|rather than handing over
+        考える|かんがえる|to think
+        時間を|じかんを|time
+        渡しなさい。|わたしなさい。|give them
+        当時は|とうじは|at the time
+        遠回りに|とおまわりに|a roundabout way
+        感じましたが、|かんじましたが、|it felt but
+        今なら|いまなら|now
+        少し|すこし|a little
+        分かる気がします。|わかるきがします。|I feel I understand
+        いつか|いつか|someday
+        直接|ちょくせつ|in person
+        お礼を|おれいを|my thanks
+        伝えに伺います。|つたえにうかがいます。|I will visit to express
+    """, difficulty = Difficulty.N2),
+    story("sound-archive", "町の音を集める", "Collecting the sounds of a town", """
+        町の|まちの|the town's
+        記録といえば、|きろくといえば、|when speaking of records
+        写真を|しゃしんを|photographs
+        思い浮かべる|おもいうかべる|bringing to mind
+        人が多い。|ひとがおおい。|many people do
+        私は|わたしは|I
+        音を|おとを|sounds
+        残すことにした。|のこすことにした。|decided to preserve
+        朝の|あさの|morning's
+        市場、|いちば、|market
+        古い|ふるい|an old
+        踏切、|ふみきり、|railway crossing
+        雨の|あめの|rain's
+        落ちる|おちる|falling
+        屋根。|やね。|a roof
+        録音を|ろくおんを|the recordings
+        聞き返すと、|ききかえすと、|when I listen again
+        その場の|そのばの|that place's
+        空気まで|くうきまで|even its atmosphere
+        戻ってくる|もどってくる|returns
+        気がする。|きがする。|it feels as though
+        ただ、|ただ、|however
+        人の|ひとの|people's
+        会話が|かいわが|conversations
+        入る場合は、|はいるばあいは、|when they are included
+        公開してよいか|こうかいしてよいか|whether publication is okay
+        確認している。|かくにんしている。|I check
+        残したい|のこしたい|wanting to preserve
+        気持ちだけでは|きもちだけでは|with the desire alone
+        決められない。|きめられない。|one cannot decide
+    """, difficulty = Difficulty.N2),
+    story("lost-comet", "星を待つ夜", "Waiting for the stars", """
+        流れ星を|ながれぼしを|shooting stars
+        見ようと、|みようと、|intending to see
+        友人と|ゆうじんと|with a friend
+        山へ向かった。|やまへむかった。|I headed to the mountains
+        ところが、|ところが、|however
+        着いたころには|ついたころには|by the time we arrived
+        雲が|くもが|clouds
+        空を|そらを|the sky
+        覆っていた。|おおっていた。|had covered
+        予報を|よほうを|the forecast
+        信じた|しんじた|had trusted
+        自分を|じぶんを|myself
+        責めていると、|せめていると、|while I was blaming
+        友人が|ゆうじんが|my friend
+        温かい|あたたかい|warm
+        飲み物を|のみものを|a drink
+        差し出した。|さしだした。|offered
+        星がなくても、|ほしがなくても、|even without stars
+        こんなに|こんなに|this much
+        ゆっくり|ゆっくり|at leisure
+        話せる|はなせる|being able to talk
+        夜は|よるは|a night
+        久しぶりだと言う。|ひさしぶりだという。|they said it had been a while
+        帰り道、|かえりみち、|on the way back
+        何も見られなかったとは|なにもみられなかったとは|that I had seen nothing
+        思わなかった。|おもわなかった。|I did not think
     """, difficulty = Difficulty.N2),
     story("blank-record", "余白の記録", "A record of what was left unsaid", """
         資料館の|しりょうかんの|the archive’s
@@ -1454,5 +2123,161 @@ internal val leveledStories = listOf(
         働きが|はたらきが|work
         存在しなかった|そんざいしなかった|did not exist
         ことにはならない。|ことにはならない。|does not mean that
+    """, difficulty = Difficulty.N1),
+    story("museum-label", "展示の小さな札", "A small museum label", """
+        博物館の|はくぶつかんの|a museum's
+        解説は、|かいせつは、|explanations
+        短ければ|みじかければ|if short
+        中立だとは|ちゅうりつだとは|neutral
+        限らない。|かぎらない。|they are not necessarily
+        限られた|かぎられた|limited
+        字数に|じすうに|character count
+        何を|なにを|what
+        収め、|おさめ、|to include and
+        何を省くか。|なにをはぶくか。|what to omit
+        その選択には、|そのせんたくには、|in that choice
+        すでに|すでに|already
+        視点が|してんが|a perspective
+        含まれている。|ふくまれている。|is contained
+        ある道具を|あるどうぐを|a certain tool
+        進歩の|しんぽの|progress's
+        証しと|あかしと|evidence
+        呼ぶ一方で、|よぶいっぽうで、|while calling it
+        それによって|それによって|because of it
+        失われた|うしなわれた|lost
+        仕事には|しごとには|jobs
+        触れない|ふれない|not touching on
+        こともある。|こともある。|there are cases of
+        札を|ふだを|a label
+        読むとは、|よむとは、|reading means
+        書かれた|かかれた|written
+        事実だけでなく、|じじつだけでなく、|not just facts
+        語られなかった|かたられなかった|left untold
+        背景にも|はいけいにも|background too
+        目を向ける|めをむける|turning one's eyes to
+        ことなのだろう。|ことなのだろう。|perhaps that is what it means
+    """, difficulty = Difficulty.N1),
+    story("seed-library", "種を託す", "Entrusting seeds", """
+        地域で|ちいきで|locally
+        種を|たねを|seeds
+        分け合う|わけあう|sharing
+        活動に|かつどうに|an activity
+        参加した。|さんかした。|I joined
+        小さな|ちいさな|a small
+        封筒には、|ふうとうには、|on an envelope
+        品種名に加え、|ひんしゅめいにくわえ、|in addition to the variety name
+        育てた|そだてた|who grew it
+        人の|ひとの|person's
+        覚え書きが|おぼえがきが|notes
+        添えられていた。|そえられていた。|had been attached
+        日当たりや|ひあたりや|sun exposure and
+        収穫の|しゅうかくの|harvest's
+        時期だけでなく、|じきだけでなく、|not only timing
+        失敗した|しっぱいした|failed
+        年の|としの|a year's
+        記録まである。|きろくまである。|records were there too
+        受け取ったのは、|うけとったのは、|what I received was
+        単なる|たんなる|merely
+        栽培の|さいばいの|cultivation's
+        材料ではなかった。|ざいりょうではなかった。|not materials
+        試行錯誤を|しこうさくごを|trial and error
+        次の|つぎの|the next
+        季節へ|きせつへ|to the season
+        託すという|たくすという|entrusting
+        営みに、|いとなみに、|an undertaking
+        私も|わたしも|I too
+        加わったのである。|くわわったのである。|had become part of
+    """, difficulty = Difficulty.N1),
+    story("apology-without-excuses", "遅れた返事", "The overdue reply", """
+        返事を|へんじを|a reply
+        書きかけては|かきかけては|starting to write and then
+        消すうちに、|けすうちに、|while repeatedly deleting
+        半年が|はんとしが|half a year
+        過ぎてしまった。|すぎてしまった。|ended up passing
+        忙しかったのは|いそがしかったのは|having been busy
+        事実だが、|じじつだが、|is true but
+        それを|それを|that
+        冒頭に置けば、|ぼうとうにおけば、|if placed at the beginning
+        弁解が|べんかいが|an excuse
+        手紙全体を|てがみぜんたいを|the entire letter
+        支配してしまう。|しはいしてしまう。|would dominate
+        結局、|けっきょく、|in the end
+        私は|わたしは|I
+        謝罪の|しゃざいの|apology's
+        一文から|いちぶんから|from one sentence
+        書き始めた。|かきはじめた。|began writing
+        許してほしいと|ゆるしてほしいと|wanting forgiveness
+        求めるより先に、|もとめるよりさきに、|before asking for it
+        待たせた|またせた|having kept them waiting
+        時間を|じかんを|the time
+        認めたかった。|みとめたかった。|I wanted to acknowledge
+        封をしたとき、|ふうをしたとき、|when I sealed it
+        ようやく|ようやく|at last
+        相手に向かって|あいてにむかって|toward the other person
+        言葉を|ことばを|words
+        差し出せた気がした。|さしだせたきがした。|I felt I had managed to offer
+    """, difficulty = Difficulty.N1),
+    story("quiet-bench-design", "座れる町", "A town with places to sit", """
+        駅前の|えきまえの|in front of the station
+        改修案には、|かいしゅうあんには、|in the renovation proposal
+        人の|ひとの|people's
+        流れを|ながれを|flow
+        妨げない|さまたげない|not obstructing
+        設計が|せっけいが|a design
+        求められていた。|もとめられていた。|was required
+        だが、|だが、|but
+        立ち止まる|たちどまる|stopping
+        必要のある|ひつようのある|needing to
+        人は、|ひとは、|people
+        どこに|どこに|where
+        身を置けばよいのか。|みをおけばよいのか。|should they position themselves?
+        休む|やすむ|resting
+        場所を|ばしょを|places
+        減らせば、|へらせば、|if reduced
+        図面上の|ずめんじょうの|on a plan
+        動線は|どうせんは|movement routes
+        整うかもしれない。|ととのうかもしれない。|may become orderly
+        しかし、|しかし、|however
+        歩き続けられる|あるきつづけられる|able to keep walking
+        身体だけを|しんたいだけを|only bodies
+        前提にした|ぜんていにした|premised on
+        便利さは、|べんりさは、|convenience
+        誰にとっての|だれにとっての|for whom
+        便利さなのか。|べんりさなのか。|is it convenience?
+        私は|わたしは|I
+        余白に|よはくに|in the margin
+        ベンチを|べんちを|a bench
+        描き足した。|かきたした。|drew in
+    """, difficulty = Difficulty.N1),
+    story("dictionary-margins", "辞書の余白", "The margins of a dictionary", """
+        古い|ふるい|an old
+        辞書を|じしょを|dictionary
+        譲り受けた。|ゆずりうけた。|I inherited
+        定義の|ていぎの|definitions'
+        脇には、|わきには、|beside
+        持ち主が|もちぬしが|the owner
+        出会ったらしい|であったらしい|apparently encountered
+        用例が|ようれいが|usage examples
+        細かく|こまかく|in detail
+        書き込まれていた。|かきこまれていた。|had been written in
+        印刷された|いんさつされた|printed
+        説明よりも、|せつめいよりも、|rather than explanations
+        その不揃いな|そのふぞろいな|those irregular
+        文字に|もじに|characters
+        長く|ながく|for a long time
+        目が留まった。|めがとまった。|my eyes lingered
+        言葉を|ことばを|words
+        知るとは、|しるとは、|knowing means
+        意味を|いみを|meanings
+        一度|いちど|once
+        覚えることではなく、|おぼえることではなく、|not memorizing
+        使われる|つかわれる|being used
+        場面に|ばめんに|situations
+        出会い直す|であいなおす|encountering anew
+        ことなのかもしれない。|ことなのかもしれない。|perhaps that is what it is
+        私も|わたしも|I too
+        鉛筆で|えんぴつで|in pencil
+        一行を|いちぎょうを|one line
+        書き添えた。|かきそえた。|added
     """, difficulty = Difficulty.N1),
 )

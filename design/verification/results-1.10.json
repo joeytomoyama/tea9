@@ -1,0 +1,15 @@
+{
+  "version": "1.10",
+  "japaneseTexts": 71,
+  "mandarinTexts": 27,
+  "hskLevels": 9,
+  "textsPerHskLevel": 3,
+  "unitTests": 38,
+  "unitFailures": 0,
+  "emulatorTests": 29,
+  "emulatorFailures": 0,
+  "lintErrors": 0,
+  "apk": "/home/joey/Documents/AndroidStudioProjects/tea9/app/build/outputs/apk/debug/tea9-1.10-debug.apk",
+  "sha256": "3d68c46cbc4176580bd4151f752898005ff97470b5611ec8cd8414f800773dfe",
+  "existingDataAndLanguagePreferenceRestored": true
+}

@@ -1,5 +1,15 @@
 package com.example.tea9
 
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.width
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.text.TextLayoutResult
+import androidx.compose.ui.unit.dp
+import com.example.tea9.practice.Story
+import com.example.tea9.practice.StoryPhrase
+import org.junit.Assert.assertTrue
+import org.junit.Assert.assertFalse
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.ui.test.*
@@ -48,6 +58,34 @@ class WordCarouselTest {
         compose.onNodeWithText("Waiting for hint…").assertDoesNotExist()
         compose.onNodeWithText("かきとめた。").assertExists()
         assertCurrentCentered()
+    }
+
+    @Test fun hintsUseFullCardWidthInsteadOfTheCenterWordSlot() {
+        val phrase = StoryPhrase("女性に", "にもつをかかえたじょせいに", "the woman carrying luggage")
+        val story = Story("hint-width", "", "", listOf(phrase))
+        compose.setContent { Tea9Theme { Box(Modifier.width(350.dp)) { WordCarousel(story, 0, 8_000) } } }
+        val word = compose.onNodeWithTag("currentWord").fetchSemanticsNode().boundsInRoot
+        for (tag in listOf("meaningHint", "readingHint")) {
+            val hint = compose.onNodeWithTag(tag)
+            assertTrue(hint.fetchSemanticsNode().boundsInRoot.width > word.width * 1.8f)
+            assertFalse("Hint should fit across the full card: $tag", layout(tag).isLineEllipsized(0))
+        }
+        assertCurrentCentered()
+    }
+
+    @Test fun hintsTruncateOnlyWhenTheyExceedTheFullCardWidth() {
+        val phrase = StoryPhrase("女性に", "にもつをかかえたじょせいに".repeat(5), "the woman carrying luggage ".repeat(5))
+        val story = Story("hint-overflow", "", "", listOf(phrase))
+        compose.setContent { Tea9Theme { Box(Modifier.width(350.dp)) { WordCarousel(story, 0, 8_000) } } }
+        for (tag in listOf("meaningHint", "readingHint")) {
+            assertTrue("Very long hints should ellipsize at the card edge: $tag", layout(tag).isLineEllipsized(0))
+        }
+    }
+
+    private fun layout(tag: String): TextLayoutResult {
+        val results = mutableListOf<TextLayoutResult>()
+        compose.onNodeWithTag(tag).performSemanticsAction(SemanticsActions.GetTextLayoutResult) { it(results) }
+        return results.single()
     }
 
     private fun assertCurrentCentered() {

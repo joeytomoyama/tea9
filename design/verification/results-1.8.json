@@ -1,0 +1,22 @@
+{
+  "version": "1.8",
+  "totalTexts": 71,
+  "addedTexts": 30,
+  "groupCounts": {
+    "Very basic": 10,
+    "N5": 10,
+    "N4": 10,
+    "N3": 16,
+    "N2": 15,
+    "N1": 10
+  },
+  "unitTests": 31,
+  "unitFailures": 0,
+  "lintErrors": 0,
+  "apk": "/home/joey/Documents/AndroidStudioProjects/tea9/app/build/outputs/apk/debug/tea9-1.8-debug.apk",
+  "sha256": "506d35530232b6fd3fbdebc8e0ba07fa3fbd26ae20a35a72735fad1dd429ee2a",
+  "emulatorTests": 23,
+  "emulatorFailures": 0,
+  "existingDatabaseRestored": true,
+  "menuScreenshot": "design/verification/stories-menu-1.8.png"
+}

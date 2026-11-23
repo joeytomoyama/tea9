@@ -15,7 +15,9 @@ data class TestResult(
 }
 
 /** Pure session rules. The caller supplies monotonic time so clocks are testable. */
-class TypingSession(val story: Story, initialIndex: Int = 0, now: Long = 0) {
+class TypingSession(story: Story, initialIndex: Int = 0, now: Long = 0) {
+    var story = story
+        private set
     var index = initialIndex.coerceIn(0, story.phrases.size)
         private set
     var wordStartedAt = now
@@ -26,9 +28,9 @@ class TypingSession(val story: Story, initialIndex: Int = 0, now: Long = 0) {
         private set
     private var attempt: Attempt? = null
 
-    private class Attempt {
+    private class Attempt(val startingStoryId: String) {
         var startedAt: Long? = null
-        var firstEligibleIndex: Int? = null
+        var skipNextConfirmation = false
         val token = UUID.randomUUID().toString()
         var characters = 0
         var mistakes = 0
@@ -45,8 +47,9 @@ class TypingSession(val story: Story, initialIndex: Int = 0, now: Long = 0) {
     fun toggle() {
         if (attempt != null) {
             attempt = null
-        } else if (!finished && result == null) {
-            attempt = Attempt() // Armed until the first new text insertion or replacement.
+        } else if (!finished) {
+            result = null
+            attempt = Attempt(story.id) // Armed until the first new text insertion or replacement.
         }
         notice = null
     }
@@ -56,33 +59,40 @@ class TypingSession(val story: Story, initialIndex: Int = 0, now: Long = 0) {
         if (active.startedAt != null || !InputNavigation.hasInsertedText(previous, current)) return
         active.startedAt = now
         // Exclude a word partly entered before the countdown actually began.
-        active.firstEligibleIndex = index + if (previous.isNotEmpty()) 1 else 0
+        active.skipNextConfirmation = previous.isNotEmpty()
     }
 
     fun tick(now: Long, wallTime: Long) {
         val active = attempt ?: return
         val started = active.startedAt ?: return
         if (now - started >= TEST_DURATION_MS) {
-            result = TestResult(active.token, story.id, wallTime, active.characters, active.mistakes)
+            result = TestResult(active.token, active.startingStoryId, wallTime, active.characters, active.mistakes)
             attempt = null
         }
     }
 
     fun accept(now: Long): Boolean {
-        if (finished || result != null) return false
+        if (finished) return false
         if (attempt?.startedAt?.let { now - it >= TEST_DURATION_MS } == true) return false
         attempt?.let {
-            if (it.firstEligibleIndex?.let { first -> index >= first } == true) {
-                it.characters += story.phrases[index].reading.count { char -> char.isLetter() }
+            if (it.startedAt != null) {
+                if (!it.skipNextConfirmation) it.characters += story.language.score(story.phrases[index])
+                it.skipNextConfirmation = false
             }
         }
         index++
         wordStartedAt = now
-        if (finished && attempt != null) {
-            attempt = null
-            notice = "Test not saved: the story ended before the minute was up."
-        }
         return true
+    }
+
+    /** Change reading material without resetting a running/armed minute or its score. */
+    fun continueWith(next: Story, initialIndex: Int, now: Long) {
+        require(finished) { "Only completed stories can advance" }
+        require(next.language == story.language) { "A timed session cannot mix learning languages" }
+        story = next
+        index = initialIndex.coerceIn(0, next.phrases.size)
+        wordStartedAt = now
+        notice = null
     }
 
     fun mistake() { attempt?.takeIf { it.startedAt != null }?.let { it.mistakes++ } }

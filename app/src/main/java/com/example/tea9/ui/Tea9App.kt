@@ -2,6 +2,7 @@ package com.example.tea9.ui
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
@@ -48,12 +49,11 @@ fun Tea9App(model: Tea9ViewModel) {
                     else Text(model.storageError!!)
                 }
                 model.route == "profile" -> Profile(model)
-                model.route == "practice" -> model.session?.let { state ->
-                    if (state.result != null) ResultScreen(model, state.result)
-                    else TypingScreen(model, state, motion)
-                }
+                model.route == "result" -> model.viewedResult?.let { ResultScreen(model, it) }
+                model.route == "practice" -> model.session?.let { TypingScreen(model, it, motion) }
                 else -> Stories(model)
             }
+            TestCompletionToasts(model, Modifier.align(Alignment.TopCenter).padding(top = 84.dp))
             model.storageError?.let { message ->
                 Surface(Modifier.align(Alignment.BottomCenter).padding(12.dp), color = MaterialTheme.colorScheme.errorContainer) {
                     Text(message, Modifier.padding(12.dp))
@@ -91,24 +91,45 @@ private fun Header(timed: Boolean, onTimer: () -> Unit, onProfile: (() -> Unit)?
 }
 
 @Composable
+private fun LanguagePicker(model: Tea9ViewModel) {
+    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        StudyLanguage.entries.forEach { language ->
+            FilterChip(selected = model.language == language, onClick = { model.selectLanguage(language) },
+                label = { Text(language.label) }, modifier = Modifier.testTag("language-${language.name}"))
+        }
+    }
+}
+
+@Composable
 private fun Stories(model: Tea9ViewModel) {
-    val listState = rememberLazyListState()
+    val language = model.language
+    val levels = remember(language) { Difficulty.forLanguage(language) }
+    val listState = key(language) { rememberLazyListState() }
     val scope = rememberCoroutineScope()
-    val groups = remember { Difficulty.entries.associateWith { level -> StoryLibrary.stories.filter { it.difficulty == level } } }
+    val groups = remember(language) { levels.associateWith { level -> StoryLibrary.forLanguage(language).filter { it.difficulty == level } } }
     // Every group contributes one heading followed by its story cards.
-    val headingIndexes = remember { Difficulty.entries.associateWith { level ->
-        Difficulty.entries.takeWhile { it != level }.sumOf { groups.getValue(it).size + 1 }
+    val headingIndexes = remember(language) { levels.associateWith { level ->
+        levels.takeWhile { it != level }.sumOf { groups.getValue(it).size + 1 }
     } }
     Column(Modifier.fillMaxSize()) {
         Column(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 20.dp, bottom = 12.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Header(model.timerSelected, model::toggleTimer, model::profile, model.points)
+            LanguagePicker(model)
             Text("Stories", style = MaterialTheme.typography.headlineSmall)
-            Row(Modifier.fillMaxWidth()) {
-                Difficulty.entries.forEach { level ->
+            if (language == StudyLanguage.MANDARIN) {
+                Text("HSK 3.0 · suggested reading levels", style = MaterialTheme.typography.bodySmall)
+                LazyRow(Modifier.fillMaxWidth().testTag("hskLevels"), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                    items(levels, key = { it.name }) { level ->
+                        TextButton(onClick = { scope.launch { listState.animateScrollToItem(headingIndexes.getValue(level)) } },
+                            modifier = Modifier.testTag("jump-${level.name}")) { Text(level.label) }
+                    }
+                }
+            } else Row(Modifier.fillMaxWidth()) {
+                levels.forEach { level ->
                     TextButton(
                         onClick = { scope.launch { listState.animateScrollToItem(headingIndexes.getValue(level)) } },
-                        modifier = Modifier.weight(1f).testTag("jump-${level.name}"),
+                        modifier = Modifier.weight(if (level == Difficulty.N6) 2f else 1f).testTag("jump-${level.name}"),
                         contentPadding = PaddingValues(0.dp),
                     ) { Text(level.label, maxLines = 1) }
                 }
@@ -117,9 +138,9 @@ private fun Stories(model: Tea9ViewModel) {
         LazyColumn(Modifier.weight(1f).fillMaxWidth().testTag("stories"), state = listState,
             contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 8.dp, bottom = 24.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            Difficulty.entries.forEach { level ->
+            levels.forEach { level ->
                 item(key = "heading-${level.name}") {
-                    Text(level.heading, Modifier.padding(top = if (level == Difficulty.N6) 0.dp else 16.dp)
+                    Text(level.heading, Modifier.padding(top = if (level == levels.first()) 0.dp else 16.dp)
                         .testTag("heading-${level.name}"), style = MaterialTheme.typography.titleMedium)
                 }
                 items(groups.getValue(level), key = { it.id }) { story ->
@@ -168,13 +189,13 @@ private fun TypingScreen(model: Tea9ViewModel, state: PracticeUi, motion: Recall
                 OutlinedTextField(
                     value = model.input, onValueChange = model::edit,
                     modifier = Modifier.fillMaxWidth().testTag("typingInput"),
-                    label = { Text("Your Japanese text or hiragana") }, singleLine = true,
+                    label = { Text(state.story.language.inputLabel) }, singleLine = true,
                     isError = model.error,
                     supportingText = if (model.error) ({ Text("That doesn’t match yet. Check the phrase or wait for a hint.") }) else null,
                     keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.None,
                         autoCorrectEnabled = false, imeAction = ImeAction.Next,
-                        // Let compatible keyboards select Japanese without overriding user settings.
-                        hintLocales = LocaleList("ja-JP")),
+                        // Request the learning language; the system keyboard retains the final choice.
+                        hintLocales = LocaleList(state.story.language.keyboardLocale)),
                     keyboardActions = KeyboardActions(onNext = { model.submit() }),
                 )
             } else {
@@ -210,18 +231,20 @@ private fun Stat(value: String, label: String, modifier: Modifier = Modifier) {
 private fun ResultScreen(model: Tea9ViewModel, result: TestResult) {
     val focus = LocalFocusManager.current
     LaunchedEffect(result.token) { focus.clearFocus() }
+    val language = StudyLanguage.forStoryId(result.storyId)
+    val results = model.historyFor(language)
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(20.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
         Brand()
         Text("Test complete", style = MaterialTheme.typography.headlineSmall)
         Text("60 seconds", style = MaterialTheme.typography.bodyMedium)
         Text("${result.cpm}", fontSize = 64.sp, color = MaterialTheme.colorScheme.primary, modifier = Modifier.testTag("testResultCpm"))
-        Text("characters per minute", style = MaterialTheme.typography.bodyMedium)
+        Text(if (language == StudyLanguage.MANDARIN) "Chinese characters per minute" else "kana characters per minute", style = MaterialTheme.typography.bodyMedium)
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Stat("${model.history.maxOf { it.cpm }}", "Personal best", Modifier.weight(1f))
-            Stat("${model.history.size}", "Tests completed", Modifier.weight(1f))
+            Stat("${results.maxOfOrNull { it.cpm } ?: result.cpm}", "Personal best", Modifier.weight(1f))
+            Stat("${results.size}", "Tests completed", Modifier.weight(1f))
             Stat("${result.mistakes}", "Incorrect confirmations", Modifier.weight(1f))
         }
-        Text(StoryLibrary.find(result.storyId).title)
+        Text("Started with · ${StoryLibrary.find(result.storyId).title}")
         Button(onClick = model::retryTest, modifier = Modifier.fillMaxWidth()) { Text("Test again") }
         OutlinedButton(onClick = model::profile, modifier = Modifier.fillMaxWidth()) { Text("View progress") }
         TextButton(onClick = model::dismissResult, modifier = Modifier.fillMaxWidth()) { Text("Continue typing") }
@@ -232,12 +255,13 @@ private fun ResultScreen(model: Tea9ViewModel, result: TestResult) {
 @Composable
 private fun Profile(model: Tea9ViewModel) {
     val locale = LocalConfiguration.current.locales[0]
-    val results = model.history
+    val results = model.historyFor()
     LazyColumn(Modifier.fillMaxSize().testTag("profile"), contentPadding = PaddingValues(20.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
         item { Brand() }
         item { Text("Profile", style = MaterialTheme.typography.headlineSmall) }
         item { Stat("${model.points}", "Recall points") }
-        item { Text("Japanese · one-minute tests", style = MaterialTheme.typography.bodyMedium) }
+        item { LanguagePicker(model) }
+        item { Text("${model.language.label} · one-minute tests", style = MaterialTheme.typography.bodyMedium) }
         item { TextButton(onClick = model::back, Modifier.fillMaxWidth()) { Text("Back") } }
         if (results.isEmpty()) {
             item {

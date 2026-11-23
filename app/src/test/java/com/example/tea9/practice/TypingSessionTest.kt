@@ -62,7 +62,8 @@ class TypingSessionTest {
         assertFalse(session.timed)
         session.tick(100_000, 789)
         assertEquals(result, session.result)
-        assertFalse(session.accept(100_001))
+        assertTrue(session.accept(100_001))
+        assertEquals(result, session.result) // Further typing is free, not part of the completed score.
     }
 
     @Test fun mistakesBeforeTheFirstNewInputAreNotIncludedInTheTest() {
@@ -75,17 +76,40 @@ class TypingSessionTest {
         assertEquals(1, session.result!!.mistakes)
     }
 
-    @Test fun storyEndingEarlyInvalidatesAttemptAndStopsAtEnd() {
+    @Test fun storyBoundaryPreservesTheMinuteAndCountsBothStories() {
         val session = TypingSession(story, story.phrases.lastIndex)
+        val next = StoryLibrary.stories.first()
         session.toggle()
-        session.inputChanged(0, "", "あ")
-        session.accept(100)
-        session.tick(60_000, 999)
+        session.inputChanged(1_000, "", "あ")
+        session.accept(1_100)
         assertTrue(session.finished)
+        assertTrue(session.timed)
+        assertNull(session.notice)
+        session.continueWith(next, 0, 1_100)
+        assertEquals(59_900L, session.remaining(1_100))
+        session.accept(2_000)
+        session.mistake()
+        session.tick(61_000, 999)
+        val result = session.result!!
+        assertEquals(story.id, result.storyId)
+        assertEquals(story.phrases.last().reading.count { it.isLetter() } +
+            next.phrases.first().reading.count { it.isLetter() }, result.cpm)
+        assertEquals(1, result.mistakes)
         assertFalse(session.timed)
-        assertNull(session.result)
-        assertNotNull(session.notice)
-        assertEquals(1f, session.progress)
+        assertTrue(session.accept(61_001))
+        assertEquals(result, session.result)
+    }
+
+    @Test fun preExistingDraftIsExcludedOnceEvenWhenTheMinuteCrossesStories() {
+        val session = TypingSession(story, story.phrases.lastIndex)
+        val next = StoryLibrary.stories.first()
+        session.toggle()
+        session.inputChanged(0, "か", "かき")
+        session.accept(100)
+        session.continueWith(next, 3, 100)
+        session.accept(200)
+        session.tick(60_000, 123)
+        assertEquals(next.phrases[3].reading.count { it.isLetter() }, session.result!!.characters)
     }
 
     @Test fun aCommitAtTheDeadlineCannotAddCharactersBeforeTheNextTick() {
@@ -149,11 +173,11 @@ class TypingSessionTest {
         assertEquals(1, session.result!!.mistakes)
     }
 
-    @Test fun libraryHasFortyOneOrderedStoriesWithUsableReadingsAndMeanings() {
-        assertEquals(41, StoryLibrary.stories.size)
-        assertEquals(41, StoryLibrary.stories.map { it.id }.toSet().size)
+    @Test fun libraryHasSeventyOneOrderedTextsWithUsableReadingsAndMeanings() {
+        assertEquals(71, StoryLibrary.stories.size)
+        assertEquals(71, StoryLibrary.stories.map { it.id }.toSet().size)
         StoryLibrary.stories.forEach { item ->
-            assertTrue(item.phrases.size >= 20)
+            assertTrue(item.phrases.size >= if (item.difficulty == Difficulty.N6) 10 else 20)
             assertTrue(item.text.endsWith("。"))
             item.phrases.forEach { phrase ->
                 assertTrue(phrase.meaning.isNotBlank())

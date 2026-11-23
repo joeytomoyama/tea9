@@ -1,0 +1,13 @@
+{
+  "version": "1.9",
+  "unitTests": 31,
+  "unitFailures": 0,
+  "lintErrors": 0,
+  "emulatorTests": 25,
+  "emulatorFailures": 0,
+  "apk": "/home/joey/Documents/AndroidStudioProjects/tea9/app/build/outputs/apk/debug/tea9-1.9-debug.apk",
+  "sha256": "5cae1e8c890160698b2ee645815a1698022dcc84c57dd935d4a7ccabf061606c",
+  "grammarDesignOnly": true,
+  "figmaSelectedA": "124:2122",
+  "existingDatabaseRestored": true
+}

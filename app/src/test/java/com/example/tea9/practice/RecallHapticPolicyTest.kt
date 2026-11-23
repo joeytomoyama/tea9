@@ -8,7 +8,7 @@ class RecallHapticPolicyTest {
         assertEquals(RecallHapticPattern.THUD_STRONG,
             recallHapticPattern(RecallTier.BEFORE_TRANSLATION, 33, thud = true))
         assertEquals(RecallHapticPattern.THUD_MEDIUM,
-            recallHapticPattern(RecallTier.BEFORE_HIRAGANA, 33, thud = true))
+            recallHapticPattern(RecallTier.BEFORE_READING, 33, thud = true))
     }
 
     @Test fun fallbackPolicyCoversOldAndNewApisWithoutAssumingBrandCapabilities() {

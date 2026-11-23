@@ -14,10 +14,10 @@ object InputNavigation {
 
     enum class Result { EDITING, ACCEPTED, INCORRECT }
 
-    fun edited(text: String, wasComposing: Boolean, isComposing: Boolean, phrase: StoryPhrase): Result =
+    fun edited(text: String, wasComposing: Boolean, isComposing: Boolean, phrase: StoryPhrase, language: StudyLanguage = StudyLanguage.JAPANESE): Result =
         when {
             isComposing || text.isBlank() -> Result.EDITING
-            TypingRules.matches(text, phrase) -> Result.ACCEPTED
+            TypingRules.matches(text, phrase, language) -> Result.ACCEPTED
             wasComposing -> Result.INCORRECT
             else -> Result.EDITING // Direct-entry keyboards may commit one character at a time.
         }

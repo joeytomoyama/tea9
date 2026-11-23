@@ -8,8 +8,8 @@ class RecallRulesTest {
         assertNull(RecallRules.tier(-1))
         assertEquals(RecallTier.BEFORE_TRANSLATION, RecallRules.tier(0))
         assertEquals(RecallTier.BEFORE_TRANSLATION, RecallRules.tier(2_999))
-        assertEquals(RecallTier.BEFORE_HIRAGANA, RecallRules.tier(3_000))
-        assertEquals(RecallTier.BEFORE_HIRAGANA, RecallRules.tier(7_999))
+        assertEquals(RecallTier.BEFORE_READING, RecallRules.tier(3_000))
+        assertEquals(RecallTier.BEFORE_READING, RecallRules.tier(7_999))
         assertNull(RecallRules.tier(8_000))
     }
 

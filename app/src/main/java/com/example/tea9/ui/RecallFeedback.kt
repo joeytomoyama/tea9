@@ -39,7 +39,7 @@ internal class RecallSound(context: Context) {
         pool.setOnLoadCompleteListener { _, id, status -> if (status == 0) loaded.add(id) }
         sounds = mapOf(
             RecallTier.BEFORE_TRANSLATION to pool.load(context, R.raw.recall_fast, 1),
-            RecallTier.BEFORE_HIRAGANA to pool.load(context, R.raw.recall_success, 1),
+            RecallTier.BEFORE_READING to pool.load(context, R.raw.recall_success, 1),
         )
     }
     fun play(tier: RecallTier) {

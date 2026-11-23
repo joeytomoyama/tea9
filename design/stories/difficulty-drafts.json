@@ -1,16 +1,101 @@
 {
-  "note": "(N6) is tea9’s custom starter tier. N5–N1 are approximate editorial reading levels, not official JLPT classifications. Text length includes punctuation. Chunk examples illustrate smaller practice units; complete readings, translations and chunk annotations follow design approval.",
+  "note": "Very basic is tea9’s introductory tier, mostly kana with a small set of elementary kanji. N5–N1 are approximate editorial reading levels, not official JLPT classifications. All readings and English hints are bundled offline. The internal N6 key is retained for compatibility.",
   "stories": [
+    {
+      "id": "expansion-first-greetings",
+      "level": "N6",
+      "title": "はじめまして",
+      "english": "First greetings",
+      "status": "editorial estimate",
+      "text": "はじめまして。わたしはあきです。にほんごをべんきょうします。これはわたしのノートです。ここになまえをかきます。あなたのなまえはなんですか。ゆっくりおしえてください。よろしくおねがいします。",
+      "characters": 94,
+      "sampleChunks": [
+        "はじめまして。",
+        "わたしは",
+        "あきです。",
+        "にほんごを",
+        "べんきょうします。",
+        "これは"
+      ]
+    },
+    {
+      "id": "expansion-typing-first-steps",
+      "level": "N6",
+      "title": "ゆっくりかこう",
+      "english": "Let's type slowly",
+      "status": "editorial estimate",
+      "text": "まず、「あ」をかきます。つぎは「い」です。「あい」とかけました。こんどは「ねこ」とかきます。ねこはすきですか。いそがなくてもいいです。すこしずつかきましょう。",
+      "characters": 79,
+      "sampleChunks": [
+        "まず、",
+        "「あ」を",
+        "かきます。",
+        "つぎは",
+        "「い」です。",
+        "「あい」と"
+      ]
+    },
+    {
+      "id": "expansion-desk-things",
+      "level": "N6",
+      "title": "つくえの上",
+      "english": "On the desk",
+      "status": "editorial estimate",
+      "text": "つくえの上にペンがあります。ノートもあります。ペンはあおいです。ノートはしろいです。わたしはペンをもちます。ノートに一つまるをかきます。つぎは二つです。",
+      "characters": 76,
+      "sampleChunks": [
+        "つくえの",
+        "上に",
+        "ペンが",
+        "あります。",
+        "ノートも",
+        "あります。"
+      ]
+    },
+    {
+      "id": "expansion-rain-sounds",
+      "level": "N6",
+      "title": "あめのおと",
+      "english": "The sound of rain",
+      "status": "editorial estimate",
+      "text": "あめです。ぽつぽつとおとがします。まどのそとをみます。ねこがいます。ねこはいえにはいります。わたしもなかにいます。あたたかいおちゃをのみます。",
+      "characters": 71,
+      "sampleChunks": [
+        "あめです。",
+        "ぽつぽつと",
+        "おとが",
+        "します。",
+        "まどの",
+        "そとを"
+      ]
+    },
+    {
+      "id": "expansion-tiny-postcard",
+      "level": "N6",
+      "title": "みじかいおてがみ",
+      "english": "A little letter",
+      "status": "editorial estimate",
+      "text": "ゆきさんへ。おげんきですか。わたしはげんきです。きょうはうみをみました。あおくて、きれいでした。ちいさいかいもありました。またいっしょにいきたいです。では、またね。あきより。",
+      "characters": 87,
+      "sampleChunks": [
+        "ゆきさんへ。",
+        "おげんきですか。",
+        "わたしは",
+        "げんきです。",
+        "きょうは",
+        "うみを"
+      ]
+    },
     {
       "id": "draft-n6-1",
       "level": "N6",
       "title": "あさの水",
       "english": "Morning water",
-      "text": "あさです。私は水をのみます。水はつめたいです。母はおちゃをのみます。父もおちゃをのみます。テーブルの上にパンがあります。私はパンを一つたべます。おとうとは二つたべます。今日は日よう日です。学校はありません。外はいいてんきです。私とおとうとは外に出ます。白いねこがいます。ねこは小さいです。おとうとはねこを見ます。私も見ます。ねこは木の下にいます。私たちはねこに「おはよう」といいます。",
-      "characters": 192,
+      "text": "あさです。わたしは水をのみます。水はつめたいです。はははおちゃをのみます。ちちもおちゃをのみます。テーブルの上にパンがあります。わたしはパンを一つたべます。おとうとは二つたべます。きょうは日よう日です。がっこうはありません。そとはいいてんきです。わたしとおとうとはそとにでます。しろいねこがいます。ねこは小さいです。おとうとはねこをみます。わたしもみます。ねこは木の下にいます。わたしたちはねこに「おはよう」といいます。",
+      "characters": 210,
       "sampleChunks": [
         "あさです。",
-        "私は",
+        "わたしは",
         "水を",
         "のみます。",
         "水は",
@@ -21,54 +106,51 @@
     {
       "id": "draft-n6-2",
       "level": "N6",
-      "title": "白いねこ",
+      "title": "しろいねこ",
       "english": "The white cat",
-      "text": "家の前に白いねこがいます。ねこは小さいです。目は青いです。私はねこのそばにすわります。ねこは私を見ます。私は「こんにちは」といいます。ねこは私の手をみます。おとうとも外に出ます。おとうとはねこがすきです。二人でねこを見ます。ねこは木の下に行きます。そこはすずしいです。私たちも木の下に行きます。ねこはそこでねます。私たちは小さいこえではなします。今日はいい日です。",
-      "characters": 182,
+      "text": "いえのまえにしろいねこがいます。ねこは小さいです。目はあおいです。わたしはねこのそばにすわります。ねこはわたしをみます。わたしは「こんにちは」といいます。ねこはわたしの手をみます。おとうともそとにでます。おとうとはねこがすきです。二人でねこをみます。ねこは木の下にいきます。そこはすずしいです。わたしたちも木の下にいきます。ねこはそこでねます。わたしたちは小さいこえではなします。きょうはいい日です。",
+      "characters": 200,
       "sampleChunks": [
-        "家の",
-        "前に",
-        "白い",
+        "いえの",
+        "まえに",
+        "しろい",
         "ねこが",
         "います。",
-        "ねこは",
-        "小さいです。"
+        "ねこは"
       ],
       "status": "editorial draft"
     },
     {
       "id": "draft-n6-3",
       "level": "N6",
-      "title": "学校へのみち",
+      "title": "がっこうへのみち",
       "english": "The way to school",
-      "text": "私は七時におきます。パンをたべます。水をのみます。八時に家を出ます。友だちも家を出ます。友だちの家は私の家のとなりです。二人で学校に行きます。みちの右に大きい木があります。左に小さい川があります。川の水はきれいです。赤い花もあります。私たちは川を見ます。学校は川のむこうです。学校の前に先生がいます。私たちは「おはようございます」といいます。先生は私たちを見ます。",
-      "characters": 182,
+      "text": "わたしはしちじにおきます。パンをたべます。水をのみます。はちじにいえをでます。ともだちもいえをでます。ともだちのいえはわたしのいえのとなりです。二人でがっこうにいきます。みちのみぎに大きい木があります。ひだりに小さい川があります。川の水はきれいです。あかいはなもあります。わたしたちは川をみます。がっこうは川のむこうです。がっこうのまえにせんせいがいます。わたしたちは「おはようございます」といいます。せんせいはわたしたちをみます。",
+      "characters": 216,
       "sampleChunks": [
-        "私は",
-        "七時に",
+        "わたしは",
+        "しちじに",
         "おきます。",
         "パンを",
         "たべます。",
-        "水を",
-        "のみます。"
+        "水を"
       ],
       "status": "editorial draft"
     },
     {
       "id": "draft-n6-4",
       "level": "N6",
-      "title": "赤いはな",
+      "title": "あかいはな",
       "english": "The red flower",
-      "text": "今日は母のたんじょう日です。私はおとうとと店に行きます。店には花がたくさんあります。赤い花と白い花があります。母は赤い花がすきです。私は赤い花を三つかいます。おとうとは白い花を一つかいます。二人で家にかえります。母は家にいます。私たちは母に花をあげます。母は「ありがとう」といいます。母は花をテーブルの上におきます。父も花を見ます。みんなでごはんをたべます。私はとてもうれしいです。",
-      "characters": 191,
+      "text": "きょうはははのたんじょう日です。わたしはおとうととみせにいきます。みせにははながたくさんあります。あかいはなとしろいはながあります。はははあかいはながすきです。わたしはあかいはなを三つかいます。おとうとはしろいはなを一つかいます。二人でいえにかえります。はははいえにいます。わたしたちはははにはなをあげます。ははは「ありがとう」といいます。ははははなをテーブルの上におきます。ちちもはなをみます。みんなでごはんをたべます。わたしはとてもうれしいです。",
+      "characters": 225,
       "sampleChunks": [
-        "今日は",
-        "母の",
+        "きょうは",
+        "ははの",
         "たんじょう日です。",
-        "私は",
+        "わたしは",
         "おとうとと",
-        "店に",
-        "行きます。"
+        "みせに"
       ],
       "status": "editorial draft"
     },
@@ -77,17 +159,15 @@
       "level": "N6",
       "title": "日よう日のこうえん",
       "english": "Sunday in the park",
-      "text": "日よう日です。私と父はこうえんに行きます。こうえんは家のちかくです。大きい木が五つあります。木の下に人がいます。子どももたくさんいます。私は父とボールであそびます。父はボールをなげます。私はボールをとります。小さい子もきます。三人であそびます。とてもたのしいです。十二時です。私はおなかがすいています。父と家にかえります。家では母がごはんをつくります。私は手をあらいます。",
-      "characters": 186,
+      "text": "日よう日です。わたしとちちはこうえんにいきます。こうえんはいえのちかくです。大きい木が五つあります。木の下に人がいます。こどももたくさんいます。わたしはちちとボールであそびます。ちちはボールをなげます。わたしはボールをとります。小さいこもきます。三人であそびます。とてもたのしいです。じゅうにじです。わたしはおなかがすいています。ちちといえにかえります。いえではははがごはんをつくります。わたしは手をあらいます。",
+      "characters": 206,
       "sampleChunks": [
         "日よう日です。",
-        "私と",
-        "父は",
+        "わたしと",
+        "ちちは",
         "こうえんに",
-        "行きます。",
-        "こうえんは",
-        "家の",
-        "ちかくです。"
+        "いきます。",
+        "こうえんは"
       ],
       "status": "editorial draft"
     },
@@ -174,6 +254,91 @@
         "来ました。"
       ],
       "status": "editorial draft"
+    },
+    {
+      "id": "expansion-balcony-seeds",
+      "level": "N5",
+      "title": "小さなはち",
+      "english": "The little plant pot",
+      "status": "editorial estimate",
+      "text": "まどの近くに小さなはちがあります。先週、ここに花のたねをまきました。毎朝、水を少しあげます。今日は小さなはが二つ出ていました。まだ花はありません。何色の花がさきますか。毎日見るのが楽しみです。",
+      "characters": 96,
+      "sampleChunks": [
+        "まどの",
+        "近くに",
+        "小さな",
+        "はちが",
+        "あります。",
+        "先週、"
+      ]
+    },
+    {
+      "id": "expansion-birthday-invitation",
+      "level": "N5",
+      "title": "たんじょう日の手紙",
+      "english": "A birthday invitation",
+      "status": "editorial estimate",
+      "text": "けんさんへ。来週の土曜日はわたしのたんじょう日です。午後二時に家に来ませんか。いっしょにケーキを作りたいです。いちごをたくさん買います。弟も手伝います。駅から家まで歩いて五分です。返事を待っています。",
+      "characters": 100,
+      "sampleChunks": [
+        "けんさんへ。",
+        "来週の",
+        "土曜日は",
+        "わたしの",
+        "たんじょう日です。",
+        "午後"
+      ]
+    },
+    {
+      "id": "expansion-first-snowball",
+      "level": "N5",
+      "title": "雪の日",
+      "english": "A snowy day",
+      "status": "editorial estimate",
+      "text": "朝、外が白くなっていました。夜に雪がふったのです。わたしはあたたかいふくを着て、外へ出ました。妹と雪を丸くしました。小さい雪だるまができました。目には石を使いました。昼には少し小さくなりました。",
+      "characters": 97,
+      "sampleChunks": [
+        "朝、",
+        "外が",
+        "白く",
+        "なっていました。",
+        "夜に",
+        "雪が"
+      ]
+    },
+    {
+      "id": "expansion-tea-for-two",
+      "level": "N5",
+      "title": "お茶の時間",
+      "english": "Time for tea",
+      "status": "editorial estimate",
+      "text": "父は毎日お茶を飲みます。今日はわたしがいれました。まず、お湯をわかしました。つぎに、急須にお茶の葉を入れました。お湯を入れて、少し待ちました。父と二人で飲みました。いつもよりおいしく感じました。",
+      "characters": 97,
+      "sampleChunks": [
+        "父は",
+        "毎日",
+        "お茶を",
+        "飲みます。",
+        "今日は",
+        "わたしが"
+      ]
+    },
+    {
+      "id": "expansion-night-train-postcard",
+      "level": "N5",
+      "title": "電車からのはがき",
+      "english": "A postcard from the train",
+      "status": "editorial estimate",
+      "text": "お母さんへ。今、電車に乗っています。まどから山が見えます。川もあります。さっき、駅でおべんとうを買いました。魚が入っていて、おいしかったです。明日は海へ行きます。写真をたくさんとります。帰ったら見せますね。",
+      "characters": 103,
+      "sampleChunks": [
+        "お母さんへ。",
+        "今、",
+        "電車に",
+        "乗っています。",
+        "まどから",
+        "山が"
+      ]
     },
     {
       "id": "draft-n4-1",
@@ -267,6 +432,91 @@
       "status": "editorial draft"
     },
     {
+      "id": "expansion-ice-on-a-glass",
+      "level": "N4",
+      "title": "コップの外の水",
+      "english": "Water outside the glass",
+      "status": "editorial estimate",
+      "text": "冷たい水をコップに入れると、外側にも水がつくことがあります。水がもれたわけではありません。空気の中にある水分が、冷たいコップで冷やされて水のつぶになるのです。暑い日に飲み物を用意したら、外側も見てみてください。",
+      "characters": 105,
+      "sampleChunks": [
+        "冷たい",
+        "水を",
+        "コップに",
+        "入れると、",
+        "外側にも",
+        "水が"
+      ]
+    },
+    {
+      "id": "expansion-library-thank-you",
+      "level": "N4",
+      "title": "本をありがとう",
+      "english": "Thank you for the book",
+      "status": "editorial estimate",
+      "text": "田中さんへ。先月貸してくれた本を、やっと読み終わりました。初めは難しそうだと思いましたが、読むうちに続きが気になって、毎晩開くようになりました。特に最後の手紙が好きです。今度会うときに返します。よかったら、感想も話しましょう。",
+      "characters": 113,
+      "sampleChunks": [
+        "田中さんへ。",
+        "先月",
+        "貸してくれた",
+        "本を、",
+        "やっと",
+        "読み終わりました。"
+      ]
+    },
+    {
+      "id": "expansion-market-mistake",
+      "level": "N4",
+      "title": "市場で買ったもの",
+      "english": "What I bought at the market",
+      "status": "editorial estimate",
+      "text": "旅行先の市場で、見たことのない野菜を買いました。果物だと思って、そのまま食べようとしたのです。宿の人がそれを見て、火を通したほうがいいと教えてくれました。一緒にスープを作ることになりました。名前だけでなく、食べ方も覚えました。",
+      "characters": 113,
+      "sampleChunks": [
+        "旅行先の",
+        "市場で、",
+        "見たことのない",
+        "野菜を",
+        "買いました。",
+        "果物だと"
+      ]
+    },
+    {
+      "id": "expansion-birds-in-town",
+      "level": "N4",
+      "title": "町の鳥を見よう",
+      "english": "Watching birds in town",
+      "status": "editorial estimate",
+      "text": "遠くへ行かなくても、鳥を見ることはできます。近くの公園にもいろいろな鳥が来ます。朝、静かに歩いて、声を聞いてみましょう。見つけたら、少し離れて見てください。追いかけないで、何をしているか待ってみるのも楽しいです。",
+      "characters": 106,
+      "sampleChunks": [
+        "遠くへ",
+        "行かなくても、",
+        "鳥を",
+        "見ることは",
+        "できます。",
+        "近くの"
+      ]
+    },
+    {
+      "id": "expansion-repair-cafe-note",
+      "level": "N4",
+      "title": "修理の日のお知らせ",
+      "english": "A repair day notice",
+      "status": "editorial estimate",
+      "text": "今度の日曜日、集会所で修理の会を開きます。ボタンが取れた服などを持ってきてください。道具はこちらで用意します。初めての方も大丈夫です。一緒に直し方を考えましょう。直せない物もありますが、まずは見せてください。",
+      "characters": 104,
+      "sampleChunks": [
+        "今度の",
+        "日曜日、",
+        "集会所で",
+        "修理の",
+        "会を",
+        "開きます。"
+      ]
+    },
+    {
       "id": "draft-n3-1",
       "level": "N3",
       "title": "遠回りの帰り道",
@@ -353,6 +603,91 @@
         "つけるようになった。"
       ],
       "status": "editorial draft"
+    },
+    {
+      "id": "expansion-library-of-things",
+      "level": "N3",
+      "title": "物を借りる図書館",
+      "english": "A library of things",
+      "status": "editorial estimate",
+      "text": "本だけでなく、道具を貸す図書館があったらどうだろう。年に一度しか使わない物を、全員が買う必要はないかもしれない。町の会議でそう提案すると、壊れた場合はどうするのかと聞かれた。便利さと責任を一緒に考える必要があると気づいた。",
+      "characters": 111,
+      "sampleChunks": [
+        "本だけでなく、",
+        "道具を",
+        "貸す",
+        "図書館が",
+        "あったら",
+        "どうだろう。"
+      ]
+    },
+    {
+      "id": "expansion-leaf-colors",
+      "level": "N3",
+      "title": "葉の色の変化",
+      "english": "Changing leaf colors",
+      "status": "editorial estimate",
+      "text": "木の葉には、緑色の色素が含まれている。秋になると、その量が減り、黄色などが目立つようになる。赤い色素が作られる木もある。ただし、すべての木が同じように変わるわけではない。いつもの散歩道で、一本ずつ比べてみると、秋の景色が違って見える。",
+      "characters": 117,
+      "sampleChunks": [
+        "木の",
+        "葉には、",
+        "緑色の",
+        "色素が",
+        "含まれている。",
+        "秋になると、"
+      ]
+    },
+    {
+      "id": "expansion-future-self-letter",
+      "level": "N3",
+      "title": "来年の自分へ",
+      "english": "To myself next year",
+      "status": "editorial estimate",
+      "text": "来年の私へ。今の私は、新しい仕事にまだ慣れていません。失敗すると、向いていないのではと考えてしまいます。でも今日、初めて一人でできた仕事がありました。小さなことですが、忘れたくありません。この手紙を読むころ、今より自分に優しくなっていますか。",
+      "characters": 121,
+      "sampleChunks": [
+        "来年の",
+        "私へ。",
+        "今の",
+        "私は、",
+        "新しい",
+        "仕事に"
+      ]
+    },
+    {
+      "id": "expansion-midnight-bakery-cat",
+      "level": "N3",
+      "title": "夜のパン屋",
+      "english": "The nighttime bakery",
+      "status": "editorial estimate",
+      "text": "閉店後のパン屋から、小さな音がした。忘れ物を取りに戻った店員は、裏口にねこが座っているのを見つけた。首輪には電話番号が書かれていた。連絡すると、隣の花屋が迎えに来た。ねこは毎晩、店の前を通るらしい。今日は散歩が長すぎたようだ。",
+      "characters": 113,
+      "sampleChunks": [
+        "閉店後の",
+        "パン屋から、",
+        "小さな",
+        "音がした。",
+        "忘れ物を",
+        "取りに"
+      ]
+    },
+    {
+      "id": "expansion-map-at-the-station",
+      "level": "N3",
+      "title": "地図の向き",
+      "english": "Which way is the map facing?",
+      "status": "editorial estimate",
+      "text": "駅前の地図を見て、道を間違えた。上が北だと思い込んでいたが、その地図は見る人の正面が上になるように作られていた。実際の景色と比べるには便利だが、慣れた読み方が通じなかった。次からは、まず方角の印を確かめようと思う。",
+      "characters": 107,
+      "sampleChunks": [
+        "駅前の",
+        "地図を",
+        "見て、",
+        "道を",
+        "間違えた。",
+        "上が"
+      ]
     },
     {
       "id": "draft-n2-1",
@@ -444,6 +779,91 @@
         "空いた。"
       ],
       "status": "editorial draft"
+    },
+    {
+      "id": "expansion-urban-darkness",
+      "level": "N2",
+      "title": "暗さを残す",
+      "english": "Keeping some darkness",
+      "status": "editorial estimate",
+      "text": "街灯が増えれば、夜道は歩きやすくなる。一方で、明かりが多ければよいとは限らない。窓に差し込む光や、星の見えにくさを気にする人もいる。照らす場所と時間を見直すことで、必要な明るさを保ちながら暗さも残せるかもしれない。夜をどう照らすかは、何を大切にするかという問いでもある。",
+      "characters": 135,
+      "sampleChunks": [
+        "街灯が",
+        "増えれば、",
+        "夜道は",
+        "歩きやすくなる。",
+        "一方で、",
+        "明かりが"
+      ]
+    },
+    {
+      "id": "expansion-fermentation-time",
+      "level": "N2",
+      "title": "待つという調理",
+      "english": "Cooking by waiting",
+      "status": "editorial estimate",
+      "text": "パン生地をこね終えると、しばらく待つ時間がある。酵母が糖を利用し、生み出した気体が生地を膨らませる。同じ材料でも、温度や時間によって仕上がりは変わる。時計だけを頼りにせず、生地の様子を見ることが大切だという。何もしないように見える時間にも、料理は進んでいる。",
+      "characters": 129,
+      "sampleChunks": [
+        "パン生地を",
+        "こね終えると、",
+        "しばらく",
+        "待つ",
+        "時間がある。",
+        "酵母が"
+      ]
+    },
+    {
+      "id": "expansion-letter-to-old-teacher",
+      "level": "N2",
+      "title": "先生への近況",
+      "english": "News for my old teacher",
+      "status": "editorial estimate",
+      "text": "先生、お元気でいらっしゃいますか。卒業してから十年が過ぎました。最近、後輩に仕事を教える立場になり、先生の言葉を思い出します。答えを急いで渡すより、考える時間を渡しなさい。当時は遠回りに感じましたが、今なら少し分かる気がします。いつか直接お礼を伝えに伺います。",
+      "characters": 130,
+      "sampleChunks": [
+        "先生、",
+        "お元気で",
+        "いらっしゃいますか。",
+        "卒業してから",
+        "十年が",
+        "過ぎました。"
+      ]
+    },
+    {
+      "id": "expansion-sound-archive",
+      "level": "N2",
+      "title": "町の音を集める",
+      "english": "Collecting the sounds of a town",
+      "status": "editorial estimate",
+      "text": "町の記録といえば、写真を思い浮かべる人が多い。私は音を残すことにした。朝の市場、古い踏切、雨の落ちる屋根。録音を聞き返すと、その場の空気まで戻ってくる気がする。ただ、人の会話が入る場合は、公開してよいか確認している。残したい気持ちだけでは決められない。",
+      "characters": 126,
+      "sampleChunks": [
+        "町の",
+        "記録といえば、",
+        "写真を",
+        "思い浮かべる",
+        "人が多い。",
+        "私は"
+      ]
+    },
+    {
+      "id": "expansion-lost-comet",
+      "level": "N2",
+      "title": "星を待つ夜",
+      "english": "Waiting for the stars",
+      "status": "editorial estimate",
+      "text": "流れ星を見ようと、友人と山へ向かった。ところが、着いたころには雲が空を覆っていた。予報を信じた自分を責めていると、友人が温かい飲み物を差し出した。星がなくても、こんなにゆっくり話せる夜は久しぶりだと言う。帰り道、何も見られなかったとは思わなかった。",
+      "characters": 124,
+      "sampleChunks": [
+        "流れ星を",
+        "見ようと、",
+        "友人と",
+        "山へ向かった。",
+        "ところが、",
+        "着いたころには"
+      ]
     },
     {
       "id": "draft-n1-1",
@@ -539,6 +959,91 @@
         "ことになった。"
       ],
       "status": "editorial draft"
+    },
+    {
+      "id": "expansion-museum-label",
+      "level": "N1",
+      "title": "展示の小さな札",
+      "english": "A small museum label",
+      "status": "editorial estimate",
+      "text": "博物館の解説は、短ければ中立だとは限らない。限られた字数に何を収め、何を省くか。その選択には、すでに視点が含まれている。ある道具を進歩の証しと呼ぶ一方で、それによって失われた仕事には触れないこともある。札を読むとは、書かれた事実だけでなく、語られなかった背景にも目を向けることなのだろう。",
+      "characters": 144,
+      "sampleChunks": [
+        "博物館の",
+        "解説は、",
+        "短ければ",
+        "中立だとは",
+        "限らない。",
+        "限られた"
+      ]
+    },
+    {
+      "id": "expansion-seed-library",
+      "level": "N1",
+      "title": "種を託す",
+      "english": "Entrusting seeds",
+      "status": "editorial estimate",
+      "text": "地域で種を分け合う活動に参加した。小さな封筒には、品種名に加え、育てた人の覚え書きが添えられていた。日当たりや収穫の時期だけでなく、失敗した年の記録まである。受け取ったのは、単なる栽培の材料ではなかった。試行錯誤を次の季節へ託すという営みに、私も加わったのである。",
+      "characters": 132,
+      "sampleChunks": [
+        "地域で",
+        "種を",
+        "分け合う",
+        "活動に",
+        "参加した。",
+        "小さな"
+      ]
+    },
+    {
+      "id": "expansion-apology-without-excuses",
+      "level": "N1",
+      "title": "遅れた返事",
+      "english": "The overdue reply",
+      "status": "editorial estimate",
+      "text": "返事を書きかけては消すうちに、半年が過ぎてしまった。忙しかったのは事実だが、それを冒頭に置けば、弁解が手紙全体を支配してしまう。結局、私は謝罪の一文から書き始めた。許してほしいと求めるより先に、待たせた時間を認めたかった。封をしたとき、ようやく相手に向かって言葉を差し出せた気がした。",
+      "characters": 142,
+      "sampleChunks": [
+        "返事を",
+        "書きかけては",
+        "消すうちに、",
+        "半年が",
+        "過ぎてしまった。",
+        "忙しかったのは"
+      ]
+    },
+    {
+      "id": "expansion-quiet-bench-design",
+      "level": "N1",
+      "title": "座れる町",
+      "english": "A town with places to sit",
+      "status": "editorial estimate",
+      "text": "駅前の改修案には、人の流れを妨げない設計が求められていた。だが、立ち止まる必要のある人は、どこに身を置けばよいのか。休む場所を減らせば、図面上の動線は整うかもしれない。しかし、歩き続けられる身体だけを前提にした便利さは、誰にとっての便利さなのか。私は余白にベンチを描き足した。",
+      "characters": 138,
+      "sampleChunks": [
+        "駅前の",
+        "改修案には、",
+        "人の",
+        "流れを",
+        "妨げない",
+        "設計が"
+      ]
+    },
+    {
+      "id": "expansion-dictionary-margins",
+      "level": "N1",
+      "title": "辞書の余白",
+      "english": "The margins of a dictionary",
+      "status": "editorial estimate",
+      "text": "古い辞書を譲り受けた。定義の脇には、持ち主が出会ったらしい用例が細かく書き込まれていた。印刷された説明よりも、その不揃いな文字に長く目が留まった。言葉を知るとは、意味を一度覚えることではなく、使われる場面に出会い直すことなのかもしれない。私も鉛筆で一行を書き添えた。",
+      "characters": 133,
+      "sampleChunks": [
+        "古い",
+        "辞書を",
+        "譲り受けた。",
+        "定義の",
+        "脇には、",
+        "持ち主が"
+      ]
     }
   ],
   "existingStories": [

@@ -35,8 +35,9 @@ class PracticeScreenTest {
     @Test fun difficultyLinksJumpThroughGroupsAndKeepHeaderAvailable() {
         compose.setContent { Tea9Theme { PracticeScreen() } }
         compose.waitUntil(10_000) { compose.onAllNodesWithTag("heading-N6").fetchSemanticsNodes().isNotEmpty() }
-        compose.onNodeWithText("(N6) · Starter").assertIsDisplayed()
-        compose.onNodeWithText("あさの水").assertIsDisplayed()
+        compose.onNodeWithTag("heading-N6").assertTextEquals("Very basic").assertIsDisplayed()
+        compose.onNodeWithTag("jump-N6").assertTextEquals("Very basic").assertIsDisplayed()
+        compose.onNodeWithText("はじめまして").assertIsDisplayed()
         compose.onNodeWithTag("jump-N1").performClick()
         compose.onNodeWithTag("heading-N1").assertIsDisplayed()
         compose.onNodeWithText("余白の記録").assertIsDisplayed()
@@ -45,24 +46,33 @@ class PracticeScreenTest {
         compose.onNodeWithTag("jump-N4").performClick()
         compose.onNodeWithTag("heading-N4").assertIsDisplayed()
         compose.onNodeWithText("となりの庭").assertIsDisplayed()
+        compose.onNodeWithTag("jump-N6").performClick()
+        compose.onNodeWithTag("story-first-greetings").performClick()
+        compose.onNodeWithTag("currentWord").assertTextContains("はじめまして。")
+        compose.onNodeWithTag("typingInput").performTextInput("はじめまして")
+        compose.onNodeWithTag("currentWord").assertTextContains("わたしは")
     }
 
     @Test fun starterStoryAcceptsReadingAndResumesItsSavedWord() {
         compose.setContent { Tea9Theme { PracticeScreen() } }
-        compose.waitUntil(10_000) { compose.onAllNodesWithTag("story-morning-water").fetchSemanticsNodes().isNotEmpty() }
+        compose.waitUntil(10_000) { compose.onAllNodesWithTag("stories").fetchSemanticsNodes().isNotEmpty() }
+        compose.onNodeWithTag("stories").performScrollToKey("morning-water")
         compose.onNodeWithTag("story-morning-water").performClick()
         compose.onNodeWithTag("currentWord").assertTextContains("あさです。")
         compose.onNodeWithTag("typingInput").performTextInput("あさです")
-        compose.onNodeWithTag("currentWord").assertTextContains("私は")
+        compose.onNodeWithTag("currentWord").assertTextContains("わたしは")
         compose.onNodeWithText("Back").performScrollTo().performClick()
+        compose.onNodeWithTag("stories").performScrollToKey("morning-water")
         compose.onNodeWithTag("story-morning-water").performClick()
-        compose.onNodeWithTag("currentWord").assertTextContains("私は")
+        compose.onNodeWithTag("currentWord").assertTextContains("わたしは")
     }
 
     @Test fun earlyCommitAwardsOnceAndRevealedHiraganaAwardsNothing() {
-        val model = Tea9ViewModel(InstrumentationRegistry.getInstrumentation().targetContext.applicationContext as android.app.Application)
+        var clock = 1_000L
+        val model = Tea9ViewModel(InstrumentationRegistry.getInstrumentation().targetContext.applicationContext as android.app.Application) { clock }
         compose.setContent { Tea9Theme { PracticeScreen(model) } }
-        compose.waitUntil(10_000) { compose.onAllNodesWithTag("story-morning-water").fetchSemanticsNodes().isNotEmpty() }
+        compose.waitUntil(10_000) { compose.onAllNodesWithTag("stories").fetchSemanticsNodes().isNotEmpty() }
+        compose.onNodeWithTag("stories").performScrollToKey("morning-water")
         compose.onNodeWithTag("story-morning-water").performClick()
         compose.onNodeWithContentDescription("Recall points: 0").assertExists()
         compose.onNodeWithTag("typingInput").performTextInput("あさです")
@@ -70,11 +80,13 @@ class PracticeScreenTest {
         compose.runOnIdle { assertEquals(RecallTier.BEFORE_TRANSLATION, model.lastRewardTier) }
         compose.onNodeWithTag("typingInput").performImeAction() // Empty confirmation cannot award again.
         compose.onNodeWithContentDescription("Recall points: 1").assertExists()
-        compose.waitUntil(6_000) { compose.onAllNodesWithText("I").fetchSemanticsNodes().isNotEmpty() }
+        compose.runOnIdle { clock += 3_000; model.tick() }
+        compose.onNodeWithText("I").assertExists()
         compose.onNodeWithTag("typingInput").performTextInput("わたしは")
         compose.onNodeWithContentDescription("Recall points: 2").assertExists()
-        compose.runOnIdle { assertEquals(RecallTier.BEFORE_HIRAGANA, model.lastRewardTier) }
-        compose.waitUntil(11_000) { compose.onAllNodesWithText("みずを").fetchSemanticsNodes().isNotEmpty() }
+        compose.runOnIdle { assertEquals(RecallTier.BEFORE_READING, model.lastRewardTier) }
+        compose.runOnIdle { clock += 8_000; model.tick() }
+        compose.onNodeWithText("みずを").assertExists()
         compose.onNodeWithTag("typingInput").performTextInput("みずを")
         compose.onNodeWithContentDescription("Recall points: 2").assertExists()
     }

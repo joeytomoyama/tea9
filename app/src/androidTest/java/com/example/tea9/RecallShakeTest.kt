@@ -45,7 +45,7 @@ class RecallShakeTest {
     private var job: Job? = null
     private val previewIndex = mutableIntStateOf(1)
     private val previewPoints = mutableLongStateOf(10)
-    private val previewTier = mutableStateOf(RecallTier.BEFORE_HIRAGANA)
+    private val previewTier = mutableStateOf(RecallTier.BEFORE_READING)
 
     private fun content() {
         compose.mainClock.autoAdvance = false
@@ -82,7 +82,7 @@ class RecallShakeTest {
         }
         compose.mainClock.advanceTimeBy(350)
         assertEquals(origin, center(), .1f) // Entering with saved points cannot replay a reward.
-        trigger(RecallTier.BEFORE_HIRAGANA)
+        trigger(RecallTier.BEFORE_READING)
         val regular = peak()
         assertTrue(regular > .1f)
         compose.mainClock.advanceTimeBy(220)
@@ -105,7 +105,7 @@ class RecallShakeTest {
                 bitmap.compress(Bitmap.CompressFormat.PNG, 100, it)
             }
         }
-        for (tier in listOf(RecallTier.BEFORE_HIRAGANA, RecallTier.BEFORE_TRANSLATION)) {
+        for (tier in listOf(RecallTier.BEFORE_READING, RecallTier.BEFORE_TRANSLATION)) {
             compose.runOnUiThread { previewTier.value = tier }
             compose.mainClock.advanceTimeBy(16)
             repeat(12) { capture() }
@@ -117,7 +117,7 @@ class RecallShakeTest {
     @Test fun rapidRewardKeepsCurrentTransformRatherThanSnappingBack() {
         content()
         val origin = center()
-        trigger(RecallTier.BEFORE_HIRAGANA)
+        trigger(RecallTier.BEFORE_READING)
         compose.mainClock.advanceTimeBy(48)
         val before = motion.impulse.value
         assertTrue(before > 0f)
