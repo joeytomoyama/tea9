@@ -144,8 +144,7 @@ private fun Stories(model: Tea9ViewModel) {
                         .testTag("heading-${level.name}"), style = MaterialTheme.typography.titleMedium)
                 }
                 items(groups.getValue(level), key = { it.id }) { story ->
-                    val index = (model.bookmarks[story.id] ?: 0).coerceIn(0, story.phrases.size)
-                    val progress = story.phrases.take(index).sumOf { it.text.length }.toFloat() / story.text.length
+                    val progress = model.progressFor(story).cumulative(story)
                     val percentage = (progress * 100).roundToInt()
                     Card(onClick = { model.openStory(story) }, modifier = Modifier.fillMaxWidth().testTag("story-${story.id}"),
                         shape = RoundedCornerShape(12.dp), colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHighest)) {
@@ -153,7 +152,7 @@ private fun Stories(model: Tea9ViewModel) {
                             Text(story.title, fontSize = 18.sp, lineHeight = 26.sp)
                             Column {
                                 Text(story.description, style = MaterialTheme.typography.bodyMedium)
-                                Text("${story.text.length} characters" + if (index > 0) " · $percentage%" else "", style = MaterialTheme.typography.bodyMedium)
+                                Text("${story.text.length} characters" + if (progress > 0) " · $percentage%" else "", style = MaterialTheme.typography.bodyMedium)
                             }
                         }
                     }
@@ -182,7 +181,7 @@ private fun TypingScreen(model: Tea9ViewModel, state: PracticeUi, motion: Recall
                         style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary, modifier = Modifier.testTag("countdown"))
                 }
             }
-            LinearProgressIndicator(progress = { state.progress }, modifier = Modifier.fillMaxWidth())
+            LinearProgressIndicator(progress = { state.passProgress }, modifier = Modifier.fillMaxWidth())
             if (!state.finished) {
                 WordCarousel(state.story, state.index, state.wordElapsed,
                     Modifier.recallResponse(motion))
@@ -231,11 +230,12 @@ private fun Stat(value: String, label: String, modifier: Modifier = Modifier) {
 private fun ResultScreen(model: Tea9ViewModel, result: TestResult) {
     val focus = LocalFocusManager.current
     LaunchedEffect(result.token) { focus.clearFocus() }
-    val language = StudyLanguage.forStoryId(result.storyId)
-    val results = model.historyFor(language)
+    val language = result.language
+    val results = model.historyFor(language, result.difficulty)
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(20.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
         Brand()
         Text("Test complete", style = MaterialTheme.typography.headlineSmall)
+        Text("${language.label} · ${result.difficulty.label}")
         Text("60 seconds", style = MaterialTheme.typography.bodyMedium)
         Text("${result.cpm}", fontSize = 64.sp, color = MaterialTheme.colorScheme.primary, modifier = Modifier.testTag("testResultCpm"))
         Text(if (language == StudyLanguage.MANDARIN) "Chinese characters per minute" else "kana characters per minute", style = MaterialTheme.typography.bodyMedium)
@@ -278,22 +278,32 @@ private fun Profile(model: Tea9ViewModel) {
                 }
             }
         } else {
-            item {
-                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Stat("${results.last().cpm}", "Latest CPM", Modifier.weight(1f))
-                    Stat("${results.maxOf { it.cpm }}", "Best CPM", Modifier.weight(1f))
-                    Stat("${results.size}", "Tests completed", Modifier.weight(1f))
+            Difficulty.forLanguage(model.language).forEach { difficulty ->
+                val group = model.historyFor(model.language, difficulty)
+                if (group.isNotEmpty()) {
+                    item(key = "difficulty-${difficulty.name}") { Text(difficulty.label, style = MaterialTheme.typography.titleLarge) }
+                    historyGroup(group, locale)
                 }
             }
-            item { HistoryChart(results) }
-            item { Text("Recent tests", style = MaterialTheme.typography.titleMedium) }
-            items(results.asReversed(), key = { it.token }) { result ->
-                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text(SimpleDateFormat("d MMM · HH:mm", locale).format(Date(result.completedAt)), style = MaterialTheme.typography.titleMedium)
-                    Text("${result.cpm} CPM · ${StoryLibrary.find(result.storyId).title}", style = MaterialTheme.typography.bodyMedium)
-                    HorizontalDivider()
-                }
-            }
+        }
+    }
+}
+
+private fun androidx.compose.foundation.lazy.LazyListScope.historyGroup(results: List<TestResult>, locale: java.util.Locale) {
+    item {
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Stat("${results.last().cpm}", "Latest CPM", Modifier.weight(1f))
+            Stat("${results.maxOf { it.cpm }}", "Best CPM", Modifier.weight(1f))
+            Stat("${results.size}", "Tests completed", Modifier.weight(1f))
+        }
+    }
+    item { HistoryChart(results) }
+    item { Text("Recent tests", style = MaterialTheme.typography.titleMedium) }
+    items(results.asReversed(), key = { it.token }) { result ->
+        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text(SimpleDateFormat("d MMM · HH:mm", locale).format(Date(result.completedAt)), style = MaterialTheme.typography.titleMedium)
+            Text("${result.cpm} CPM · ${StoryLibrary.find(result.storyId).title}", style = MaterialTheme.typography.bodyMedium)
+            HorizontalDivider()
         }
     }
 }

@@ -10,15 +10,20 @@ data class TestResult(
     val completedAt: Long,
     val characters: Int,
     val mistakes: Int,
+    val difficulty: Difficulty = StoryLibrary.find(storyId).difficulty,
+    val language: StudyLanguage = difficulty.language,
 ) {
+    fun sameGroup(other: TestResult): Boolean = language == other.language && difficulty == other.difficulty
     val cpm: Int get() = characters // Every recorded attempt is exactly one minute.
 }
 
 /** Pure session rules. The caller supplies monotonic time so clocks are testable. */
-class TypingSession(story: Story, initialIndex: Int = 0, now: Long = 0) {
+class TypingSession(story: Story, initialIndex: Int = 0, now: Long = 0, initialPasses: Int = 0) {
     var story = story
         private set
     var index = initialIndex.coerceIn(0, story.phrases.size)
+        private set
+    var completedPasses = initialPasses
         private set
     var wordStartedAt = now
         private set
@@ -28,7 +33,7 @@ class TypingSession(story: Story, initialIndex: Int = 0, now: Long = 0) {
         private set
     private var attempt: Attempt? = null
 
-    private class Attempt(val startingStoryId: String) {
+    private class Attempt(val startingStoryId: String, val difficulty: Difficulty, val language: StudyLanguage) {
         var startedAt: Long? = null
         var skipNextConfirmation = false
         val token = UUID.randomUUID().toString()
@@ -38,7 +43,9 @@ class TypingSession(story: Story, initialIndex: Int = 0, now: Long = 0) {
 
     val finished: Boolean get() = index == story.phrases.size
     val timed: Boolean get() = attempt != null
-    val progress: Float get() = story.phrases.take(index).sumOf { it.text.length }.toFloat() / story.text.length
+    val savedProgress: StoryProgress get() = StoryProgress(index, completedPasses)
+    val progress: Float get() = savedProgress.cumulative(story)
+    val passProgress: Float get() = savedProgress.fraction(story)
     fun remaining(now: Long): Long? = attempt?.let {
         val started = it.startedAt
         if (started == null) TEST_DURATION_MS else (TEST_DURATION_MS - (now - started)).coerceAtLeast(0)
@@ -49,7 +56,7 @@ class TypingSession(story: Story, initialIndex: Int = 0, now: Long = 0) {
             attempt = null
         } else if (!finished) {
             result = null
-            attempt = Attempt(story.id) // Armed until the first new text insertion or replacement.
+            attempt = Attempt(story.id, story.difficulty, story.language) // Armed until the first new text insertion or replacement.
         }
         notice = null
     }
@@ -66,7 +73,7 @@ class TypingSession(story: Story, initialIndex: Int = 0, now: Long = 0) {
         val active = attempt ?: return
         val started = active.startedAt ?: return
         if (now - started >= TEST_DURATION_MS) {
-            result = TestResult(active.token, active.startingStoryId, wallTime, active.characters, active.mistakes)
+            result = TestResult(active.token, active.startingStoryId, wallTime, active.characters, active.mistakes, active.difficulty, active.language)
             attempt = null
         }
     }
@@ -81,15 +88,20 @@ class TypingSession(story: Story, initialIndex: Int = 0, now: Long = 0) {
             }
         }
         index++
+        if (finished) completedPasses++
         wordStartedAt = now
         return true
     }
 
     /** Change reading material without resetting a running/armed minute or its score. */
-    fun continueWith(next: Story, initialIndex: Int, now: Long) {
+    fun continueWith(next: Story, initialIndex: Int, now: Long, initialPasses: Int = if (next.id == story.id) completedPasses else 0) {
         require(finished) { "Only completed stories can advance" }
         require(next.language == story.language) { "A timed session cannot mix learning languages" }
+        attempt?.let {
+            require(next.language == it.language && next.difficulty == it.difficulty) { "A timed session cannot mix test difficulties" }
+        }
         story = next
+        completedPasses = initialPasses
         index = initialIndex.coerceIn(0, next.phrases.size)
         wordStartedAt = now
         notice = null
@@ -101,6 +113,7 @@ class TypingSession(story: Story, initialIndex: Int = 0, now: Long = 0) {
     fun restart(now: Long) {
         cancel()
         index = 0
+        completedPasses = 0
         wordStartedAt = now
         notice = null
     }

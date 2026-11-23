@@ -78,7 +78,7 @@ class TypingSessionTest {
 
     @Test fun storyBoundaryPreservesTheMinuteAndCountsBothStories() {
         val session = TypingSession(story, story.phrases.lastIndex)
-        val next = StoryLibrary.stories.first()
+        val next = StoryLibrary.stories.first { it.difficulty == story.difficulty && it.id != story.id }
         session.toggle()
         session.inputChanged(1_000, "", "あ")
         session.accept(1_100)
@@ -102,7 +102,7 @@ class TypingSessionTest {
 
     @Test fun preExistingDraftIsExcludedOnceEvenWhenTheMinuteCrossesStories() {
         val session = TypingSession(story, story.phrases.lastIndex)
-        val next = StoryLibrary.stories.first()
+        val next = StoryLibrary.stories.first { it.difficulty == story.difficulty && it.id != story.id }
         session.toggle()
         session.inputChanged(0, "か", "かき")
         session.accept(100)

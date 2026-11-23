@@ -31,11 +31,12 @@ off by default, and stays available at the top right during typing.
   Simplified Chinese characters; pinyin is the reading hint rather than accepted input.
 - Backspace only edits the current draft. Correctly completed words stay locked;
   deleting on an empty draft leaves your position and saved progress unchanged.
-- Story progress is shown as a percentage and progress bar. **Back** and **Restart**
+- Cumulative story progress is shown as a percentage: each completed pass adds 100%.
+  The progress bar shows the current pass. **Back** and **Restart**
   sit side by side. Restart asks for confirmation and only resets that story.
 - Free practice continues into the next bundled story when a story is completed.
-  Saved bookmarks are independent for each story. After finishing all 71 Japanese texts, use
-  Restart to repeat a story. Mandarin continuation stays within its own 30 texts.
+  Saved bookmarks are independent for each story. Tap any finished story to replay it while keeping its cumulative progress; partial
+  replays resume at the saved word. Mandarin continuation stays within its own 30 texts.
 
 ## Early recall points
 
@@ -69,8 +70,10 @@ it. Once started, the countdown keeps running even if you clear the draft. Switc
 off continues Free typing immediately and discards the unfinished attempt. Back and Restart also discard an unfinished attempt.
 
 The timer uses monotonic elapsed time and includes time in the background and
-activity recreation. Finishing a story advances to the next with the same deadline
-and accumulated score. Timed practice can wrap through the library when necessary.
+activity recreation. Each attempt keeps the language and difficulty selected when it was armed.
+Finishing a story advances within that group with the same deadline and accumulated
+score. Timed practice replays stories in the group when necessary, even if the group
+contains only one story.
 A killed application cannot resume an active test; completed history and bookmarks
 remain saved.
 
@@ -92,9 +95,11 @@ any newer unfinished attempt. The score remains available in Profile after the
 toast disappears. A third-party Sonner popup was evaluated and removed after real
 touch tests; Material 3 is already a project dependency and adds no new runtime.
 
-The result screen shows CPM, personal best, test count and incorrect confirmations.
+The result screen shows the saved language and difficulty, CPM, personal best, test
+count and incorrect confirmations. Bests and counts use only that language and difficulty.
 Its story label identifies where the attempt started, even if it spanned stories.
-Profile plots real saved results with GraphView and lists their dates. No fabricated
+Profile plots real saved results with GraphView and lists their dates in separate
+difficulty groups for the selected language. No fabricated
 history is included.
 
 ## Local data and future backend
@@ -153,11 +158,28 @@ results toast. Meaning appears at 3 seconds and pinyin at 8 seconds. Android get
 retains the final choice. No keyboard is bundled or forced.
 
 Mandarin CPM counts confirmed Hanzi excluding punctuation; Japanese preserves its
-existing kana-letter count. Graphs and personal bests are separate by language.
-Recall points remain a shared total. Tests and bookmarks keep schema 3, and old
-Japanese IDs/data are retained. Selection is stored in `tea9_settings` preferences.
+existing kana-letter count. Graphs and personal bests are separate by language and difficulty.
+Recall points remain a shared total. Tests and bookmarks use schema 4; story IDs
+remain stable. Selection is stored in `tea9_settings` preferences.
 No backend or runtime pronunciation service is required.
 
 See [Mandarin catalogue and framework sources](design/stories/mandarin/README.md).
 The 7–9 official syllabus is shared; the app offers three editorial difficulty
 subgroups. The grammar panel remains Figma-only for both languages.
+
+## Story passes and test difficulty · issue #1
+
+Schema 4 stores completed passes with each story bookmark and saves language and
+difficulty on each completed attempt. Opening a finished story begins its next
+pass at the existing total; completing words advances the percentage. Restart
+resets only that story’s pass count and position, retaining recall points.
+
+Device coverage includes 100%/150%/200%/300% progress, partial replay after a fresh
+app model loads saved data, same-difficulty continuation and wrapping, singleton
+Japanese Very basic and Mandarin HSK tests, and separate result/history groups.
+Historical pass counts and test-group metadata are not reconstructed for
+pre-schema-4 data; that migration is outside issue #1.
+
+Verified on 23 November 2026: debug build, all 38 unit tests, all 37 API 37
+emulator tests, and lint with zero errors (20 warnings). Standards and spec
+reviews completed. Pre-test emulator databases and preferences were restored.

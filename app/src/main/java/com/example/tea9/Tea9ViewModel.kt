@@ -8,6 +8,7 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.tea9.data.Tea9Database
 import com.example.tea9.practice.*
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.launch
@@ -16,11 +17,12 @@ import java.util.UUID
 
 data class PracticeUi(
     val story: Story, val index: Int, val wordElapsed: Long, val remaining: Long?,
-    val progress: Float, val finished: Boolean, val notice: String?,
+    val progress: Float, val passProgress: Float, val finished: Boolean, val notice: String?,
 )
 
 class Tea9ViewModel @JvmOverloads constructor(
     application: Application,
+    private val catalogue: List<Story>? = null,
     private val monotonicTime: () -> Long = { SystemClock.elapsedRealtime() },
 ) : AndroidViewModel(application) {
     private val preferences = application.getSharedPreferences("tea9_settings", android.content.Context.MODE_PRIVATE)
@@ -29,7 +31,9 @@ class Tea9ViewModel @JvmOverloads constructor(
     } ?: StudyLanguage.JAPANESE)
         private set
     fun historyFor(language: StudyLanguage = this.language): List<TestResult> =
-        history.filter { StudyLanguage.forStoryId(it.storyId) == language }
+        history.filter { it.language == language }
+    fun historyFor(language: StudyLanguage, difficulty: Difficulty): List<TestResult> =
+        historyFor(language).filter { it.difficulty == difficulty }
     private fun rememberLanguage(value: StudyLanguage) {
         language = value
         preferences.edit().putString("language", value.name).apply()
@@ -57,8 +61,10 @@ class Tea9ViewModel @JvmOverloads constructor(
         private set
     var timerSelected by mutableStateOf(false)
         private set
-    var bookmarks by mutableStateOf<Map<String, Int>>(emptyMap())
+    var storyProgress by mutableStateOf<Map<String, StoryProgress>>(emptyMap())
         private set
+    val bookmarks: Map<String, Int> get() = storyProgress.mapValues { it.value.index }
+    fun progressFor(story: Story): StoryProgress = storyProgress[story.id] ?: StoryProgress()
     var history by mutableStateOf<List<TestResult>>(emptyList())
         private set
     var session by mutableStateOf<PracticeUi?>(null)
@@ -81,8 +87,8 @@ class Tea9ViewModel @JvmOverloads constructor(
     init {
         viewModelScope.launch {
             try {
-                val stored = withContext(Dispatchers.IO) { Triple(database.bookmarks(), database.tests(), database.points()) }
-                bookmarks = stored.first
+                val stored = withContext(Dispatchers.IO) { Triple(database.progress(), database.tests(), database.points()) }
+                storyProgress = stored.first
                 history = stored.second
                 points = stored.third
                 ready = true
@@ -95,6 +101,13 @@ class Tea9ViewModel @JvmOverloads constructor(
                 catch (_: Exception) { storageError = "Changes could not be saved on this device." }
             }
         }
+    }
+
+    /** Wait for queued persistence before another model reloads the same local state. */
+    suspend fun awaitSaved() {
+        val saved = CompletableDeferred<Unit>()
+        writes.send { saved.complete(Unit) }
+        saved.await()
     }
 
     var completionToast by mutableStateOf<TestCompletion?>(null)
@@ -118,21 +131,23 @@ class Tea9ViewModel @JvmOverloads constructor(
     private fun publish(time: Long = now()) {
         val active = engine ?: return
         session = PracticeUi(active.story, active.index, (time - active.wordStartedAt).coerceAtLeast(0),
-            active.remaining(time), active.progress, active.finished, active.notice)
+            active.remaining(time), active.progress, active.passProgress, active.finished, active.notice)
     }
 
     private fun saveBookmark(reward: RecallReward? = null) {
         val active = engine ?: return
         val id = active.story.id
         val index = active.index
-        bookmarks = bookmarks + (id to index)
-        writes.trySend { database.saveProgress(id, index, reward) }
+        val progress = active.savedProgress
+        storyProgress = storyProgress + (id to progress)
+        writes.trySend { database.saveProgress(id, index, reward, progress.completedPasses) }
     }
 
     fun openStory(story: Story) {
         rememberLanguage(story.language)
         engine?.cancel()
-        engine = TypingSession(story, bookmarks[story.id] ?: 0, now())
+        val saved = progressFor(story)
+        engine = TypingSession(story, if (saved.index >= story.phrases.size) 0 else saved.index, now(), saved.completedPasses)
         input = TextFieldValue()
         error = false
         route = "practice"
@@ -207,14 +222,15 @@ class Tea9ViewModel @JvmOverloads constructor(
         error = false
         saveBookmark(reward)
         if (active.finished) {
-            val stories = StoryLibrary.forLanguage(active.story.language)
-            val following = stories.drop(stories.indexOf(active.story) + 1)
-            val candidates = if (active.timed) following + stories.take(stories.indexOf(active.story) + 1) else following
-            val next = candidates.firstOrNull { (bookmarks[it.id] ?: 0) < it.phrases.size }
+            val stories = (catalogue ?: StoryLibrary.forLanguage(active.story.language)).filter { !active.timed || it.difficulty == active.story.difficulty }
+            val storyIndex = stories.indexOfFirst { it.id == active.story.id }
+            val following = stories.drop(storyIndex + 1)
+            val candidates = if (active.timed) following + stories.take(storyIndex + 1) else following
+            val next = candidates.firstOrNull { progressFor(it).index < it.phrases.size }
                 ?: if (active.timed) candidates.firstOrNull() else null
             if (next != null) {
-                val saved = bookmarks[next.id] ?: 0
-                active.continueWith(next, if (saved < next.phrases.size) saved else 0, acceptedAt)
+                val saved = progressFor(next)
+                active.continueWith(next, if (saved.index < next.phrases.size) saved.index else 0, acceptedAt, saved.completedPasses)
                 saveBookmark()
             }
         }
@@ -260,7 +276,10 @@ class Tea9ViewModel @JvmOverloads constructor(
         viewedResult = null
         route = "practice"
         engine?.cancel()
-        if (engine?.finished == true) { engine?.restart(now()); saveBookmark() }
+        engine?.takeIf { it.finished }?.let { active ->
+            active.continueWith(active.story, 0, now(), active.completedPasses)
+            saveBookmark()
+        }
         engine?.toggle()
         timerSelected = engine?.timed == true
         publish()
