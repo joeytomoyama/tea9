@@ -12014,6 +12014,1701 @@
         "脇には、",
         "持ち主が"
       ]
+    },
+    {
+      "id": "coverage-market-change",
+      "appId": "market-change",
+      "level": "N5",
+      "title": "朝の市場",
+      "english": "Change at the market",
+      "phrases": [
+        {
+          "text": "日曜日の",
+          "reading": "にちようびの",
+          "meaning": "Sunday"
+        },
+        {
+          "text": "朝、",
+          "reading": "あさ、",
+          "meaning": "morning,"
+        },
+        {
+          "text": "母と",
+          "reading": "ははと",
+          "meaning": "with my mother"
+        },
+        {
+          "text": "市場へ",
+          "reading": "いちばへ",
+          "meaning": "to the market"
+        },
+        {
+          "text": "行きました。",
+          "reading": "いきました。",
+          "meaning": "I went."
+        },
+        {
+          "text": "店の",
+          "reading": "みせの",
+          "meaning": "the shop's"
+        },
+        {
+          "text": "入口に",
+          "reading": "いりぐちに",
+          "meaning": "at the entrance"
+        },
+        {
+          "text": "「りんご",
+          "reading": "「りんご",
+          "meaning": "apples"
+        },
+        {
+          "text": "四つで",
+          "reading": "よっつで",
+          "meaning": "for four"
+        },
+        {
+          "text": "六百円」と",
+          "reading": "ろっぴゃくえん」と",
+          "meaning": "six hundred yen"
+        },
+        {
+          "text": "書いてありました。",
+          "reading": "かいてありました。",
+          "meaning": "a sign said."
+        },
+        {
+          "text": "私は",
+          "reading": "わたしは",
+          "meaning": "I"
+        },
+        {
+          "text": "千円を",
+          "reading": "せんえんを",
+          "meaning": "a thousand yen"
+        },
+        {
+          "text": "出しました。",
+          "reading": "だしました。",
+          "meaning": "handed over."
+        },
+        {
+          "text": "店の",
+          "reading": "みせの",
+          "meaning": "the shop's"
+        },
+        {
+          "text": "人は",
+          "reading": "ひとは",
+          "meaning": "clerk"
+        },
+        {
+          "text": "右の",
+          "reading": "みぎの",
+          "meaning": "on the right"
+        },
+        {
+          "text": "手で",
+          "reading": "てで",
+          "meaning": "with their hand"
+        },
+        {
+          "text": "お金を",
+          "reading": "おかねを",
+          "meaning": "the money"
+        },
+        {
+          "text": "受け取って、",
+          "reading": "うけとって、",
+          "meaning": "took,"
+        },
+        {
+          "text": "左の",
+          "reading": "ひだりの",
+          "meaning": "on the left"
+        },
+        {
+          "text": "手で",
+          "reading": "てで",
+          "meaning": "with their hand"
+        },
+        {
+          "text": "りんごを",
+          "reading": "りんごを",
+          "meaning": "the apples"
+        },
+        {
+          "text": "くれました。",
+          "reading": "くれました。",
+          "meaning": "gave me."
+        },
+        {
+          "text": "帰りに",
+          "reading": "かえりに",
+          "meaning": "on the way home"
+        },
+        {
+          "text": "雨が",
+          "reading": "あめが",
+          "meaning": "rain"
+        },
+        {
+          "text": "ふりました。",
+          "reading": "ふりました。",
+          "meaning": "started falling."
+        }
+      ],
+      "text": "日曜日の朝、母と市場へ行きました。店の入口に「りんご四つで六百円」と書いてありました。私は千円を出しました。店の人は右の手でお金を受け取って、左の手でりんごをくれました。帰りに雨がふりました。",
+      "characters": 96
+    },
+    {
+      "id": "coverage-lost-glove",
+      "appId": "lost-glove",
+      "level": "N4",
+      "title": "雪の日の手袋",
+      "english": "The glove on a snowy day",
+      "phrases": [
+        {
+          "text": "去年の",
+          "reading": "きょねんの",
+          "meaning": "last year's"
+        },
+        {
+          "text": "冬、",
+          "reading": "ふゆ、",
+          "meaning": "winter,"
+        },
+        {
+          "text": "妹と",
+          "reading": "いもうとと",
+          "meaning": "with my younger sister"
+        },
+        {
+          "text": "弟を",
+          "reading": "おとうとを",
+          "meaning": "my younger brother"
+        },
+        {
+          "text": "連れて",
+          "reading": "つれて",
+          "meaning": "taking along"
+        },
+        {
+          "text": "公園へ",
+          "reading": "こうえんへ",
+          "meaning": "to the park"
+        },
+        {
+          "text": "行った。",
+          "reading": "いった。",
+          "meaning": "I went."
+        },
+        {
+          "text": "弟は",
+          "reading": "おとうとは",
+          "meaning": "my brother"
+        },
+        {
+          "text": "雪の",
+          "reading": "ゆきの",
+          "meaning": "snow"
+        },
+        {
+          "text": "上で",
+          "reading": "うえで",
+          "meaning": "on top of"
+        },
+        {
+          "text": "転んで、",
+          "reading": "ころんで、",
+          "meaning": "fell,"
+        },
+        {
+          "text": "白い",
+          "reading": "しろい",
+          "meaning": "white"
+        },
+        {
+          "text": "手袋を",
+          "reading": "てぶくろを",
+          "meaning": "glove"
+        },
+        {
+          "text": "片方",
+          "reading": "かたほう",
+          "meaning": "one of a pair"
+        },
+        {
+          "text": "なくした。",
+          "reading": "なくした。",
+          "meaning": "lost."
+        },
+        {
+          "text": "妹は",
+          "reading": "いもうとは",
+          "meaning": "my sister"
+        },
+        {
+          "text": "近くに",
+          "reading": "ちかくに",
+          "meaning": "nearby"
+        },
+        {
+          "text": "いた",
+          "reading": "いた",
+          "meaning": "who was"
+        },
+        {
+          "text": "男の子に",
+          "reading": "おとこのこに",
+          "meaning": "a boy"
+        },
+        {
+          "text": "聞いてみた。",
+          "reading": "きいてみた。",
+          "meaning": "asked."
+        },
+        {
+          "text": "男の子は",
+          "reading": "おとこのこは",
+          "meaning": "the boy"
+        },
+        {
+          "text": "犬が",
+          "reading": "いぬが",
+          "meaning": "his dog"
+        },
+        {
+          "text": "木の",
+          "reading": "きの",
+          "meaning": "the tree's"
+        },
+        {
+          "text": "下で",
+          "reading": "したで",
+          "meaning": "under"
+        },
+        {
+          "text": "何かを",
+          "reading": "なにかを",
+          "meaning": "something"
+        },
+        {
+          "text": "見つけたと",
+          "reading": "みつけたと",
+          "meaning": "had found"
+        },
+        {
+          "text": "教えてくれた。",
+          "reading": "おしえてくれた。",
+          "meaning": "told us."
+        }
+      ],
+      "text": "去年の冬、妹と弟を連れて公園へ行った。弟は雪の上で転んで、白い手袋を片方なくした。妹は近くにいた男の子に聞いてみた。男の子は犬が木の下で何かを見つけたと教えてくれた。",
+      "characters": 83
+    },
+    {
+      "id": "coverage-river-survey",
+      "appId": "river-survey",
+      "level": "N3",
+      "title": "川の観察会",
+      "english": "A river survey",
+      "phrases": [
+        {
+          "text": "夏休みの",
+          "reading": "なつやすみの",
+          "meaning": "summer vacation"
+        },
+        {
+          "text": "初日、",
+          "reading": "しょにち、",
+          "meaning": "on the first day,"
+        },
+        {
+          "text": "中学校の",
+          "reading": "ちゅうがっこうの",
+          "meaning": "middle school"
+        },
+        {
+          "text": "先生が",
+          "reading": "せんせいが",
+          "meaning": "a teacher"
+        },
+        {
+          "text": "川の",
+          "reading": "かわの",
+          "meaning": "the river"
+        },
+        {
+          "text": "観察会を",
+          "reading": "かんさつかいを",
+          "meaning": "a survey outing"
+        },
+        {
+          "text": "開いた。",
+          "reading": "ひらいた。",
+          "meaning": "organized."
+        },
+        {
+          "text": "橋の",
+          "reading": "はしの",
+          "meaning": "the bridge's"
+        },
+        {
+          "text": "下で",
+          "reading": "したで",
+          "meaning": "beneath"
+        },
+        {
+          "text": "水の",
+          "reading": "みずの",
+          "meaning": "the water's"
+        },
+        {
+          "text": "温度を",
+          "reading": "おんどを",
+          "meaning": "temperature"
+        },
+        {
+          "text": "測ると、",
+          "reading": "はかると、",
+          "meaning": "when we measured it,"
+        },
+        {
+          "text": "上流より",
+          "reading": "じょうりゅうより",
+          "meaning": "than upstream"
+        },
+        {
+          "text": "三度も",
+          "reading": "さんども",
+          "meaning": "a full three degrees"
+        },
+        {
+          "text": "高かった。",
+          "reading": "たかかった。",
+          "meaning": "it was warmer."
+        },
+        {
+          "text": "岸の",
+          "reading": "きしの",
+          "meaning": "the bank's"
+        },
+        {
+          "text": "石を",
+          "reading": "いしを",
+          "meaning": "a stone"
+        },
+        {
+          "text": "裏返すと、",
+          "reading": "うらがえすと、",
+          "meaning": "when we turned over,"
+        },
+        {
+          "text": "黒い",
+          "reading": "くろい",
+          "meaning": "black"
+        },
+        {
+          "text": "虫が",
+          "reading": "むしが",
+          "meaning": "an insect"
+        },
+        {
+          "text": "泳ぎ出した。",
+          "reading": "およぎだした。",
+          "meaning": "swam out."
+        },
+        {
+          "text": "先生は",
+          "reading": "せんせいは",
+          "meaning": "the teacher"
+        },
+        {
+          "text": "見つけた",
+          "reading": "みつけた",
+          "meaning": "that we found"
+        },
+        {
+          "text": "生き物を",
+          "reading": "いきものを",
+          "meaning": "the living things"
+        },
+        {
+          "text": "絵に",
+          "reading": "えに",
+          "meaning": "in pictures"
+        },
+        {
+          "text": "描いて",
+          "reading": "かいて",
+          "meaning": "draw"
+        },
+        {
+          "text": "記録するように",
+          "reading": "きろくするように",
+          "meaning": "to record them"
+        },
+        {
+          "text": "勧めてくれた。",
+          "reading": "すすめてくれた。",
+          "meaning": "encouraged us."
+        }
+      ],
+      "text": "夏休みの初日、中学校の先生が川の観察会を開いた。橋の下で水の温度を測ると、上流より三度も高かった。岸の石を裏返すと、黒い虫が泳ぎ出した。先生は見つけた生き物を絵に描いて記録するように勧めてくれた。",
+      "characters": 98
+    },
+    {
+      "id": "coverage-clinic-bus",
+      "appId": "clinic-bus",
+      "level": "N2",
+      "title": "巡回診療車",
+      "english": "The mobile clinic",
+      "phrases": [
+        {
+          "text": "山間部では、",
+          "reading": "さんかんぶでは、",
+          "meaning": "in mountainous areas,"
+        },
+        {
+          "text": "高齢の",
+          "reading": "こうれいの",
+          "meaning": "elderly"
+        },
+        {
+          "text": "住民が",
+          "reading": "じゅうみんが",
+          "meaning": "residents"
+        },
+        {
+          "text": "病院に",
+          "reading": "びょういんに",
+          "meaning": "to the hospital"
+        },
+        {
+          "text": "通うのに、",
+          "reading": "かようのに、",
+          "meaning": "to get there regularly,"
+        },
+        {
+          "text": "長い",
+          "reading": "ながい",
+          "meaning": "long"
+        },
+        {
+          "text": "時間が",
+          "reading": "じかんが",
+          "meaning": "time"
+        },
+        {
+          "text": "かかる。",
+          "reading": "かかる。",
+          "meaning": "it takes."
+        },
+        {
+          "text": "そこで",
+          "reading": "そこで",
+          "meaning": "so"
+        },
+        {
+          "text": "町は",
+          "reading": "まちは",
+          "meaning": "the town"
+        },
+        {
+          "text": "診療車を",
+          "reading": "しんりょうしゃを",
+          "meaning": "a mobile clinic"
+        },
+        {
+          "text": "導入し、",
+          "reading": "どうにゅうし、",
+          "meaning": "introduced,"
+        },
+        {
+          "text": "医師と",
+          "reading": "いしと",
+          "meaning": "a doctor and"
+        },
+        {
+          "text": "看護師が",
+          "reading": "かんごしが",
+          "meaning": "a nurse"
+        },
+        {
+          "text": "毎週",
+          "reading": "まいしゅう",
+          "meaning": "each week"
+        },
+        {
+          "text": "各地区を",
+          "reading": "かくちくを",
+          "meaning": "each neighborhood"
+        },
+        {
+          "text": "巡る",
+          "reading": "めぐる",
+          "meaning": "visit"
+        },
+        {
+          "text": "仕組みを",
+          "reading": "しくみを",
+          "meaning": "a system"
+        },
+        {
+          "text": "整えた。",
+          "reading": "ととのえた。",
+          "meaning": "set up."
+        },
+        {
+          "text": "患者は",
+          "reading": "かんじゃは",
+          "meaning": "patients"
+        },
+        {
+          "text": "電話で",
+          "reading": "でんわで",
+          "meaning": "by phone"
+        },
+        {
+          "text": "予約すれば、",
+          "reading": "よやくすれば、",
+          "meaning": "if they book,"
+        },
+        {
+          "text": "近所の",
+          "reading": "きんじょの",
+          "meaning": "local"
+        },
+        {
+          "text": "公民館で",
+          "reading": "こうみんかんで",
+          "meaning": "at the community hall"
+        },
+        {
+          "text": "診察を",
+          "reading": "しんさつを",
+          "meaning": "a medical examination"
+        },
+        {
+          "text": "受けられる。",
+          "reading": "うけられる。",
+          "meaning": "can receive."
+        }
+      ],
+      "text": "山間部では、高齢の住民が病院に通うのに、長い時間がかかる。そこで町は診療車を導入し、医師と看護師が毎週各地区を巡る仕組みを整えた。患者は電話で予約すれば、近所の公民館で診察を受けられる。",
+      "characters": 93
+    },
+    {
+      "id": "coverage-tidal-restoration",
+      "appId": "tidal-restoration",
+      "level": "N1",
+      "title": "干潟の再生",
+      "english": "Restoring the tidal flats",
+      "phrases": [
+        {
+          "text": "湾岸の",
+          "reading": "わんがんの",
+          "meaning": "on the bay shore"
+        },
+        {
+          "text": "干潟は、",
+          "reading": "ひがたは、",
+          "meaning": "the tidal flats,"
+        },
+        {
+          "text": "埋め立てに",
+          "reading": "うめたてに",
+          "meaning": "land reclamation"
+        },
+        {
+          "text": "伴い",
+          "reading": "ともない",
+          "meaning": "following"
+        },
+        {
+          "text": "縮小し、",
+          "reading": "しゅくしょうし、",
+          "meaning": "shrank,"
+        },
+        {
+          "text": "渡り鳥の",
+          "reading": "わたりどりの",
+          "meaning": "migratory birds'"
+        },
+        {
+          "text": "餌場も",
+          "reading": "えさばも",
+          "meaning": "feeding grounds too"
+        },
+        {
+          "text": "失われた。",
+          "reading": "うしなわれた。",
+          "meaning": "were lost."
+        },
+        {
+          "text": "県は",
+          "reading": "けんは",
+          "meaning": "the prefecture"
+        },
+        {
+          "text": "堤防の",
+          "reading": "ていぼうの",
+          "meaning": "of the seawall"
+        },
+        {
+          "text": "一部に",
+          "reading": "いちぶに",
+          "meaning": "in one section"
+        },
+        {
+          "text": "水門を",
+          "reading": "すいもんを",
+          "meaning": "a sluice gate"
+        },
+        {
+          "text": "設け、",
+          "reading": "もうけ、",
+          "meaning": "installed,"
+        },
+        {
+          "text": "潮の",
+          "reading": "しおの",
+          "meaning": "the tide's"
+        },
+        {
+          "text": "干満を",
+          "reading": "かんまんを",
+          "meaning": "ebb and flow"
+        },
+        {
+          "text": "利用して",
+          "reading": "りようして",
+          "meaning": "using"
+        },
+        {
+          "text": "湿地を",
+          "reading": "しっちを",
+          "meaning": "the wetland"
+        },
+        {
+          "text": "再生する",
+          "reading": "さいせいする",
+          "meaning": "to restore"
+        },
+        {
+          "text": "方針を",
+          "reading": "ほうしんを",
+          "meaning": "a policy"
+        },
+        {
+          "text": "示した。",
+          "reading": "しめした。",
+          "meaning": "announced."
+        },
+        {
+          "text": "漁業者は",
+          "reading": "ぎょぎょうしゃは",
+          "meaning": "fishers"
+        },
+        {
+          "text": "海水の",
+          "reading": "かいすいの",
+          "meaning": "seawater"
+        },
+        {
+          "text": "流入が",
+          "reading": "りゅうにゅうが",
+          "meaning": "the influx"
+        },
+        {
+          "text": "貝の",
+          "reading": "かいの",
+          "meaning": "shellfish"
+        },
+        {
+          "text": "養殖に",
+          "reading": "ようしょくに",
+          "meaning": "on aquaculture"
+        },
+        {
+          "text": "及ぼす",
+          "reading": "およぼす",
+          "meaning": "that it would have"
+        },
+        {
+          "text": "影響を",
+          "reading": "えいきょうを",
+          "meaning": "the effects"
+        },
+        {
+          "text": "懸念している。",
+          "reading": "けねんしている。",
+          "meaning": "are concerned about."
+        }
+      ],
+      "text": "湾岸の干潟は、埋め立てに伴い縮小し、渡り鳥の餌場も失われた。県は堤防の一部に水門を設け、潮の干満を利用して湿地を再生する方針を示した。漁業者は海水の流入が貝の養殖に及ぼす影響を懸念している。",
+      "characters": 95
+    },
+    {
+      "id": "coverage-school-holiday",
+      "level": "N5",
+      "title": "学校の休み",
+      "english": "A school holiday",
+      "text": "今年の夏休みに、女の子と男の子が学校へ来ました。二人は大きい木の下で話しました。北には古い会社があります。南には安いお店があります。東の山には何がありますか。西の国には誰がいますか。二人は八月に読む本を見ました。外国の話が好きです。",
+      "characters": 116,
+      "appId": "school-holiday",
+      "phrases": [
+        {
+          "text": "今年の",
+          "reading": "ことしの",
+          "meaning": "this year's"
+        },
+        {
+          "text": "夏休みに、",
+          "reading": "なつやすみに、",
+          "meaning": "during summer vacation,"
+        },
+        {
+          "text": "女の子と",
+          "reading": "おんなのこと",
+          "meaning": "a girl and"
+        },
+        {
+          "text": "男の子が",
+          "reading": "おとこのこが",
+          "meaning": "a boy"
+        },
+        {
+          "text": "学校へ",
+          "reading": "がっこうへ",
+          "meaning": "to school"
+        },
+        {
+          "text": "来ました。",
+          "reading": "きました。",
+          "meaning": "came."
+        },
+        {
+          "text": "二人は",
+          "reading": "ふたりは",
+          "meaning": "the two of them"
+        },
+        {
+          "text": "大きい",
+          "reading": "おおきい",
+          "meaning": "large"
+        },
+        {
+          "text": "木の下で",
+          "reading": "きのしたで",
+          "meaning": "under a tree"
+        },
+        {
+          "text": "話しました。",
+          "reading": "はなしました。",
+          "meaning": "talked."
+        },
+        {
+          "text": "北には",
+          "reading": "きたには",
+          "meaning": "to the north"
+        },
+        {
+          "text": "古い",
+          "reading": "ふるい",
+          "meaning": "an old"
+        },
+        {
+          "text": "会社が",
+          "reading": "かいしゃが",
+          "meaning": "company"
+        },
+        {
+          "text": "あります。",
+          "reading": "あります。",
+          "meaning": "there is."
+        },
+        {
+          "text": "南には",
+          "reading": "みなみには",
+          "meaning": "to the south"
+        },
+        {
+          "text": "安い",
+          "reading": "やすい",
+          "meaning": "inexpensive"
+        },
+        {
+          "text": "お店が",
+          "reading": "おみせが",
+          "meaning": "a shop"
+        },
+        {
+          "text": "あります。",
+          "reading": "あります。",
+          "meaning": "there is."
+        },
+        {
+          "text": "東の",
+          "reading": "ひがしの",
+          "meaning": "in the east"
+        },
+        {
+          "text": "山には",
+          "reading": "やまには",
+          "meaning": "in the mountains"
+        },
+        {
+          "text": "何が",
+          "reading": "なにが",
+          "meaning": "what"
+        },
+        {
+          "text": "ありますか。",
+          "reading": "ありますか。",
+          "meaning": "is there?"
+        },
+        {
+          "text": "西の",
+          "reading": "にしの",
+          "meaning": "in the west"
+        },
+        {
+          "text": "国には",
+          "reading": "くにには",
+          "meaning": "in the country"
+        },
+        {
+          "text": "誰が",
+          "reading": "だれが",
+          "meaning": "who"
+        },
+        {
+          "text": "いますか。",
+          "reading": "いますか。",
+          "meaning": "is there?"
+        },
+        {
+          "text": "二人は",
+          "reading": "ふたりは",
+          "meaning": "the two of them"
+        },
+        {
+          "text": "八月に",
+          "reading": "はちがつに",
+          "meaning": "in August"
+        },
+        {
+          "text": "読む",
+          "reading": "よむ",
+          "meaning": "to read"
+        },
+        {
+          "text": "本を",
+          "reading": "ほんを",
+          "meaning": "a book"
+        },
+        {
+          "text": "見ました。",
+          "reading": "みました。",
+          "meaning": "looked at."
+        },
+        {
+          "text": "外国の",
+          "reading": "がいこくの",
+          "meaning": "foreign"
+        },
+        {
+          "text": "話が",
+          "reading": "はなしが",
+          "meaning": "stories"
+        },
+        {
+          "text": "好きです。",
+          "reading": "すきです。",
+          "meaning": "they like."
+        }
+      ]
+    },
+    {
+      "id": "coverage-summer-classroom",
+      "level": "N4",
+      "title": "夏の教室",
+      "english": "A summer classroom",
+      "text": "夏の教室で、兄と姉が子どもに英語を教えている。午前中は漢字も勉強する。黒い紙に白い字を書いて、声に出して読む。午後は音楽の時間だ。歌が苦手な子どもも耳をすませて聞いている。帰りに赤い花と青い空の絵を見せてくれた。",
+      "characters": 106,
+      "appId": "summer-classroom",
+      "phrases": [
+        {
+          "text": "夏の",
+          "reading": "なつの",
+          "meaning": "summer"
+        },
+        {
+          "text": "教室で、",
+          "reading": "きょうしつで、",
+          "meaning": "in the classroom,"
+        },
+        {
+          "text": "兄と",
+          "reading": "あにと",
+          "meaning": "my older brother and"
+        },
+        {
+          "text": "姉が",
+          "reading": "あねが",
+          "meaning": "my older sister"
+        },
+        {
+          "text": "子どもに",
+          "reading": "こどもに",
+          "meaning": "to children"
+        },
+        {
+          "text": "英語を",
+          "reading": "えいごを",
+          "meaning": "English"
+        },
+        {
+          "text": "教えている。",
+          "reading": "おしえている。",
+          "meaning": "are teaching."
+        },
+        {
+          "text": "午前中は",
+          "reading": "ごぜんちゅうは",
+          "meaning": "in the morning"
+        },
+        {
+          "text": "漢字も",
+          "reading": "かんじも",
+          "meaning": "kanji too"
+        },
+        {
+          "text": "勉強する。",
+          "reading": "べんきょうする。",
+          "meaning": "they study."
+        },
+        {
+          "text": "黒い",
+          "reading": "くろい",
+          "meaning": "black"
+        },
+        {
+          "text": "紙に",
+          "reading": "かみに",
+          "meaning": "on paper"
+        },
+        {
+          "text": "白い",
+          "reading": "しろい",
+          "meaning": "white"
+        },
+        {
+          "text": "字を",
+          "reading": "じを",
+          "meaning": "letters"
+        },
+        {
+          "text": "書いて、",
+          "reading": "かいて、",
+          "meaning": "writing,"
+        },
+        {
+          "text": "声に",
+          "reading": "こえに",
+          "meaning": "aloud"
+        },
+        {
+          "text": "出して",
+          "reading": "だして",
+          "meaning": "saying"
+        },
+        {
+          "text": "読む。",
+          "reading": "よむ。",
+          "meaning": "they read."
+        },
+        {
+          "text": "午後は",
+          "reading": "ごごは",
+          "meaning": "in the afternoon"
+        },
+        {
+          "text": "音楽の",
+          "reading": "おんがくの",
+          "meaning": "music"
+        },
+        {
+          "text": "時間だ。",
+          "reading": "じかんだ。",
+          "meaning": "it is time for."
+        },
+        {
+          "text": "歌が",
+          "reading": "うたが",
+          "meaning": "singing"
+        },
+        {
+          "text": "苦手な",
+          "reading": "にがてな",
+          "meaning": "not good at"
+        },
+        {
+          "text": "子どもも",
+          "reading": "こどもも",
+          "meaning": "children too"
+        },
+        {
+          "text": "耳を",
+          "reading": "みみを",
+          "meaning": "their ears"
+        },
+        {
+          "text": "すませて",
+          "reading": "すませて",
+          "meaning": "listening carefully"
+        },
+        {
+          "text": "聞いている。",
+          "reading": "きいている。",
+          "meaning": "are listening."
+        },
+        {
+          "text": "帰りに",
+          "reading": "かえりに",
+          "meaning": "on the way home"
+        },
+        {
+          "text": "赤い",
+          "reading": "あかい",
+          "meaning": "red"
+        },
+        {
+          "text": "花と",
+          "reading": "はなと",
+          "meaning": "flowers and"
+        },
+        {
+          "text": "青い",
+          "reading": "あおい",
+          "meaning": "blue"
+        },
+        {
+          "text": "空の",
+          "reading": "そらの",
+          "meaning": "sky"
+        },
+        {
+          "text": "絵を",
+          "reading": "えを",
+          "meaning": "pictures"
+        },
+        {
+          "text": "見せて",
+          "reading": "みせて",
+          "meaning": "showing"
+        },
+        {
+          "text": "くれた。",
+          "reading": "くれた。",
+          "meaning": "they did for us."
+        }
+      ]
+    },
+    {
+      "id": "coverage-family-harbor",
+      "level": "N3",
+      "title": "港で迎える家族",
+      "english": "Welcoming family at the harbor",
+      "text": "叔母の家族が船で港に着くので、妻と娘を連れて迎えに行った。冷たい風が吹いていたが、空は晴れていた。娘は白い鳥を指で数えていた。叔母は重い箱を抱えて現れた。箱には米と野菜が入っていた。娘がお礼を言うと、叔母は笑って頭をなでた。",
+      "characters": 112,
+      "appId": "family-harbor",
+      "phrases": [
+        {
+          "text": "叔母の",
+          "reading": "おばの",
+          "meaning": "my aunt's"
+        },
+        {
+          "text": "家族が",
+          "reading": "かぞくが",
+          "meaning": "family"
+        },
+        {
+          "text": "船で",
+          "reading": "ふねで",
+          "meaning": "by boat"
+        },
+        {
+          "text": "港に",
+          "reading": "みなとに",
+          "meaning": "to the harbor"
+        },
+        {
+          "text": "着くので、",
+          "reading": "つくので、",
+          "meaning": "since they are arriving,"
+        },
+        {
+          "text": "妻と",
+          "reading": "つまと",
+          "meaning": "my wife and I"
+        },
+        {
+          "text": "娘を",
+          "reading": "むすめを",
+          "meaning": "our daughter"
+        },
+        {
+          "text": "連れて",
+          "reading": "つれて",
+          "meaning": "taking along"
+        },
+        {
+          "text": "迎えに",
+          "reading": "むかえに",
+          "meaning": "to welcome them"
+        },
+        {
+          "text": "行った。",
+          "reading": "いった。",
+          "meaning": "went."
+        },
+        {
+          "text": "冷たい",
+          "reading": "つめたい",
+          "meaning": "cold"
+        },
+        {
+          "text": "風が",
+          "reading": "かぜが",
+          "meaning": "wind"
+        },
+        {
+          "text": "吹いていたが、",
+          "reading": "ふいていたが、",
+          "meaning": "was blowing, but"
+        },
+        {
+          "text": "空は",
+          "reading": "そらは",
+          "meaning": "the sky"
+        },
+        {
+          "text": "晴れていた。",
+          "reading": "はれていた。",
+          "meaning": "was clear."
+        },
+        {
+          "text": "娘は",
+          "reading": "むすめは",
+          "meaning": "our daughter"
+        },
+        {
+          "text": "白い",
+          "reading": "しろい",
+          "meaning": "white"
+        },
+        {
+          "text": "鳥を",
+          "reading": "とりを",
+          "meaning": "birds"
+        },
+        {
+          "text": "指で",
+          "reading": "ゆびで",
+          "meaning": "with her finger"
+        },
+        {
+          "text": "数えていた。",
+          "reading": "かぞえていた。",
+          "meaning": "was counting."
+        },
+        {
+          "text": "叔母は",
+          "reading": "おばは",
+          "meaning": "my aunt"
+        },
+        {
+          "text": "重い",
+          "reading": "おもい",
+          "meaning": "heavy"
+        },
+        {
+          "text": "箱を",
+          "reading": "はこを",
+          "meaning": "a box"
+        },
+        {
+          "text": "抱えて",
+          "reading": "かかえて",
+          "meaning": "carrying in her arms"
+        },
+        {
+          "text": "現れた。",
+          "reading": "あらわれた。",
+          "meaning": "appeared."
+        },
+        {
+          "text": "箱には",
+          "reading": "はこには",
+          "meaning": "in the box"
+        },
+        {
+          "text": "米と",
+          "reading": "こめと",
+          "meaning": "rice and"
+        },
+        {
+          "text": "野菜が",
+          "reading": "やさいが",
+          "meaning": "vegetables"
+        },
+        {
+          "text": "入っていた。",
+          "reading": "はいっていた。",
+          "meaning": "were inside."
+        },
+        {
+          "text": "娘が",
+          "reading": "むすめが",
+          "meaning": "my daughter"
+        },
+        {
+          "text": "お礼を",
+          "reading": "おれいを",
+          "meaning": "thanks"
+        },
+        {
+          "text": "言うと、",
+          "reading": "いうと、",
+          "meaning": "when she said,"
+        },
+        {
+          "text": "叔母は",
+          "reading": "おばは",
+          "meaning": "my aunt"
+        },
+        {
+          "text": "笑って",
+          "reading": "わらって",
+          "meaning": "smiling"
+        },
+        {
+          "text": "頭を",
+          "reading": "あたまを",
+          "meaning": "her head"
+        },
+        {
+          "text": "なでた。",
+          "reading": "なでた。",
+          "meaning": "patted."
+        }
+      ]
+    },
+    {
+      "id": "coverage-winter-workshop",
+      "level": "N2",
+      "title": "冬の工房",
+      "english": "The winter workshop",
+      "text": "雪の朝、祖父の工房を訪ねた。床には木の板や棒が並び、棚には大小の箱が積まれていた。祖父は柱の傷を指で触り、修理の方法を説明した。私は布で机を拭いてから、釘を拾い、道具を箱に戻した。昼には湯を沸かし、温かい茶を二杯いれた。",
+      "characters": 110,
+      "appId": "winter-workshop",
+      "phrases": [
+        {
+          "text": "雪の",
+          "reading": "ゆきの",
+          "meaning": "snowy"
+        },
+        {
+          "text": "朝、",
+          "reading": "あさ、",
+          "meaning": "morning,"
+        },
+        {
+          "text": "祖父の",
+          "reading": "そふの",
+          "meaning": "my grandfather's"
+        },
+        {
+          "text": "工房を",
+          "reading": "こうぼうを",
+          "meaning": "workshop"
+        },
+        {
+          "text": "訪ねた。",
+          "reading": "たずねた。",
+          "meaning": "I visited."
+        },
+        {
+          "text": "床には",
+          "reading": "ゆかには",
+          "meaning": "on the floor"
+        },
+        {
+          "text": "木の",
+          "reading": "きの",
+          "meaning": "wood"
+        },
+        {
+          "text": "板や",
+          "reading": "いたや",
+          "meaning": "boards and"
+        },
+        {
+          "text": "棒が",
+          "reading": "ぼうが",
+          "meaning": "rods"
+        },
+        {
+          "text": "並び、",
+          "reading": "ならび、",
+          "meaning": "were lined up,"
+        },
+        {
+          "text": "棚には",
+          "reading": "たなには",
+          "meaning": "on the shelves"
+        },
+        {
+          "text": "大小の",
+          "reading": "だいしょうの",
+          "meaning": "large and small"
+        },
+        {
+          "text": "箱が",
+          "reading": "はこが",
+          "meaning": "boxes"
+        },
+        {
+          "text": "積まれていた。",
+          "reading": "つまれていた。",
+          "meaning": "were stacked."
+        },
+        {
+          "text": "祖父は",
+          "reading": "そふは",
+          "meaning": "my grandfather"
+        },
+        {
+          "text": "柱の",
+          "reading": "はしらの",
+          "meaning": "a pillar's"
+        },
+        {
+          "text": "傷を",
+          "reading": "きずを",
+          "meaning": "scratch"
+        },
+        {
+          "text": "指で",
+          "reading": "ゆびで",
+          "meaning": "with a finger"
+        },
+        {
+          "text": "触り、",
+          "reading": "さわり、",
+          "meaning": "touching,"
+        },
+        {
+          "text": "修理の",
+          "reading": "しゅうりの",
+          "meaning": "repair"
+        },
+        {
+          "text": "方法を",
+          "reading": "ほうほうを",
+          "meaning": "method"
+        },
+        {
+          "text": "説明した。",
+          "reading": "せつめいした。",
+          "meaning": "explained."
+        },
+        {
+          "text": "私は",
+          "reading": "わたしは",
+          "meaning": "I"
+        },
+        {
+          "text": "布で",
+          "reading": "ぬので",
+          "meaning": "with a cloth"
+        },
+        {
+          "text": "机を",
+          "reading": "つくえを",
+          "meaning": "the desk"
+        },
+        {
+          "text": "拭いてから、",
+          "reading": "ふいてから、",
+          "meaning": "after wiping,"
+        },
+        {
+          "text": "釘を",
+          "reading": "くぎを",
+          "meaning": "nails"
+        },
+        {
+          "text": "拾い、",
+          "reading": "ひろい、",
+          "meaning": "picked up,"
+        },
+        {
+          "text": "道具を",
+          "reading": "どうぐを",
+          "meaning": "the tools"
+        },
+        {
+          "text": "箱に",
+          "reading": "はこに",
+          "meaning": "in a box"
+        },
+        {
+          "text": "戻した。",
+          "reading": "もどした。",
+          "meaning": "returned."
+        },
+        {
+          "text": "昼には",
+          "reading": "ひるには",
+          "meaning": "by noon"
+        },
+        {
+          "text": "湯を",
+          "reading": "ゆを",
+          "meaning": "hot water"
+        },
+        {
+          "text": "沸かし、",
+          "reading": "わかし、",
+          "meaning": "boiling,"
+        },
+        {
+          "text": "温かい",
+          "reading": "あたたかい",
+          "meaning": "warm"
+        },
+        {
+          "text": "茶を",
+          "reading": "ちゃを",
+          "meaning": "tea"
+        },
+        {
+          "text": "二杯",
+          "reading": "にはい",
+          "meaning": "two cups"
+        },
+        {
+          "text": "いれた。",
+          "reading": "いれた。",
+          "meaning": "I made."
+        }
+      ]
+    },
+    {
+      "id": "coverage-silk-archive",
+      "level": "N1",
+      "title": "織物の記憶",
+      "english": "Memories in woven cloth",
+      "text": "倉庫の奥で発見された絹の織物には、紫と紺の糸で繊細な模様が施されていた。湿気で傷んだ箇所もあったが、修復を担う職人は、安易に縫い直すべきではないと語った。染料の成分を分析し、繊維の劣化を慎重に調べる。保存とは、鮮やかな姿を取り戻すことだけでなく、損傷の履歴を継承する営みでもある。",
+      "characters": 140,
+      "appId": "silk-archive",
+      "phrases": [
+        {
+          "text": "倉庫の",
+          "reading": "そうこの",
+          "meaning": "the warehouse's"
+        },
+        {
+          "text": "奥で",
+          "reading": "おくで",
+          "meaning": "in the back"
+        },
+        {
+          "text": "発見された",
+          "reading": "はっけんされた",
+          "meaning": "discovered"
+        },
+        {
+          "text": "絹の",
+          "reading": "きぬの",
+          "meaning": "silk"
+        },
+        {
+          "text": "織物には、",
+          "reading": "おりものには、",
+          "meaning": "on the woven cloth,"
+        },
+        {
+          "text": "紫と",
+          "reading": "むらさきと",
+          "meaning": "purple and"
+        },
+        {
+          "text": "紺の",
+          "reading": "こんの",
+          "meaning": "navy"
+        },
+        {
+          "text": "糸で",
+          "reading": "いとで",
+          "meaning": "with thread"
+        },
+        {
+          "text": "繊細な",
+          "reading": "せんさいな",
+          "meaning": "delicate"
+        },
+        {
+          "text": "模様が",
+          "reading": "もようが",
+          "meaning": "patterns"
+        },
+        {
+          "text": "施されていた。",
+          "reading": "ほどこされていた。",
+          "meaning": "had been applied."
+        },
+        {
+          "text": "湿気で",
+          "reading": "しっけで",
+          "meaning": "from dampness"
+        },
+        {
+          "text": "傷んだ",
+          "reading": "いたんだ",
+          "meaning": "damaged"
+        },
+        {
+          "text": "箇所も",
+          "reading": "かしょも",
+          "meaning": "sections too"
+        },
+        {
+          "text": "あったが、",
+          "reading": "あったが、",
+          "meaning": "there were, but"
+        },
+        {
+          "text": "修復を",
+          "reading": "しゅうふくを",
+          "meaning": "restoration"
+        },
+        {
+          "text": "担う",
+          "reading": "になう",
+          "meaning": "responsible for"
+        },
+        {
+          "text": "職人は、",
+          "reading": "しょくにんは、",
+          "meaning": "the craftsperson,"
+        },
+        {
+          "text": "安易に",
+          "reading": "あんいに",
+          "meaning": "too readily"
+        },
+        {
+          "text": "縫い直す",
+          "reading": "ぬいなおす",
+          "meaning": "sewing anew"
+        },
+        {
+          "text": "べきではないと",
+          "reading": "べきではないと",
+          "meaning": "that one should not"
+        },
+        {
+          "text": "語った。",
+          "reading": "かたった。",
+          "meaning": "said."
+        },
+        {
+          "text": "染料の",
+          "reading": "せんりょうの",
+          "meaning": "the dye's"
+        },
+        {
+          "text": "成分を",
+          "reading": "せいぶんを",
+          "meaning": "components"
+        },
+        {
+          "text": "分析し、",
+          "reading": "ぶんせきし、",
+          "meaning": "analyzing,"
+        },
+        {
+          "text": "繊維の",
+          "reading": "せんいの",
+          "meaning": "the fibers'"
+        },
+        {
+          "text": "劣化を",
+          "reading": "れっかを",
+          "meaning": "deterioration"
+        },
+        {
+          "text": "慎重に",
+          "reading": "しんちょうに",
+          "meaning": "carefully"
+        },
+        {
+          "text": "調べる。",
+          "reading": "しらべる。",
+          "meaning": "they examine."
+        },
+        {
+          "text": "保存とは、",
+          "reading": "ほぞんとは、",
+          "meaning": "preservation means,"
+        },
+        {
+          "text": "鮮やかな",
+          "reading": "あざやかな",
+          "meaning": "vivid"
+        },
+        {
+          "text": "姿を",
+          "reading": "すがたを",
+          "meaning": "appearance"
+        },
+        {
+          "text": "取り戻す",
+          "reading": "とりもどす",
+          "meaning": "restoring"
+        },
+        {
+          "text": "ことだけでなく、",
+          "reading": "ことだけでなく、",
+          "meaning": "not only that,"
+        },
+        {
+          "text": "損傷の",
+          "reading": "そんしょうの",
+          "meaning": "damage's"
+        },
+        {
+          "text": "履歴を",
+          "reading": "りれきを",
+          "meaning": "history"
+        },
+        {
+          "text": "継承する",
+          "reading": "けいしょうする",
+          "meaning": "passing on"
+        },
+        {
+          "text": "営みでもある。",
+          "reading": "いとなみでもある。",
+          "meaning": "it is also an endeavor."
+        }
+      ]
     }
   ]
 }

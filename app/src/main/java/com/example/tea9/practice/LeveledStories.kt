@@ -2280,4 +2280,341 @@ internal val leveledStories = listOf(
         一行を|いちぎょうを|one line
         書き添えた。|かきそえた。|added
     """, difficulty = Difficulty.N1),
+    story("market-change", "朝の市場", "Change at the market", """
+        日曜日の|にちようびの|Sunday
+        朝、|あさ、|morning,
+        母と|ははと|with my mother
+        市場へ|いちばへ|to the market
+        行きました。|いきました。|I went.
+        店の|みせの|the shop's
+        入口に|いりぐちに|at the entrance
+        「りんご|「りんご|apples
+        四つで|よっつで|for four
+        六百円」と|ろっぴゃくえん」と|six hundred yen
+        書いてありました。|かいてありました。|a sign said.
+        私は|わたしは|I
+        千円を|せんえんを|a thousand yen
+        出しました。|だしました。|handed over.
+        店の|みせの|the shop's
+        人は|ひとは|clerk
+        右の|みぎの|on the right
+        手で|てで|with their hand
+        お金を|おかねを|the money
+        受け取って、|うけとって、|took,
+        左の|ひだりの|on the left
+        手で|てで|with their hand
+        りんごを|りんごを|the apples
+        くれました。|くれました。|gave me.
+        帰りに|かえりに|on the way home
+        雨が|あめが|rain
+        ふりました。|ふりました。|started falling.
+    """, difficulty = Difficulty.N5),
+    story("lost-glove", "雪の日の手袋", "The glove on a snowy day", """
+        去年の|きょねんの|last year's
+        冬、|ふゆ、|winter,
+        妹と|いもうとと|with my younger sister
+        弟を|おとうとを|my younger brother
+        連れて|つれて|taking along
+        公園へ|こうえんへ|to the park
+        行った。|いった。|I went.
+        弟は|おとうとは|my brother
+        雪の|ゆきの|snow
+        上で|うえで|on top of
+        転んで、|ころんで、|fell,
+        白い|しろい|white
+        手袋を|てぶくろを|glove
+        片方|かたほう|one of a pair
+        なくした。|なくした。|lost.
+        妹は|いもうとは|my sister
+        近くに|ちかくに|nearby
+        いた|いた|who was
+        男の子に|おとこのこに|a boy
+        聞いてみた。|きいてみた。|asked.
+        男の子は|おとこのこは|the boy
+        犬が|いぬが|his dog
+        木の|きの|the tree's
+        下で|したで|under
+        何かを|なにかを|something
+        見つけたと|みつけたと|had found
+        教えてくれた。|おしえてくれた。|told us.
+    """, difficulty = Difficulty.N4),
+    story("river-survey", "川の観察会", "A river survey", """
+        夏休みの|なつやすみの|summer vacation
+        初日、|しょにち、|on the first day,
+        中学校の|ちゅうがっこうの|middle school
+        先生が|せんせいが|a teacher
+        川の|かわの|the river
+        観察会を|かんさつかいを|a survey outing
+        開いた。|ひらいた。|organized.
+        橋の|はしの|the bridge's
+        下で|したで|beneath
+        水の|みずの|the water's
+        温度を|おんどを|temperature
+        測ると、|はかると、|when we measured it,
+        上流より|じょうりゅうより|than upstream
+        三度も|さんども|a full three degrees
+        高かった。|たかかった。|it was warmer.
+        岸の|きしの|the bank's
+        石を|いしを|a stone
+        裏返すと、|うらがえすと、|when we turned over,
+        黒い|くろい|black
+        虫が|むしが|an insect
+        泳ぎ出した。|およぎだした。|swam out.
+        先生は|せんせいは|the teacher
+        見つけた|みつけた|that we found
+        生き物を|いきものを|the living things
+        絵に|えに|in pictures
+        描いて|かいて|draw
+        記録するように|きろくするように|to record them
+        勧めてくれた。|すすめてくれた。|encouraged us.
+    """, difficulty = Difficulty.N3),
+    story("clinic-bus", "巡回診療車", "The mobile clinic", """
+        山間部では、|さんかんぶでは、|in mountainous areas,
+        高齢の|こうれいの|elderly
+        住民が|じゅうみんが|residents
+        病院に|びょういんに|to the hospital
+        通うのに、|かようのに、|to get there regularly,
+        長い|ながい|long
+        時間が|じかんが|time
+        かかる。|かかる。|it takes.
+        そこで|そこで|so
+        町は|まちは|the town
+        診療車を|しんりょうしゃを|a mobile clinic
+        導入し、|どうにゅうし、|introduced,
+        医師と|いしと|a doctor and
+        看護師が|かんごしが|a nurse
+        毎週|まいしゅう|each week
+        各地区を|かくちくを|each neighborhood
+        巡る|めぐる|visit
+        仕組みを|しくみを|a system
+        整えた。|ととのえた。|set up.
+        患者は|かんじゃは|patients
+        電話で|でんわで|by phone
+        予約すれば、|よやくすれば、|if they book,
+        近所の|きんじょの|local
+        公民館で|こうみんかんで|at the community hall
+        診察を|しんさつを|a medical examination
+        受けられる。|うけられる。|can receive.
+    """, difficulty = Difficulty.N2),
+    story("tidal-restoration", "干潟の再生", "Restoring the tidal flats", """
+        湾岸の|わんがんの|on the bay shore
+        干潟は、|ひがたは、|the tidal flats,
+        埋め立てに|うめたてに|land reclamation
+        伴い|ともない|following
+        縮小し、|しゅくしょうし、|shrank,
+        渡り鳥の|わたりどりの|migratory birds'
+        餌場も|えさばも|feeding grounds too
+        失われた。|うしなわれた。|were lost.
+        県は|けんは|the prefecture
+        堤防の|ていぼうの|of the seawall
+        一部に|いちぶに|in one section
+        水門を|すいもんを|a sluice gate
+        設け、|もうけ、|installed,
+        潮の|しおの|the tide's
+        干満を|かんまんを|ebb and flow
+        利用して|りようして|using
+        湿地を|しっちを|the wetland
+        再生する|さいせいする|to restore
+        方針を|ほうしんを|a policy
+        示した。|しめした。|announced.
+        漁業者は|ぎょぎょうしゃは|fishers
+        海水の|かいすいの|seawater
+        流入が|りゅうにゅうが|the influx
+        貝の|かいの|shellfish
+        養殖に|ようしょくに|on aquaculture
+        及ぼす|およぼす|that it would have
+        影響を|えいきょうを|the effects
+        懸念している。|けねんしている。|are concerned about.
+    """, difficulty = Difficulty.N1),
+    story("school-holiday", "学校の休み", "A school holiday", """
+        今年の|ことしの|this year's
+        夏休みに、|なつやすみに、|during summer vacation,
+        女の子と|おんなのこと|a girl and
+        男の子が|おとこのこが|a boy
+        学校へ|がっこうへ|to school
+        来ました。|きました。|came.
+        二人は|ふたりは|the two of them
+        大きい|おおきい|large
+        木の下で|きのしたで|under a tree
+        話しました。|はなしました。|talked.
+        北には|きたには|to the north
+        古い|ふるい|an old
+        会社が|かいしゃが|company
+        あります。|あります。|there is.
+        南には|みなみには|to the south
+        安い|やすい|inexpensive
+        お店が|おみせが|a shop
+        あります。|あります。|there is.
+        東の|ひがしの|in the east
+        山には|やまには|in the mountains
+        何が|なにが|what
+        ありますか。|ありますか。|is there?
+        西の|にしの|in the west
+        国には|くにには|in the country
+        誰が|だれが|who
+        いますか。|いますか。|is there?
+        二人は|ふたりは|the two of them
+        八月に|はちがつに|in August
+        読む|よむ|to read
+        本を|ほんを|a book
+        見ました。|みました。|looked at.
+        外国の|がいこくの|foreign
+        話が|はなしが|stories
+        好きです。|すきです。|they like.
+    """, difficulty = Difficulty.N5),
+    story("summer-classroom", "夏の教室", "A summer classroom", """
+        夏の|なつの|summer
+        教室で、|きょうしつで、|in the classroom,
+        兄と|あにと|my older brother and
+        姉が|あねが|my older sister
+        子どもに|こどもに|to children
+        英語を|えいごを|English
+        教えている。|おしえている。|are teaching.
+        午前中は|ごぜんちゅうは|in the morning
+        漢字も|かんじも|kanji too
+        勉強する。|べんきょうする。|they study.
+        黒い|くろい|black
+        紙に|かみに|on paper
+        白い|しろい|white
+        字を|じを|letters
+        書いて、|かいて、|writing,
+        声に|こえに|aloud
+        出して|だして|saying
+        読む。|よむ。|they read.
+        午後は|ごごは|in the afternoon
+        音楽の|おんがくの|music
+        時間だ。|じかんだ。|it is time for.
+        歌が|うたが|singing
+        苦手な|にがてな|not good at
+        子どもも|こどもも|children too
+        耳を|みみを|their ears
+        すませて|すませて|listening carefully
+        聞いている。|きいている。|are listening.
+        帰りに|かえりに|on the way home
+        赤い|あかい|red
+        花と|はなと|flowers and
+        青い|あおい|blue
+        空の|そらの|sky
+        絵を|えを|pictures
+        見せて|みせて|showing
+        くれた。|くれた。|they did for us.
+    """, difficulty = Difficulty.N4),
+    story("family-harbor", "港で迎える家族", "Welcoming family at the harbor", """
+        叔母の|おばの|my aunt's
+        家族が|かぞくが|family
+        船で|ふねで|by boat
+        港に|みなとに|to the harbor
+        着くので、|つくので、|since they are arriving,
+        妻と|つまと|my wife and I
+        娘を|むすめを|our daughter
+        連れて|つれて|taking along
+        迎えに|むかえに|to welcome them
+        行った。|いった。|went.
+        冷たい|つめたい|cold
+        風が|かぜが|wind
+        吹いていたが、|ふいていたが、|was blowing, but
+        空は|そらは|the sky
+        晴れていた。|はれていた。|was clear.
+        娘は|むすめは|our daughter
+        白い|しろい|white
+        鳥を|とりを|birds
+        指で|ゆびで|with her finger
+        数えていた。|かぞえていた。|was counting.
+        叔母は|おばは|my aunt
+        重い|おもい|heavy
+        箱を|はこを|a box
+        抱えて|かかえて|carrying in her arms
+        現れた。|あらわれた。|appeared.
+        箱には|はこには|in the box
+        米と|こめと|rice and
+        野菜が|やさいが|vegetables
+        入っていた。|はいっていた。|were inside.
+        娘が|むすめが|my daughter
+        お礼を|おれいを|thanks
+        言うと、|いうと、|when she said,
+        叔母は|おばは|my aunt
+        笑って|わらって|smiling
+        頭を|あたまを|her head
+        なでた。|なでた。|patted.
+    """, difficulty = Difficulty.N3),
+    story("winter-workshop", "冬の工房", "The winter workshop", """
+        雪の|ゆきの|snowy
+        朝、|あさ、|morning,
+        祖父の|そふの|my grandfather's
+        工房を|こうぼうを|workshop
+        訪ねた。|たずねた。|I visited.
+        床には|ゆかには|on the floor
+        木の|きの|wood
+        板や|いたや|boards and
+        棒が|ぼうが|rods
+        並び、|ならび、|were lined up,
+        棚には|たなには|on the shelves
+        大小の|だいしょうの|large and small
+        箱が|はこが|boxes
+        積まれていた。|つまれていた。|were stacked.
+        祖父は|そふは|my grandfather
+        柱の|はしらの|a pillar's
+        傷を|きずを|scratch
+        指で|ゆびで|with a finger
+        触り、|さわり、|touching,
+        修理の|しゅうりの|repair
+        方法を|ほうほうを|method
+        説明した。|せつめいした。|explained.
+        私は|わたしは|I
+        布で|ぬので|with a cloth
+        机を|つくえを|the desk
+        拭いてから、|ふいてから、|after wiping,
+        釘を|くぎを|nails
+        拾い、|ひろい、|picked up,
+        道具を|どうぐを|the tools
+        箱に|はこに|in a box
+        戻した。|もどした。|returned.
+        昼には|ひるには|by noon
+        湯を|ゆを|hot water
+        沸かし、|わかし、|boiling,
+        温かい|あたたかい|warm
+        茶を|ちゃを|tea
+        二杯|にはい|two cups
+        いれた。|いれた。|I made.
+    """, difficulty = Difficulty.N2),
+    story("silk-archive", "織物の記憶", "Memories in woven cloth", """
+        倉庫の|そうこの|the warehouse's
+        奥で|おくで|in the back
+        発見された|はっけんされた|discovered
+        絹の|きぬの|silk
+        織物には、|おりものには、|on the woven cloth,
+        紫と|むらさきと|purple and
+        紺の|こんの|navy
+        糸で|いとで|with thread
+        繊細な|せんさいな|delicate
+        模様が|もようが|patterns
+        施されていた。|ほどこされていた。|had been applied.
+        湿気で|しっけで|from dampness
+        傷んだ|いたんだ|damaged
+        箇所も|かしょも|sections too
+        あったが、|あったが、|there were, but
+        修復を|しゅうふくを|restoration
+        担う|になう|responsible for
+        職人は、|しょくにんは、|the craftsperson,
+        安易に|あんいに|too readily
+        縫い直す|ぬいなおす|sewing anew
+        べきではないと|べきではないと|that one should not
+        語った。|かたった。|said.
+        染料の|せんりょうの|the dye's
+        成分を|せいぶんを|components
+        分析し、|ぶんせきし、|analyzing,
+        繊維の|せんいの|the fibers'
+        劣化を|れっかを|deterioration
+        慎重に|しんちょうに|carefully
+        調べる。|しらべる。|they examine.
+        保存とは、|ほぞんとは、|preservation means,
+        鮮やかな|あざやかな|vivid
+        姿を|すがたを|appearance
+        取り戻す|とりもどす|restoring
+        ことだけでなく、|ことだけでなく、|not only that,
+        損傷の|そんしょうの|damage's
+        履歴を|りれきを|history
+        継承する|けいしょうする|passing on
+        営みでもある。|いとなみでもある。|it is also an endeavor.
+    """, difficulty = Difficulty.N1),
 )

@@ -9,8 +9,8 @@ class MandarinTest {
         assertEquals(listOf("Very basic") + (1..9).map { "HSK $it" }, levels.map { it.label })
         assertEquals(List(10) { 3 }, levels.map { level -> StoryLibrary.chinese.count { it.difficulty == level } })
         val all = StoryLibrary.stories + StoryLibrary.chinese
-        assertEquals(101, all.size)
-        assertEquals(101, all.map { it.id }.toSet().size)
+        assertEquals(111, all.size)
+        assertEquals(111, all.map { it.id }.toSet().size)
         assertEquals(30, StoryLibrary.chinese.map { it.text }.toSet().size)
         assertEquals(StoryLibrary.chinese.map { it.difficulty.ordinal }.sorted(), StoryLibrary.chinese.map { it.difficulty.ordinal })
         StoryLibrary.chinese.forEach { story ->

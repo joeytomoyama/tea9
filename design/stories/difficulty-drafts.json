@@ -1044,6 +1044,176 @@
         "脇には、",
         "持ち主が"
       ]
+    },
+    {
+      "id": "coverage-market-change",
+      "level": "N5",
+      "title": "朝の市場",
+      "english": "Change at the market",
+      "status": "editorial estimate",
+      "text": "日曜日の朝、母と市場へ行きました。店の入口に「りんご四つで六百円」と書いてありました。私は千円を出しました。店の人は右の手でお金を受け取って、左の手でりんごをくれました。帰りに雨がふりました。",
+      "characters": 96,
+      "sampleChunks": [
+        "日曜日の",
+        "朝、",
+        "母と",
+        "市場へ",
+        "行きました。",
+        "店の"
+      ]
+    },
+    {
+      "id": "coverage-lost-glove",
+      "level": "N4",
+      "title": "雪の日の手袋",
+      "english": "The glove on a snowy day",
+      "status": "editorial estimate",
+      "text": "去年の冬、妹と弟を連れて公園へ行った。弟は雪の上で転んで、白い手袋を片方なくした。妹は近くにいた男の子に聞いてみた。男の子は犬が木の下で何かを見つけたと教えてくれた。",
+      "characters": 83,
+      "sampleChunks": [
+        "去年の",
+        "冬、",
+        "妹と",
+        "弟を",
+        "連れて",
+        "公園へ"
+      ]
+    },
+    {
+      "id": "coverage-river-survey",
+      "level": "N3",
+      "title": "川の観察会",
+      "english": "A river survey",
+      "status": "editorial estimate",
+      "text": "夏休みの初日、中学校の先生が川の観察会を開いた。橋の下で水の温度を測ると、上流より三度も高かった。岸の石を裏返すと、黒い虫が泳ぎ出した。先生は見つけた生き物を絵に描いて記録するように勧めてくれた。",
+      "characters": 98,
+      "sampleChunks": [
+        "夏休みの",
+        "初日、",
+        "中学校の",
+        "先生が",
+        "川の",
+        "観察会を"
+      ]
+    },
+    {
+      "id": "coverage-clinic-bus",
+      "level": "N2",
+      "title": "巡回診療車",
+      "english": "The mobile clinic",
+      "status": "editorial estimate",
+      "text": "山間部では、高齢の住民が病院に通うのに、長い時間がかかる。そこで町は診療車を導入し、医師と看護師が毎週各地区を巡る仕組みを整えた。患者は電話で予約すれば、近所の公民館で診察を受けられる。",
+      "characters": 93,
+      "sampleChunks": [
+        "山間部では、",
+        "高齢の",
+        "住民が",
+        "病院に",
+        "通うのに、",
+        "長い"
+      ]
+    },
+    {
+      "id": "coverage-tidal-restoration",
+      "level": "N1",
+      "title": "干潟の再生",
+      "english": "Restoring the tidal flats",
+      "status": "editorial estimate",
+      "text": "湾岸の干潟は、埋め立てに伴い縮小し、渡り鳥の餌場も失われた。県は堤防の一部に水門を設け、潮の干満を利用して湿地を再生する方針を示した。漁業者は海水の流入が貝の養殖に及ぼす影響を懸念している。",
+      "characters": 95,
+      "sampleChunks": [
+        "湾岸の",
+        "干潟は、",
+        "埋め立てに",
+        "伴い",
+        "縮小し、",
+        "渡り鳥の"
+      ]
+    },
+    {
+      "id": "coverage-school-holiday",
+      "level": "N5",
+      "title": "学校の休み",
+      "english": "A school holiday",
+      "text": "今年の夏休みに、女の子と男の子が学校へ来ました。二人は大きい木の下で話しました。北には古い会社があります。南には安いお店があります。東の山には何がありますか。西の国には誰がいますか。二人は八月に読む本を見ました。外国の話が好きです。",
+      "characters": 116,
+      "status": "editorial estimate",
+      "sampleChunks": [
+        "今年の",
+        "夏休みに、",
+        "女の子と",
+        "男の子が",
+        "学校へ",
+        "来ました。"
+      ]
+    },
+    {
+      "id": "coverage-summer-classroom",
+      "level": "N4",
+      "title": "夏の教室",
+      "english": "A summer classroom",
+      "text": "夏の教室で、兄と姉が子どもに英語を教えている。午前中は漢字も勉強する。黒い紙に白い字を書いて、声に出して読む。午後は音楽の時間だ。歌が苦手な子どもも耳をすませて聞いている。帰りに赤い花と青い空の絵を見せてくれた。",
+      "characters": 106,
+      "status": "editorial estimate",
+      "sampleChunks": [
+        "夏の",
+        "教室で、",
+        "兄と",
+        "姉が",
+        "子どもに",
+        "英語を"
+      ]
+    },
+    {
+      "id": "coverage-family-harbor",
+      "level": "N3",
+      "title": "港で迎える家族",
+      "english": "Welcoming family at the harbor",
+      "text": "叔母の家族が船で港に着くので、妻と娘を連れて迎えに行った。冷たい風が吹いていたが、空は晴れていた。娘は白い鳥を指で数えていた。叔母は重い箱を抱えて現れた。箱には米と野菜が入っていた。娘がお礼を言うと、叔母は笑って頭をなでた。",
+      "characters": 112,
+      "status": "editorial estimate",
+      "sampleChunks": [
+        "叔母の",
+        "家族が",
+        "船で",
+        "港に",
+        "着くので、",
+        "妻と"
+      ]
+    },
+    {
+      "id": "coverage-winter-workshop",
+      "level": "N2",
+      "title": "冬の工房",
+      "english": "The winter workshop",
+      "text": "雪の朝、祖父の工房を訪ねた。床には木の板や棒が並び、棚には大小の箱が積まれていた。祖父は柱の傷を指で触り、修理の方法を説明した。私は布で机を拭いてから、釘を拾い、道具を箱に戻した。昼には湯を沸かし、温かい茶を二杯いれた。",
+      "characters": 110,
+      "status": "editorial estimate",
+      "sampleChunks": [
+        "雪の",
+        "朝、",
+        "祖父の",
+        "工房を",
+        "訪ねた。",
+        "床には"
+      ]
+    },
+    {
+      "id": "coverage-silk-archive",
+      "level": "N1",
+      "title": "織物の記憶",
+      "english": "Memories in woven cloth",
+      "text": "倉庫の奥で発見された絹の織物には、紫と紺の糸で繊細な模様が施されていた。湿気で傷んだ箇所もあったが、修復を担う職人は、安易に縫い直すべきではないと語った。染料の成分を分析し、繊維の劣化を慎重に調べる。保存とは、鮮やかな姿を取り戻すことだけでなく、損傷の履歴を継承する営みでもある。",
+      "characters": 140,
+      "status": "editorial estimate",
+      "sampleChunks": [
+        "倉庫の",
+        "奥で",
+        "発見された",
+        "絹の",
+        "織物には、",
+        "紫と"
+      ]
     }
   ],
   "existingStories": [

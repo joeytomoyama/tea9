@@ -1,6 +1,6 @@
 # tea9 · Offline text catalogue
 
-60 authored texts plus the original 11 stories are bundled in the Android app.
+70 authored texts plus the original 11 stories are bundled in the Android app.
 
 - 30 texts were added in version 1.8: five per tier.
 - Very basic is a mostly kana introduction, with a small set of elementary kanji. The internal N6 key is retained for compatibility.
@@ -382,3 +382,55 @@
 133 characters · `dictionary-margins`
 
 古い辞書を譲り受けた。定義の脇には、持ち主が出会ったらしい用例が細かく書き込まれていた。印刷された説明よりも、その不揃いな文字に長く目が留まった。言葉を知るとは、意味を一度覚えることではなく、使われる場面に出会い直すことなのかもしれない。私も鉛筆で一行を書き添えた。
+
+## Kanji coverage
+
+Run `python3 tools/audit_kanji_coverage.py --details` from the repository root
+to see missing and underused kanji by level. The audit uses
+[the curated list](../kanji/core-v1.json) and counts written occurrences in
+practice chunks, including repeats. It includes the original Kotlin stories
+and the authored JSON catalogue. Each level targets its own introductions
+plus earlier introductions, and Very basic has no required inventory.
+Suggested words and readings can guide writing. Any natural written use counts.
+
+The first expansion (already present when issue #3 began) added one story per
+level and established the issue baseline. This follow-up adds another story per
+level: a school holiday, a summer classroom, a family welcome at a harbor,
+a winter workshop, and a textile conservation account. Each has contextual
+hiragana, English hints, and manually selected typing chunks. No earlier story
+or chunk boundary changes; Very basic remains unchanged.
+
+| Level | Targets | Missing baseline | 1–4 baseline | Missing after | 1–4 after | At least 5 after |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| N5 | 100 | 28 | 53 | 9 | 72 | 19 |
+| N4 | 300 | 167 | 121 | 149 | 137 | 14 |
+| N3 | 650 | 358 | 254 | 342 | 269 | 39 |
+| N2 | 1,000 | 689 | 280 | 666 | 300 | 34 |
+| N1 | 2,062 | 1,720 | 328 | 1,691 | 355 | 16 |
+
+The remaining gaps, including counts zero through four, are recorded in
+[kanji-coverage.txt](kanji-coverage.txt). Regenerate that snapshot with
+`python3 tools/audit_kanji_coverage.py --details > design/stories/kanji-coverage.txt`.
+Counts use written practice bodies, exclude titles and hints, and include all
+original Kotlin stories. Higher levels include targets introduced at lower levels.
+An increase in the 1–4 column can mean a formerly missing kanji now appears.
+
+This is a coverage expansion, not completion of the five-occurrence target.
+The shortfalls are not reviewed exclusions: additional natural contexts are still
+needed. We avoid turning a school holiday into an unrelated vocabulary list or
+forcing technical vocabulary into elementary prose. In particular, the broad N1
+inventory needs many more topics than a single conservation account. The report
+retains every underused target rather than treating unaddressed kanji as covered.
+
+The ten stories added across both batches preserve all 60 previously committed
+authored stories and the 11 original stories, bringing Japanese practice to 81
+texts (111 including Mandarin).
+
+Validation on 23 November 2026: regenerated Kotlin from both JSON catalogues;
+all 38 Android unit tests passed; debug APK, lint, and Android test APK builds
+passed. The curated inventory validator and its four CLI tests passed. All 60
+previously committed annotated stories were compared in full against commit
+`30c0d3909a6359bc85de500da9eb6ca4a6dc8e70` and were identical. Device tests were
+not run for this content batch. Standards review found no actionable violations;
+spec review confirmed the audit and preservation checks and noted that the
+five-use coverage goal remains incomplete. Issue #3 remains open.

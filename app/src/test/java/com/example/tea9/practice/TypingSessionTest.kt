@@ -173,9 +173,9 @@ class TypingSessionTest {
         assertEquals(1, session.result!!.mistakes)
     }
 
-    @Test fun libraryHasSeventyOneOrderedTextsWithUsableReadingsAndMeanings() {
-        assertEquals(71, StoryLibrary.stories.size)
-        assertEquals(71, StoryLibrary.stories.map { it.id }.toSet().size)
+    @Test fun libraryHasEightyOneOrderedTextsWithUsableReadingsAndMeanings() {
+        assertEquals(81, StoryLibrary.stories.size)
+        assertEquals(81, StoryLibrary.stories.map { it.id }.toSet().size)
         StoryLibrary.stories.forEach { item ->
             assertTrue(item.phrases.size >= if (item.difficulty == Difficulty.N6) 10 else 20)
             assertTrue(item.text.endsWith("。"))

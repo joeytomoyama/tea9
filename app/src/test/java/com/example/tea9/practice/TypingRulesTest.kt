@@ -6,15 +6,15 @@ import org.junit.Test
 class TypingRulesTest {
     private val phrase = StoryPhrase("気づいた。", "きづいた。", "realized")
 
-    @Test fun catalogueUsesDifficultyOrderAndTenAuthoredTextsPerLevel() {
+    @Test fun catalogueUsesDifficultyOrderAndExpectedStoryCounts() {
         assertEquals(listOf("Very basic", "N5", "N4", "N3", "N2", "N1"), Difficulty.forLanguage(StudyLanguage.JAPANESE).map { it.label })
         val stories = StoryLibrary.stories
         assertEquals(stories.map { it.difficulty.ordinal }.sorted(), stories.map { it.difficulty.ordinal })
-        assertEquals(listOf(10, 10, 10, 16, 15, 10), Difficulty.forLanguage(StudyLanguage.JAPANESE).map { level -> stories.count { it.difficulty == level } })
+        assertEquals(listOf(10, 12, 12, 18, 17, 12), Difficulty.forLanguage(StudyLanguage.JAPANESE).map { level -> stories.count { it.difficulty == level } })
         assertEquals("はじめまして", stories.first().title)
         val originalIds = setOf("a-small-step", "after-the-rain", "old-letter", "shopping-street", "library-window",
             "small-repair", "by-the-sea", "morning-market", "forgotten-umbrella", "mountain-light", "place-to-belong")
-        assertEquals(List(6) { 10 }, Difficulty.forLanguage(StudyLanguage.JAPANESE).map { level -> stories.count { it.difficulty == level && it.id !in originalIds } })
+        assertEquals(listOf(10, 12, 12, 12, 12, 12), Difficulty.forLanguage(StudyLanguage.JAPANESE).map { level -> stories.count { it.difficulty == level && it.id !in originalIds } })
     }
 
     @Test fun veryBasicUsesKanaAndOnlyElementaryKanji() {

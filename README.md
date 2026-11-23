@@ -6,7 +6,7 @@ Open this directory in Android Studio and run `app`.
 ## Practice
 
 Choose **Japanese** or **Mandarin** in the main menu; tea9 remembers the choice.
-There are 71 Japanese texts grouped from **Very basic** through **N5–N1**, plus
+There are 81 Japanese texts grouped from **Very basic** through **N5–N1**, plus
 30 Simplified Chinese texts: three **Very basic** introductions, followed by three
 each at suggested **HSK 3.0 levels 1–9**.
 Levels are editorial reading estimates. The Japanese shortcuts stay in one row;
@@ -133,7 +133,7 @@ SplashScreen provides the launch treatment across supported Android versions.
 ```
 
 Unit coverage includes input validation, timer boundaries, switching modes, early
-story completion, scoring, forward progression and all 101 texts' reading data.
+story completion, scoring, forward progression and all 111 texts' reading data.
 Device coverage includes IME composition/commit, soft and physical Backspace,
 mode switching with a draft, carousel boundaries and SQLite persistence.
 
