@@ -1,0 +1,61 @@
+{
+  "openjlpt": {
+    "repository": "https://github.com/evanclan/OpenJLPT",
+    "revision": "0d1d3410bec90bd4098a7c72de820543cb4f707c",
+    "dataset_version": "0.3.0",
+    "license": "CC-BY-SA-4.0",
+    "files_sha256": {
+      "NOTICE.md": "a2e6f45517bb1a1c047628991832244916888a4ced3aa26adeafb89705588557",
+      "LICENSE": "28a9529c7d0bb4dc51f4bf5c116a3d16ef247a052f7591466768ddf563fd1cf5",
+      "data/json/meta.json": "9d4cc0f17ed9ad6c3a1a10fdae19472f898f7b2a690c9962049657e49e2b64d2",
+      "data/json/kanji/n5.json": "c81458831e5e2e807ce0bb81a5af971d493ac8a9243701005eb57fe353990fce",
+      "data/json/kanji/n4.json": "a034d51bea0ee6c9ee1cc48b1cc83d9602641b9f5d38d99a55f5136f447a58d8",
+      "data/json/kanji/n3.json": "c81669777f0ea37f848105babf8177ab36e968900307e5118b57e4156ed05fef",
+      "data/json/kanji/n2.json": "2e3bd6f9a26d8794aad2dd770b094836bc6c478950202d631e5fb9233e26cc85",
+      "data/json/kanji/n1.json": "1814dd4fd4b363854fb861f091c2ca408bac01c96dddb6e9b3a5e2566069a79e",
+      "data/json/vocab/n5.json": "cbb221c9a3a92108fcd02fb088d9afacc70bc8c96570d5730425de0a49dad5f3",
+      "data/json/vocab/n4.json": "b38512a6dc1e06a3615f377b3e58184c4a85b6f769c2e3f58f2a4ef0e1810927",
+      "data/json/vocab/n3.json": "17ca6bcbba9d212c3c9d38c38cecc2adef0fd8718cb7157bb48dd9d3a1724948",
+      "data/json/vocab/n2.json": "4c7053d1b61f71ca4004252cafdf89439c65531900e7bab6c53078802acf3c5b",
+      "data/json/vocab/n1.json": "09325eb676ec26044e9019afb5ddd460a394a0d8cb51b0b34d30d03124c131ff"
+    },
+    "upstream_versions": {
+      "waller": {
+        "url": "https://www.tanos.co.uk/jlpt/",
+        "license": "CC BY",
+        "snapshot": "sources/waller/"
+      },
+      "jmdict": {
+        "created": "2026-09-29"
+      },
+      "kanjidic2": {
+        "database_version": "2026-272",
+        "created": "2026-09-29"
+      },
+      "tatoeba": {
+        "url": "https://tatoeba.org",
+        "license": "CC BY 2.0 FR"
+      }
+    }
+  },
+  "jmdict": {
+    "url": "https://www.edrdg.org/pub/Nihongo/JMdict_e.gz",
+    "created": "2026-11-23",
+    "downloaded_on": "2026-11-23",
+    "compressed_sha256": "b17179637038f280af493a0d3c640769ff83f99b2c88087fd83c832d2948b212",
+    "license": "CC-BY-SA-4.0",
+    "extraction": "Selected exact spelling/reading pairs only; respect re_restr/re_nokanji. Preserve ke_pri, re_pri, ke_inf and union of sense misc tags. No glosses or sentences copied."
+  },
+  "references": [
+    {
+      "url": "https://www.edrdg.org/wiki/KANJIDIC_Project.html",
+      "use": "Definitions and limitations of school grade and newspaper character frequency; values from pinned OpenJLPT KANJIDIC2 snapshot."
+    },
+    {
+      "url": "https://www.edrdg.org/wiki/JMdict-EDICT_Dictionary_Project.html",
+      "use": "Dictionary spelling/reading priorities, restrictions and limitations; additional lexical evidence from the pinned-by-hash JMdict extraction."
+    }
+  ],
+  "attribution": "Contains adapted data from OpenJLPT and its contributors, Jonathan Waller’s JLPT Resources, and JMdict/KANJIDIC2 of the Electronic Dictionary Research and Development Group (EDRDG). OpenJLPT also credits Tatoeba; no sentences are reproduced here. tea9 changes: selection, exclusions, introduction levels, teaching targets and editorial notes.",
+  "derivative_license": "https://creativecommons.org/licenses/by-sa/4.0/"
+}

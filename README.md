@@ -167,6 +167,14 @@ See [Mandarin catalogue and framework sources](design/stories/mandarin/README.md
 The 7–9 official syllabus is shared; the app offers three editorial difficulty
 subgroups. The grammar panel remains Figma-only for both languages.
 
+## Curated Japanese kanji targets · issue #2
+
+[Core kanji v1.0.0](design/kanji/README.md) assigns 2,062 OpenJLPT candidates to
+N5–N1, with selected word/reading targets, source evidence and reviewed exclusions.
+This editorial inventory is separate from story coverage and app behavior.
+Validate it offline with `python3 tools/validate_kanji_targets.py`; run its CLI
+checks with `python3 -m unittest discover -s tools/tests -p 'test_validate_kanji_targets.py'`.
+
 ## Story passes and test difficulty · issue #1
 
 Schema 4 stores completed passes with each story bookmark and saves language and
