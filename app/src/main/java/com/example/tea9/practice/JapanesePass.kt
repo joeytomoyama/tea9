@@ -51,14 +51,14 @@ internal class JapanesePass(saved: PassCheckpoint?, index: Int, now: Long, avail
 
     fun useLookup(index: Int) { assistedIndices.add(index) }
 
-    fun accept(index: Int, phrase: StoryPhrase, now: Long): Int {
+    fun accept(index: Int, phrase: StoryPhrase, now: Long): RecallTier? {
         val assisted = assistedIndices.remove(index)
         val bonus = score?.let {
-            RecallRules.japaneseBonus(hintElapsed(now), phrase, assisted).also { bonus ->
-                score = it + bonus
+            RecallRules.japaneseBonusTier(hintElapsed(now), phrase, assisted).also { tier ->
+                score = it + (tier?.japaneseChunkBonus ?: 0)
                 confirmedKana += RecallRules.kanaCount(phrase)
             }
-        } ?: 0
+        }
         hintElapsed = 0
         if (hintStartedAt != null) hintStartedAt = now
         return bonus

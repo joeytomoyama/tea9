@@ -126,6 +126,11 @@ class PracticeScreenTest {
         compose.onNodeWithTag("characterLookup").assertDoesNotExist()
         compose.onNodeWithTag("currentWord").assertTextContains("将来の")
         input.assertTextContains("しょう").assertIsFocused()
+        tapCenteredCharacter(0) // 将
+        compose.onNodeWithTag("lookupCharacter").assertTextEquals("将")
+        compose.runOnIdle { composition.setComposingText("しょうらい", 1) }
+        compose.onNodeWithTag("characterLookup").assertDoesNotExist()
+        input.assertTextContains("しょうらい").assertIsFocused()
         compose.runOnIdle {
             org.junit.Assert.assertSame(composition, connection)
             composition.commitText("しょうらいの", 1)
@@ -141,6 +146,34 @@ class PracticeScreenTest {
             val glyph = layouts.single().getBoundingBox(offset)
             click(glyph.center.copy(y = center.y))
         }
+    }
+
+    @OptIn(ExperimentalComposeUiApi::class)
+    @Test fun tappingBackOutsideLookupDismissesItWithoutLeavingPracticeOrDiscardingComposition() {
+        var connection: InputConnection? = null
+        val keyboard = PlatformTextInputInterceptor { request, _ ->
+            connection = request.createInputConnection(EditorInfo())
+            awaitCancellation()
+        }
+        compose.setContent { InterceptPlatformTextInput(keyboard) { Tea9Theme { PracticeScreen() } } }
+        openFirstStory()
+        val input = compose.onNodeWithTag("typingInput")
+        input.performScrollTo().performClick()
+        compose.waitUntil { connection != null }
+        val composition = connection!!
+        compose.runOnIdle { composition.setComposingText("しょう", 1) }
+        tapCenteredCharacter(0)
+        compose.onNodeWithTag("characterLookup").assertExists()
+
+        compose.onNodeWithText("Back").performScrollTo().performTouchInput { click() }
+
+        compose.onNodeWithTag("characterLookup").assertDoesNotExist()
+        input.assertTextContains("しょう").assertIsFocused()
+        compose.runOnIdle {
+            org.junit.Assert.assertSame(composition, connection)
+            composition.commitText("しょうらいの", 1)
+        }
+        compose.onNodeWithTag("currentWord").assertTextContains("目標を")
     }
 
     @Test fun earlyCommitsKeepLifetimePointsUnchangedDuringThePass() {

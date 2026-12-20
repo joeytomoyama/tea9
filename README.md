@@ -169,7 +169,7 @@ retains the final choice. No keyboard is bundled or forced.
 
 Mandarin CPM counts confirmed Hanzi excluding punctuation; Japanese preserves its
 existing kana-letter count. Graphs and personal bests are separate by language and difficulty.
-Recall points remain a shared total. Tests and bookmarks use schema 4; story IDs
+Recall points remain a shared total. Schema 5 stores bookmarks, tests, and Japanese pass scores. Story IDs
 remain stable. Selection is stored in `tea9_settings` preferences.
 No backend or runtime pronunciation service is required.
 
@@ -195,8 +195,8 @@ resets only that story’s pass count and position, retaining recall points.
 Device coverage includes 100%/150%/200%/300% progress, partial replay after a fresh
 app model loads saved data, same-difficulty continuation and wrapping, singleton
 Japanese Very basic and Mandarin HSK tests, and separate result/history groups.
-Historical pass counts and test-group metadata are not reconstructed for
-pre-schema-4 data; that migration is outside issue #1.
+The schema 5 upgrade recovers one completed pass from a terminal Japanese bookmark
+whose count is zero. Partial bookmarks keep their saved progress.
 
 Verified on 23 November 2026: debug build, all 38 unit tests, all 37 API 37
 emulator tests, and lint with zero errors (20 warnings). Standards and spec

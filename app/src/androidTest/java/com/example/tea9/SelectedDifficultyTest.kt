@@ -23,7 +23,7 @@ class SelectedDifficultyTest {
         context.getSharedPreferences("tea9_settings", 0).edit().clear().commit()
     }
 
-    @Test fun shortcutSelectionSurvivesBrowsingStoriesAndRelaunch() {
+    @Test fun selectedDifficultySurvivesBrowsingStoriesAndRelaunch() {
         val model = mutableStateOf(newModel())
         compose.setContent { Tea9Theme { key(model.value) { PracticeScreen(model.value) } } }
         compose.waitUntil(10_000) { model.value.ready }

@@ -15,13 +15,12 @@ import kotlinx.coroutines.withContext
 import java.util.UUID
 
 data class PracticeUi(
-    val story: Story, val index: Int, val wordElapsed: Long, val remaining: Long?,
+    val story: Story, val index: Int, val remaining: Long?,
     val progress: Float, val passProgress: Float, val finished: Boolean, val notice: String?,
-    val browseIndex: Int = index,
-    val translationVisible: Boolean = wordElapsed >= TypingRules.MEANING_DELAY_MS,
-    val readingVisible: Boolean = wordElapsed >= TypingRules.READING_DELAY_MS,
-    val lookupIndex: Int? = null,
-    val lookupCharacter: String? = null,
+    val browseIndex: Int,
+    val translationVisible: Boolean,
+    val readingVisible: Boolean,
+    val lookup: TypingSession.LookupTarget? = null,
     val passResult: PassSummary? = null,
     val hasNextStory: Boolean = false,
 )
@@ -119,10 +118,13 @@ class Tea9ViewModel @JvmOverloads constructor(
         val passBestScores: Map<String, Int>,
     )
 
+    private data class PendingPass(val result: PassResult, val progress: StoryProgress)
+
     init {
         viewModelScope.launch {
             try {
                 val stored = withContext(storageDispatcher) {
+                    pendingPasses.keys.toList().forEach(::savePendingPasses)
                     SavedPractice(database.progress(), database.tests(), database.points(), database.passBestScores())
                 }
                 storyProgress = stored.progress
@@ -146,6 +148,16 @@ class Tea9ViewModel @JvmOverloads constructor(
                 withContext(Dispatchers.Main) { storageError = "Changes could not be saved on this device." }
             }
         }
+    }
+
+    private fun savePendingPasses(storyId: String) {
+        val pending = pendingPasses[storyId] ?: return
+        while (pending.isNotEmpty()) {
+            val pass = pending.first()
+            database.savePassResult(pass.result, pass.progress)
+            pending.removeFirst()
+        }
+        pendingPasses.remove(storyId)
     }
 
     override fun onCleared() {
@@ -176,18 +188,17 @@ class Tea9ViewModel @JvmOverloads constructor(
     private fun publish(time: Long = now()) {
         val active = engine ?: return
         val elapsed = active.hintElapsed(time)
-        val phrase = active.story.phrases.getOrNull(active.index)
+        val phrase = active.story.phrases.getOrNull(active.index).takeIf { active.browseIndex == active.index }
         val japanese = active.story.language == StudyLanguage.JAPANESE
         val meaningDelay = if (japanese && phrase != null) RecallRules.meaningDelay(phrase) else TypingRules.MEANING_DELAY_MS
         val readingDelay = if (japanese && phrase != null) RecallRules.readingDelay(phrase) else TypingRules.READING_DELAY_MS
         session = PracticeUi(
-            active.story, active.index, elapsed, active.remaining(time),
+            active.story, active.index, active.remaining(time),
             active.progress, active.passProgress, active.finished, active.notice,
             browseIndex = active.browseIndex,
             translationVisible = phrase != null && elapsed >= meaningDelay,
             readingVisible = phrase != null && elapsed >= readingDelay,
-            lookupIndex = active.lookup?.index,
-            lookupCharacter = active.lookup?.character,
+            lookup = active.lookup,
             passResult = active.passResult?.let {
                 PassSummary(it.score, passBestScores[it.storyId] ?: it.score, it.cpm)
             },
@@ -203,8 +214,9 @@ class Tea9ViewModel @JvmOverloads constructor(
         if (progress == storyProgress[id] && reward == null && result == null) return
         storyProgress = storyProgress + (id to progress)
         writeSaved {
-            if (result != null) database.savePassResult(result, progress)
-            else database.saveProgress(id, progress, reward)
+            if (result != null) pendingPasses.getOrPut(id) { ArrayDeque() }.addLast(PendingPass(result, progress))
+            savePendingPasses(id)
+            if (result == null) database.saveProgress(id, progress, reward)
         }
     }
 
@@ -248,9 +260,7 @@ class Tea9ViewModel @JvmOverloads constructor(
         pausePractice(time)
         rememberLanguage(story.language)
         engine?.cancel()
-        val saved = progressFor(story)
-        val index = if (saved.index >= story.phrases.size) 0 else saved.index
-        val active = TypingSession(story, index, time, saved.completedPasses, saved.pass, practiceForeground)
+        val active = TypingSession(story, resumeProgress(story), time, practiceForeground)
         engine = active
         input = TextFieldValue()
         error = false
@@ -297,17 +307,23 @@ class Tea9ViewModel @JvmOverloads constructor(
         val active = engine ?: return
         val phrase = active.story.phrases.getOrNull(active.index) ?: return
         val compositionChanged = input.composition != value.composition
-        val changed = input.text != value.text || compositionChanged
+        if (input.text == value.text && !compositionChanged) {
+            input = value
+            return
+        }
         active.inputChanged(time, input.text, value.text, compositionChanged)
         val decision = InputNavigation.edited(value.text, input.composition != null, value.composition != null, phrase, active.story.language)
         input = value
         error = false
         when (decision) {
             InputNavigation.Result.ACCEPTED -> accept(time)
-            InputNavigation.Result.INCORRECT -> { error = true; active.mistake(); publish(time) }
+            InputNavigation.Result.INCORRECT -> { error = true; active.mistake() }
             InputNavigation.Result.EDITING -> Unit
         }
-        if (changed && decision != InputNavigation.Result.ACCEPTED) checkpointPass(time)
+        if (decision != InputNavigation.Result.ACCEPTED) {
+            checkpointPass(time)
+            publish(time)
+        }
     }
 
     fun submit() {
@@ -315,7 +331,11 @@ class Tea9ViewModel @JvmOverloads constructor(
         tick(time)
         val active = engine ?: return
         val phrase = active.story.phrases.getOrNull(active.index) ?: return
-        if (input.composition != null || input.text.isBlank()) return
+        active.noteTypingActivity(time)
+        if (input.composition != null || input.text.isBlank()) {
+            publish(time)
+            return
+        }
         if (TypingRules.matches(input.text, phrase, active.story.language)) accept(time)
         else { error = true; active.mistake(); publish(time) }
     }
@@ -326,11 +346,7 @@ class Tea9ViewModel @JvmOverloads constructor(
         val phraseIndex = active.index
         val mandarinTier = if (japanese) null else RecallRules.tier(active.hintElapsed(acceptedAt))
         if (!active.accept(acceptedAt)) return
-        val tier = mandarinTier ?: when (active.lastBonus) {
-            2 -> RecallTier.BEFORE_TRANSLATION
-            1 -> RecallTier.BEFORE_READING
-            else -> null
-        }
+        val tier = mandarinTier ?: active.lastBonusTier
         val reward = tier?.let {
             val token = UUID.randomUUID().toString()
             lastRewardTier = tier
@@ -366,10 +382,13 @@ class Tea9ViewModel @JvmOverloads constructor(
         val next = candidates.firstOrNull { progressFor(it).index < it.phrases.size }
             ?: (candidates.firstOrNull() ?: active.story).takeIf { active.timed }
             ?: return
-        val saved = progressFor(next)
-        val index = if (saved.index < next.phrases.size) saved.index else 0
-        active.continueWith(next, index, time, saved.completedPasses, saved.pass)
+        active.continueWith(next, time, resumeProgress(next))
         saveBookmark(time)
+    }
+
+    private fun resumeProgress(story: Story): StoryProgress {
+        val saved = progressFor(story)
+        return if (saved.index < story.phrases.size) saved else StoryProgress(completedPasses = saved.completedPasses)
     }
 
     fun replayPass() {
@@ -464,7 +483,7 @@ class Tea9ViewModel @JvmOverloads constructor(
         engine?.cancel()
         updatePracticeAvailability(time)
         engine?.takeIf { it.finished }?.let { active ->
-            active.continueWith(active.story, 0, time, active.completedPasses)
+            active.continueWith(active.story, time, resumeProgress(active.story))
             saveBookmark(time)
         }
         engine?.toggle()
@@ -478,5 +497,7 @@ class Tea9ViewModel @JvmOverloads constructor(
         // A stopped activity can drain its final checkpoint before a fresh model loads it.
         val storageDispatcher = Dispatchers.IO.limitedParallelism(1)
         val storageScope = CoroutineScope(storageDispatcher)
+        // Accessed only by storageDispatcher. A new model can retry a failed write before it loads.
+        val pendingPasses = mutableMapOf<String, ArrayDeque<PendingPass>>()
     }
 }

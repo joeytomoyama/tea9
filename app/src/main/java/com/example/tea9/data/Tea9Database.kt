@@ -2,6 +2,7 @@ package com.example.tea9.data
 
 import android.content.ContentValues
 import android.content.Context
+import android.database.DatabaseUtils
 import android.database.sqlite.SQLiteDatabase
 import android.database.sqlite.SQLiteOpenHelper
 import androidx.core.database.sqlite.transaction
@@ -62,6 +63,15 @@ class Tea9Database(context: Context, name: String = "tea9.db") : SQLiteOpenHelpe
                 }, "story_id = ?", arrayOf(storyId))
             }
         }
+        if (oldVersion < 5) {
+            // A legacy terminal bookmark proves one completed pass even if schema 4 defaulted its count to zero.
+            for (story in StoryLibrary.stories) {
+                db.execSQL(
+                    "UPDATE bookmarks SET completed_passes = 1 WHERE story_id = ? AND phrase_index = ? AND completed_passes = 0",
+                    arrayOf<Any>(story.id, story.phrases.size),
+                )
+            }
+        }
     }
 
     fun progress(): Map<String, StoryProgress> = buildMap {
@@ -115,7 +125,13 @@ class Tea9Database(context: Context, name: String = "tea9.db") : SQLiteOpenHelpe
                 put("token", result.token); put("story_id", result.storyId)
                 put("score", result.score); put("cpm", result.cpm)
             }, SQLiteDatabase.CONFLICT_IGNORE)
-            if (inserted != -1L) writeProgress(this, result.storyId, progress)
+            if (inserted != -1L) {
+                writeProgress(this, result.storyId, progress)
+            } else {
+                check(DatabaseUtils.longForQuery(
+                    this, "SELECT COUNT(*) FROM pass_results WHERE token = ?", arrayOf(result.token),
+                ) == 1L) { "Could not save the pass result" }
+            }
         }
 
     fun passResults(): List<PassResult> = buildList {
@@ -142,18 +158,20 @@ class Tea9Database(context: Context, name: String = "tea9.db") : SQLiteOpenHelpe
         saveProgress(storyId, StoryProgress(index, completedPasses))
 
     private fun writeProgress(db: SQLiteDatabase, storyId: String, progress: StoryProgress) {
-        db.insertWithOnConflict("bookmarks", null, ContentValues().apply {
+        val bookmark = db.insertWithOnConflict("bookmarks", null, ContentValues().apply {
             put("story_id", storyId); put("phrase_index", progress.index); put("completed_passes", progress.completedPasses)
         }, SQLiteDatabase.CONFLICT_REPLACE)
+        check(bookmark != -1L) { "Could not save the bookmark" }
         val pass = progress.pass
         if (pass == null) {
             db.delete("pass_checkpoints", "story_id = ?", arrayOf(storyId))
         } else {
-            db.insertWithOnConflict("pass_checkpoints", null, ContentValues().apply {
+            val checkpoint = db.insertWithOnConflict("pass_checkpoints", null, ContentValues().apply {
                 put("story_id", storyId); put("token", pass.token); put("score", pass.score)
                 put("confirmed_kana", pass.confirmedKana); put("active_millis", pass.activeMillis)
                 put("hint_elapsed", pass.hintElapsed); put("assisted_indices", pass.assistedIndices.joinToString(","))
             }, SQLiteDatabase.CONFLICT_REPLACE)
+            check(checkpoint != -1L) { "Could not save the pass checkpoint" }
         }
     }
 

@@ -5,7 +5,7 @@ import java.text.Normalizer
 /** One early confirmation, independent of timed-test scoring. */
 data class RecallReward(val token: String, val storyId: String, val phraseIndex: Int, val earnedAt: Long)
 
-enum class RecallTier { BEFORE_TRANSLATION, BEFORE_READING }
+enum class RecallTier(val japaneseChunkBonus: Int) { BEFORE_TRANSLATION(2), BEFORE_READING(1) }
 data class RecallFeedbackEvent(val token: String, val tier: RecallTier)
 
 object RecallRules {
@@ -27,10 +27,10 @@ object RecallRules {
     fun meaningDelay(phrase: StoryPhrase): Long = (TypingRules.MEANING_DELAY_MS * kanaCount(phrase) + 2) / 3
     fun readingDelay(phrase: StoryPhrase): Long = (TypingRules.READING_DELAY_MS * kanaCount(phrase) + 2) / 3
 
-    fun japaneseBonus(elapsedMs: Long, phrase: StoryPhrase, lookupUsed: Boolean = false): Int = when {
-        elapsedMs < 0 || elapsedMs >= readingDelay(phrase) -> 0
-        lookupUsed || elapsedMs >= meaningDelay(phrase) -> 1
-        else -> 2
+    fun japaneseBonusTier(elapsedMs: Long, phrase: StoryPhrase, lookupUsed: Boolean): RecallTier? = when {
+        elapsedMs < 0 || elapsedMs >= readingDelay(phrase) -> null
+        lookupUsed || elapsedMs >= meaningDelay(phrase) -> RecallTier.BEFORE_READING
+        else -> RecallTier.BEFORE_TRANSLATION
     }
 
     private val kanaScripts = setOf(Character.UnicodeScript.HIRAGANA, Character.UnicodeScript.KATAKANA)

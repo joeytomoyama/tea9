@@ -52,11 +52,7 @@ fun PracticeScreen(model: Tea9ViewModel = viewModel()) {
         }
     }
     BackHandler(enabled = model.route != "stories") {
-        when {
-            model.route == "result" -> model.dismissResult()
-            model.route == "practice" && model.session?.lookupIndex != null -> model.dismissLookup()
-            else -> model.back()
-        }
+        if (model.route == "result") model.dismissResult() else model.back()
     }
     Tea9App(model)
 }

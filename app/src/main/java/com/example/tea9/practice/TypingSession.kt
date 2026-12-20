@@ -20,25 +20,23 @@ data class TestResult(
 /** Pure session rules. The caller supplies monotonic time so clocks are testable. */
 class TypingSession(
     story: Story,
-    initialIndex: Int = 0,
+    startingProgress: StoryProgress = StoryProgress(),
     now: Long = 0,
-    initialPasses: Int = 0,
-    checkpoint: PassCheckpoint? = null,
     visible: Boolean = true,
 ) {
     var story = story
         private set
-    var index = initialIndex.coerceIn(0, story.phrases.size)
+    var index = startingProgress.index.coerceIn(0, story.phrases.size)
         private set
-    var completedPasses = initialPasses
+    var completedPasses = startingProgress.completedPasses
         private set
     var wordStartedAt = now
         private set
     var browseIndex = index.coerceAtMost(story.phrases.lastIndex)
         private set
-    var lookup: CharacterLookup? = null
+    var lookup: LookupTarget? = null
         private set
-    var lastBonus = 0
+    var lastBonusTier: RecallTier? = null
         private set
     var passResult: PassResult? = null
         private set
@@ -49,9 +47,9 @@ class TypingSession(
     private var attempt: Attempt? = null
     private var practiceVisible = visible
     private var typingAllowed = true
-    private var japanesePass = newJapanesePass(now, checkpoint)
+    private var japanesePass = newJapanesePass(now, startingProgress.pass)
 
-    data class CharacterLookup(val index: Int, val character: String)
+    data class LookupTarget(val index: Int, val character: String)
 
     private class Attempt(val startingStoryId: String, val difficulty: Difficulty, val language: StudyLanguage) {
         var startedAt: Long? = null
@@ -91,11 +89,11 @@ class TypingSession(
 
     fun openLookup(phraseIndex: Int, character: String, now: Long): Boolean {
         val pass = japanesePass ?: return false
-        if (finished || character.isEmpty() || character.codePointCount(0, character.length) != 1) return false
-        if (Character.UnicodeScript.of(character.codePointAt(0)) != Character.UnicodeScript.HAN) return false
+        if (finished || character.codePointCount(0, character.length) != 1) return false
+        if (!CharacterLookup.isKanji(character.codePointAt(0))) return false
         if (story.phrases.getOrNull(phraseIndex)?.text?.contains(character) != true) return false
         if (phraseIndex >= index) pass.useLookup(phraseIndex)
-        lookup = CharacterLookup(phraseIndex, character)
+        lookup = LookupTarget(phraseIndex, character)
         updatePassAvailability(now)
         return true
     }
@@ -119,7 +117,7 @@ class TypingSession(
     private fun resetPass(now: Long, checkpoint: PassCheckpoint? = null) {
         lookup = null
         browseIndex = index.coerceAtMost(story.phrases.lastIndex)
-        lastBonus = 0
+        lastBonusTier = null
         passResult = null
         japanesePass = newJapanesePass(now, checkpoint)
         updatePassAvailability(now)
@@ -136,12 +134,17 @@ class TypingSession(
     }
 
     fun inputChanged(now: Long, previous: String, current: String, compositionChanged: Boolean = false) {
-        if (previous != current || compositionChanged) japanesePass?.edit(now)
+        if (previous != current || compositionChanged) noteTypingActivity(now)
         val active = attempt ?: return
         if (active.startedAt != null || !InputNavigation.hasInsertedText(previous, current)) return
         active.startedAt = now
         // Exclude a word partly entered before the countdown actually began.
         active.skipNextConfirmation = previous.isNotEmpty()
+    }
+
+    fun noteTypingActivity(now: Long) {
+        dismissLookup(now)
+        japanesePass?.edit(now)
     }
 
     fun tick(now: Long, wallTime: Long) {
@@ -162,7 +165,7 @@ class TypingSession(
                 it.skipNextConfirmation = false
             }
         }
-        lastBonus = japanesePass?.accept(index, story.phrases[index], now) ?: 0
+        lastBonusTier = japanesePass?.accept(index, story.phrases[index], now)
         index++
         if (finished) {
             completedPasses++
@@ -178,10 +181,8 @@ class TypingSession(
     /** Change reading material without resetting a running/armed minute or its score. */
     fun continueWith(
         next: Story,
-        initialIndex: Int,
         now: Long,
-        initialPasses: Int = if (next.id == story.id) completedPasses else 0,
-        checkpoint: PassCheckpoint? = null,
+        startingProgress: StoryProgress = StoryProgress(completedPasses = if (next.id == story.id) completedPasses else 0),
     ) {
         require(finished) { "Only completed stories can advance" }
         require(next.language == story.language) { "A timed session cannot mix learning languages" }
@@ -189,11 +190,11 @@ class TypingSession(
             require(next.language == it.language && next.difficulty == it.difficulty) { "A timed session cannot mix test difficulties" }
         }
         story = next
-        completedPasses = initialPasses
-        index = initialIndex.coerceIn(0, next.phrases.size)
+        completedPasses = startingProgress.completedPasses
+        index = startingProgress.index.coerceIn(0, next.phrases.size)
         wordStartedAt = now
         notice = null
-        resetPass(now, checkpoint)
+        resetPass(now, startingProgress.pass)
     }
 
     fun mistake() { attempt?.takeIf { it.startedAt != null }?.let { it.mistakes++ } }

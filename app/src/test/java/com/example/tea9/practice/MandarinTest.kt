@@ -61,7 +61,7 @@ class MandarinTest {
         assertEquals(TEST_DURATION_MS, session.remaining(10_000))
         session.inputChanged(10_000, "", "x")
         assertTrue(session.accept(11_000))
-        session.continueWith(b, 0, 11_000)
+        session.continueWith(b, 11_000)
         assertTrue(session.accept(12_000))
         session.tick(70_000, 1)
         assertEquals(4, session.result!!.cpm)
@@ -71,8 +71,8 @@ class MandarinTest {
 
     @Test(expected = IllegalArgumentException::class) fun automaticProgressionCannotMixLearningLanguages() {
         val a = StoryLibrary.chinese.first()
-        val session = TypingSession(a, a.phrases.size)
-        session.continueWith(StoryLibrary.firstStory, 0, 1)
+        val session = TypingSession(a, StoryProgress(index = a.phrases.size))
+        session.continueWith(StoryLibrary.firstStory, 1)
     }
 
     @Test fun personalBestsAreIndependentPerLanguageAndTiesAreNotRecords() {

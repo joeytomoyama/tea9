@@ -6,7 +6,7 @@ import org.junit.Test
 class TypingSessionTest {
     private val story = StoryLibrary.firstStory
 
-    @Test fun lookupAheadPausesCpmWhileCurrentHintContinuesAndReducesFutureBonus() {
+    @Test fun lookupAheadPausesPassCpmWhileTheCurrentHintContinuesAndReducesTheFutureChunkBonus() {
         val short = StoryPhrase("雨。", "あめ。", "rain")
         val long = StoryPhrase("抱えた", "かかえた", "held")
         val session = TypingSession(story.copy(phrases = listOf(short, long)))
@@ -16,10 +16,27 @@ class TypingSessionTest {
         assertEquals(6_500L, session.hintElapsed(6_500))
         session.dismissLookup(7_000)
         assertTrue(session.accept(8_000))
-        assertEquals(0, session.lastBonus)
+        assertNull(session.lastBonusTier)
         assertTrue(session.accept(9_000))
         assertEquals(1, session.passResult!!.score)
         assertEquals(120, session.passResult!!.cpm)
+    }
+
+    @Test fun compositionClosesLookupAndResumesPassCpmWithoutConfirmingAChunk() {
+        val sample = story.copy(phrases = listOf(StoryPhrase("雨", "あめ", "rain")))
+        val session = TypingSession(sample)
+        assertTrue(session.openLookup(0, "雨", 1_000))
+
+        session.inputChanged(3_000, "あ", "あ")
+        assertNotNull(session.lookup)
+        session.inputChanged(4_000, "あ", "あ", compositionChanged = true)
+        assertNull(session.lookup)
+        assertEquals(0, session.index)
+        assertEquals(0, session.progressAt(4_000).pass!!.confirmedKana)
+
+        assertTrue(session.accept(5_000))
+        assertEquals(1, session.passResult!!.score)
+        assertEquals(60, session.passResult!!.cpm)
     }
 
     @Test fun idleAndTimeAwayDoNotCountAndCompositionResumesWithoutConfirming() {
@@ -37,7 +54,7 @@ class TypingSessionTest {
         assertEquals(4, saved.pass!!.confirmedKana)
         assertEquals(2, saved.pass.score)
 
-        val resumed = TypingSession(sample, saved.index, 100_000, saved.completedPasses, saved.pass)
+        val resumed = TypingSession(sample, saved, 100_000)
         assertEquals(8_500L, resumed.hintElapsed(100_000))
         assertTrue(TypingRules.matches("かかえた", long))
         assertTrue(resumed.accept(101_000))
@@ -47,19 +64,19 @@ class TypingSessionTest {
 
     @Test fun legacyPartialPassPreservesProgressAndNextFullPassEarnsItsOwnResult() {
         val sample = story.copy(phrases = story.phrases.take(2))
-        val session = TypingSession(sample, initialIndex = 1, initialPasses = 3)
+        val session = TypingSession(sample, StoryProgress(index = 1, completedPasses = 3))
 
         assertTrue(session.accept(1_000))
         assertEquals(4, session.completedPasses)
         assertNull(session.passResult)
-        session.continueWith(sample, 0, 1_000)
+        session.continueWith(sample, 1_000)
         assertTrue(session.accept(2_000))
         assertTrue(session.accept(3_000))
         assertEquals(5, session.completedPasses)
         assertEquals(4, session.passResult!!.score)
     }
 
-    @Test fun reopeningKeepsLookaheadAssistanceAndReviewDoesNotChangeAnEarnedBonus() {
+    @Test fun reopeningKeepsLookaheadAssistanceAndReviewPreservesAnEarnedChunkBonus() {
         val sample = story.copy(phrases = listOf(
             StoryPhrase("雨。", "あめ。", "rain"), StoryPhrase("傘。", "かさ。", "umbrella"),
         ))
@@ -73,14 +90,14 @@ class TypingSessionTest {
         session.setPracticeAvailability(700, visible = false)
         val saved = session.progressAt(900)
 
-        val resumed = TypingSession(sample, saved.index, 20_000, saved.completedPasses, saved.pass)
+        val resumed = TypingSession(sample, saved, 20_000)
         assertNull(resumed.lookup)
         assertTrue(resumed.accept(20_500))
         assertEquals(3, resumed.passResult!!.score)
     }
 
     @Test fun togglingMidStoryArmsUntilNewInputAndRearmingWaitsAgain() {
-        val session = TypingSession(story, 10, 100)
+        val session = TypingSession(story, StoryProgress(index = 10), 100)
         session.toggle()
         session.tick(90_000, 123)
         assertEquals(10, session.index)
@@ -122,7 +139,7 @@ class TypingSessionTest {
     }
 
     @Test fun onlyFullMinuteProducesResultAndNeverDuplicatesIt() {
-        val session = TypingSession(story, 0, 1_000)
+        val session = TypingSession(story, now = 1_000)
         session.toggle()
         session.inputChanged(1_000, "", "あ")
         session.accept(2_000)
@@ -150,7 +167,7 @@ class TypingSessionTest {
     }
 
     @Test fun storyBoundaryPreservesTheMinuteAndCountsBothStories() {
-        val session = TypingSession(story, story.phrases.lastIndex)
+        val session = TypingSession(story, StoryProgress(index = story.phrases.lastIndex))
         val next = StoryLibrary.stories.first { it.difficulty == story.difficulty && it.id != story.id }
         session.toggle()
         session.inputChanged(1_000, "", "あ")
@@ -158,7 +175,7 @@ class TypingSessionTest {
         assertTrue(session.finished)
         assertTrue(session.timed)
         assertNull(session.notice)
-        session.continueWith(next, 0, 1_100)
+        session.continueWith(next, 1_100)
         assertEquals(59_900L, session.remaining(1_100))
         session.accept(2_000)
         session.mistake()
@@ -174,12 +191,12 @@ class TypingSessionTest {
     }
 
     @Test fun preExistingDraftIsExcludedOnceEvenWhenTheMinuteCrossesStories() {
-        val session = TypingSession(story, story.phrases.lastIndex)
+        val session = TypingSession(story, StoryProgress(index = story.phrases.lastIndex))
         val next = StoryLibrary.stories.first { it.difficulty == story.difficulty && it.id != story.id }
         session.toggle()
         session.inputChanged(0, "か", "かき")
         session.accept(100)
-        session.continueWith(next, 3, 100)
+        session.continueWith(next, 100, StoryProgress(index = 3))
         session.accept(200)
         session.tick(60_000, 123)
         assertEquals(next.phrases[3].reading.count { it.isLetter() }, session.result!!.characters)
@@ -207,7 +224,7 @@ class TypingSessionTest {
     }
 
     @Test fun textBeforeTheAttemptAndAnExistingDraftAreNotCredited() {
-        val session = TypingSession(story, 2)
+        val session = TypingSession(story, StoryProgress(index = 2))
         session.toggle()
         session.inputChanged(0, "み", "みう")
         session.accept(30) // Partly typed before stopwatch was enabled.
@@ -235,7 +252,7 @@ class TypingSessionTest {
     }
 
     @Test fun punctuationIsExcludedAndBackgroundElapsedTimeCounts() {
-        val session = TypingSession(story, 3)
+        val session = TypingSession(story, StoryProgress(index = 3))
         session.toggle()
         session.inputChanged(1_000, "", "あ")
         session.accept(2_000)

@@ -219,7 +219,7 @@ private fun TypingScreen(model: Tea9ViewModel, state: PracticeUi, motion: Recall
             onDispose { model.setPracticeDialogOpen(false) }
         }
     }
-    val outsideLookup = if (state.lookupCharacter != null) {
+    val outsideLookup = if (state.lookup != null) {
         lookupArea.dismissOnOutsideGesture(dismissLookup)
     } else Modifier
     Column(Modifier.fillMaxSize().then(outsideLookup)) {
@@ -241,11 +241,10 @@ private fun TypingScreen(model: Tea9ViewModel, state: PracticeUi, motion: Recall
             LinearProgressIndicator(progress = { state.passProgress }, modifier = Modifier.fillMaxWidth())
             if (!state.finished) {
                 Column {
-                    val showingRequiredChunk = state.index == state.browseIndex
                     WordCarousel(
                         state.story, state.browseIndex,
-                        translationVisible = showingRequiredChunk && state.translationVisible,
-                        readingVisible = showingRequiredChunk && state.readingVisible,
+                        translationVisible = state.translationVisible,
+                        readingVisible = state.readingVisible,
                         modifier = Modifier.recallResponse(motion),
                         onBrowse = if (japanese) model::browse else null,
                         onKanji = if (japanese) { index, character, anchor ->
@@ -253,8 +252,8 @@ private fun TypingScreen(model: Tea9ViewModel, state: PracticeUi, motion: Recall
                             model.openLookup(index, character)
                         } else null,
                     )
-                    state.lookupCharacter?.let { character ->
-                        CharacterLookupCard(character, lookupAnchor, lookupArea.trackBounds())
+                    state.lookup?.let { lookup ->
+                        CharacterLookupCard(lookup.character, lookupAnchor, lookupArea.trackBounds())
                     }
                 }
                 OutlinedTextField(
@@ -277,7 +276,10 @@ private fun TypingScreen(model: Tea9ViewModel, state: PracticeUi, motion: Recall
             state.notice?.let { Text(it, style = MaterialTheme.typography.bodyMedium) }
             if (!japanese) Text(state.story.text, fontSize = 18.sp, lineHeight = 32.sp)
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                TextButton(onClick = { focus.clearFocus(); model.back() }, Modifier.weight(1f)) { Text("Back") }
+                TextButton(onClick = {
+                    if (state.lookup == null) focus.clearFocus()
+                    model.back()
+                }, Modifier.weight(1f)) { Text("Back") }
                 OutlinedButton(onClick = { confirmRestart = true }, Modifier.weight(1f)) { Text("Restart") }
             }
         }

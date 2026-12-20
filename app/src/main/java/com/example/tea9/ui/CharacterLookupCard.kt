@@ -36,7 +36,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlin.math.abs
 
-/** Watches touches without taking focus or intercepting the input field's events. */
+/** Dismisses an outside tap before the target handles its release, while allowing swipe navigation. */
 internal class LookupHitArea {
     private var screen: LayoutCoordinates? = null
     private var bounds: Rect? = null
@@ -56,6 +56,7 @@ internal class LookupHitArea {
                         val slop = viewConfiguration.touchSlop
                         val tappedOutside = !startedInside && distance.getDistance() <= slop
                         val swiped = abs(distance.x) > slop && abs(distance.x) > abs(distance.y)
+                        if (tappedOutside) change.consume()
                         if (tappedOutside || swiped) onDismiss()
                         break
                     }

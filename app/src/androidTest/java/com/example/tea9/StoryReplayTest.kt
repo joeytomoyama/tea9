@@ -1,12 +1,14 @@
 package com.example.tea9
 
 import android.app.Application
+import android.database.sqlite.SQLiteDatabase
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.test.platform.app.InstrumentationRegistry
 import com.example.tea9.practice.*
+import com.example.tea9.data.Tea9Database
 import com.example.tea9.ui.theme.Tea9Theme
 import kotlinx.coroutines.runBlocking
 import org.junit.Before
@@ -50,6 +52,42 @@ class StoryReplayTest {
         compose.onNodeWithTag("passBest").assertTextContains("3")
         compose.onNodeWithContentDescription("Recall points: 3").assertExists()
         compose.onNodeWithTag("storyPercentage").assertTextEquals("200%")
+    }
+
+    @Test fun replayRetriesAFailedCompletionBeforeSavingTheNewPass() {
+        val story = Story("retry-pass-fixture", "Pass retry", "", listOf(StoryPhrase("あ", "あ", "a")))
+        val application = context.applicationContext as Application
+        val model = Tea9ViewModel(application, catalogue = listOf(story)) { 1_000L }
+        compose.setContent { Tea9Theme { PracticeScreen(model) } }
+        compose.waitUntil(10_000) { model.ready }
+        compose.runOnIdle { model.openStory(story) }
+        runBlocking { model.awaitSaved() }
+
+        val path = context.getDatabasePath("tea9.db").path
+        SQLiteDatabase.openDatabase(path, null, SQLiteDatabase.OPEN_READWRITE).use { sql ->
+            // Fail the progress write after the pass result insert has already run.
+            sql.execSQL("""CREATE TRIGGER reject_terminal_bookmark BEFORE INSERT ON bookmarks
+                WHEN NEW.story_id = 'retry-pass-fixture' AND NEW.phrase_index = 1
+                BEGIN SELECT RAISE(ABORT, 'storage unavailable'); END""")
+            compose.onNodeWithTag("typingInput").performTextInput("あ")
+            compose.onNodeWithTag("passScore").assertTextContains("2")
+            compose.waitUntil(10_000) { model.storageError != null }
+            Tea9Database(context).use { saved ->
+                assertEquals(0, saved.progress().getValue(story.id).completedPasses)
+                assertEquals(0L, saved.points())
+            }
+            sql.execSQL("DROP TRIGGER reject_terminal_bookmark")
+        }
+
+        compose.onNodeWithText("Replay").performClick()
+        runBlocking { model.awaitSaved() }
+        Tea9Database(context).use { saved ->
+            val replay = saved.progress().getValue(story.id)
+            assertEquals(0, replay.index)
+            assertEquals(1, replay.completedPasses)
+            assertEquals(listOf(2), saved.passResults().map { it.score })
+            assertEquals(2L, saved.points())
+        }
     }
 
     @Test fun completedStoryReplaysAndKeepsCumulativeProgressOnReopening() {
