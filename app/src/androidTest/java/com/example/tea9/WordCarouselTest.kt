@@ -10,8 +10,8 @@ import com.example.tea9.practice.Story
 import com.example.tea9.practice.StoryPhrase
 import org.junit.Assert.assertTrue
 import org.junit.Assert.assertFalse
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createComposeRule
 import com.example.tea9.practice.StoryLibrary
@@ -24,18 +24,18 @@ import org.junit.Test
 class WordCarouselTest {
     @get:Rule val compose = createComposeRule()
 
-    @Test fun hiraganaIsHiddenUntilEightSeconds() {
-        val elapsed = mutableLongStateOf(7_999)
-        compose.setContent { Tea9Theme { WordCarousel(StoryLibrary.firstStory, 0, elapsed.longValue) } }
+    @Test fun rendersOnlyTheRevealedHints() {
+        val readingVisible = mutableStateOf(false)
+        compose.setContent { Tea9Theme { WordCarousel(StoryLibrary.firstStory, 0, true, readingVisible.value) } }
         compose.onNodeWithText("for the future").assertExists()
         compose.onNodeWithText("しょうらいの").assertDoesNotExist()
-        compose.runOnIdle { elapsed.longValue = 8_000 }
+        compose.runOnIdle { readingVisible.value = true }
         compose.onNodeWithText("しょうらいの").assertExists()
     }
 
     @Test fun firstWordHasEmptyLeftSlotAndStaysCenteredWhenAdvancingAndResetting() {
         val index = mutableIntStateOf(0)
-        compose.setContent { Tea9Theme { WordCarousel(StoryLibrary.firstStory, index.intValue, 0) } }
+        compose.setContent { Tea9Theme { WordCarousel(StoryLibrary.firstStory, index.intValue, false, false) } }
         compose.onNodeWithTag("previousWord").assertDoesNotExist()
         compose.onNodeWithTag("nextWord").assertTextContains("目標を")
         assertCurrentCentered()
@@ -50,7 +50,7 @@ class WordCarouselTest {
 
     @Test fun lastWordHasEmptyRightSlotAndNoDescriptiveLabels() {
         val story = StoryLibrary.firstStory
-        compose.setContent { Tea9Theme { WordCarousel(story, story.phrases.lastIndex, 8_000) } }
+        compose.setContent { Tea9Theme { WordCarousel(story, story.phrases.lastIndex, true, true) } }
         compose.onNodeWithTag("nextWord").assertDoesNotExist()
         compose.onNodeWithTag("previousWord").assertTextContains("一歩を")
         compose.onNodeWithText("Meaning").assertDoesNotExist()
@@ -63,7 +63,7 @@ class WordCarouselTest {
     @Test fun hintsUseFullCardWidthInsteadOfTheCenterWordSlot() {
         val phrase = StoryPhrase("女性に", "にもつをかかえたじょせいに", "the woman carrying luggage")
         val story = Story("hint-width", "", "", listOf(phrase))
-        compose.setContent { Tea9Theme { Box(Modifier.width(350.dp)) { WordCarousel(story, 0, 8_000) } } }
+        compose.setContent { Tea9Theme { Box(Modifier.width(350.dp)) { WordCarousel(story, 0, true, true) } } }
         val word = compose.onNodeWithTag("currentWord").fetchSemanticsNode().boundsInRoot
         for (tag in listOf("meaningHint", "readingHint")) {
             val hint = compose.onNodeWithTag(tag)
@@ -76,7 +76,7 @@ class WordCarouselTest {
     @Test fun hintsTruncateOnlyWhenTheyExceedTheFullCardWidth() {
         val phrase = StoryPhrase("女性に", "にもつをかかえたじょせいに".repeat(5), "the woman carrying luggage ".repeat(5))
         val story = Story("hint-overflow", "", "", listOf(phrase))
-        compose.setContent { Tea9Theme { Box(Modifier.width(350.dp)) { WordCarousel(story, 0, 8_000) } } }
+        compose.setContent { Tea9Theme { Box(Modifier.width(350.dp)) { WordCarousel(story, 0, true, true) } } }
         for (tag in listOf("meaningHint", "readingHint")) {
             assertTrue("Very long hints should ellipsize at the card edge: $tag", layout(tag).isLineEllipsized(0))
         }

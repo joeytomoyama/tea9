@@ -22,6 +22,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
@@ -69,7 +70,14 @@ private fun Brand(modifier: Modifier = Modifier) {
 }
 
 @Composable
-private fun Header(timed: Boolean, onTimer: () -> Unit, onProfile: (() -> Unit)? = null, points: Long = 0, motion: RecallMotion? = null) {
+private fun Header(
+    timed: Boolean,
+    onTimer: () -> Unit,
+    onProfile: (() -> Unit)? = null,
+    points: Long = 0,
+    motion: RecallMotion? = null,
+    timerEnabled: Boolean = true,
+) {
     Row(Modifier.fillMaxWidth().height(48.dp), verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp)) {
         if (onProfile != null) IconButton(onClick = onProfile) {
@@ -78,7 +86,7 @@ private fun Header(timed: Boolean, onTimer: () -> Unit, onProfile: (() -> Unit)?
         Brand(Modifier.weight(1f))
         RecallPoints(points, motion)
         OutlinedIconToggleButton(
-            checked = timed, onCheckedChange = { onTimer() }, modifier = Modifier.testTag("stopwatch"),
+            checked = timed, onCheckedChange = { onTimer() }, enabled = timerEnabled, modifier = Modifier.testTag("stopwatch"),
             shape = CircleShape,
             colors = IconButtonDefaults.outlinedIconToggleButtonColors(
                 checkedContainerColor = MaterialTheme.colorScheme.inverseSurface,
@@ -165,10 +173,24 @@ private fun Stories(model: Tea9ViewModel) {
 @Composable
 private fun TypingScreen(model: Tea9ViewModel, state: PracticeUi, motion: RecallMotion) {
     var confirmRestart by rememberSaveable(state.story.id) { mutableStateOf(false) }
+    var lookupAnchor by rememberSaveable(state.story.id) { mutableFloatStateOf(0.5f) }
+    val lookupArea = remember { LookupHitArea() }
+    val dismissLookup = remember(model) { model::dismissLookup }
+    val japanese = state.story.language == StudyLanguage.JAPANESE
     val focus = LocalFocusManager.current
-    Column(Modifier.fillMaxSize()) {
+    if (confirmRestart) {
+        DisposableEffect(model) {
+            model.setPracticeDialogOpen(true)
+            onDispose { model.setPracticeDialogOpen(false) }
+        }
+    }
+    val outsideLookup = if (state.lookupCharacter != null) {
+        lookupArea.dismissOnOutsideGesture(dismissLookup)
+    } else Modifier
+    Column(Modifier.fillMaxSize().then(outsideLookup)) {
         Box(Modifier.padding(start = 20.dp, end = 20.dp, top = 20.dp)) {
-            Header(state.remaining != null, model::toggleTimer, points = model.points, motion = motion)
+            Header(state.remaining != null, model::toggleTimer, points = model.points,
+                motion = motion.takeUnless { japanese }, timerEnabled = !japanese || !state.finished)
         }
         Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState())
             .padding(start = 20.dp, end = 20.dp, top = 16.dp, bottom = 20.dp),
@@ -183,8 +205,23 @@ private fun TypingScreen(model: Tea9ViewModel, state: PracticeUi, motion: Recall
             }
             LinearProgressIndicator(progress = { state.passProgress }, modifier = Modifier.fillMaxWidth())
             if (!state.finished) {
-                WordCarousel(state.story, state.index, state.wordElapsed,
-                    Modifier.recallResponse(motion))
+                Column {
+                    val showingRequiredChunk = state.index == state.browseIndex
+                    WordCarousel(
+                        state.story, state.browseIndex,
+                        translationVisible = showingRequiredChunk && state.translationVisible,
+                        readingVisible = showingRequiredChunk && state.readingVisible,
+                        modifier = Modifier.recallResponse(motion),
+                        onBrowse = if (japanese) model::browse else null,
+                        onKanji = if (japanese) { index, character, anchor ->
+                            lookupAnchor = anchor
+                            model.openLookup(index, character)
+                        } else null,
+                    )
+                    state.lookupCharacter?.let { character ->
+                        CharacterLookupCard(character, lookupAnchor, lookupArea.trackBounds())
+                    }
+                }
                 OutlinedTextField(
                     value = model.input, onValueChange = model::edit,
                     modifier = Modifier.fillMaxWidth().testTag("typingInput"),
@@ -197,11 +234,13 @@ private fun TypingScreen(model: Tea9ViewModel, state: PracticeUi, motion: Recall
                         hintLocales = LocaleList(state.story.language.keyboardLocale)),
                     keyboardActions = KeyboardActions(onNext = { model.submit() }),
                 )
+            } else if (japanese) {
+                StoryPassResult(state, model::replayPass, model::nextStory)
             } else {
                 Text("Story complete", style = MaterialTheme.typography.headlineSmall)
             }
             state.notice?.let { Text(it, style = MaterialTheme.typography.bodyMedium) }
-            Text(state.story.text, fontSize = 18.sp, lineHeight = 32.sp)
+            if (!japanese) Text(state.story.text, fontSize = 18.sp, lineHeight = 32.sp)
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 TextButton(onClick = { focus.clearFocus(); model.back() }, Modifier.weight(1f)) { Text("Back") }
                 OutlinedButton(onClick = { confirmRestart = true }, Modifier.weight(1f)) { Text("Restart") }
@@ -214,6 +253,34 @@ private fun TypingScreen(model: Tea9ViewModel, state: PracticeUi, motion: Recall
         confirmButton = { TextButton(onClick = { model.restart(); confirmRestart = false }) { Text("Restart") } },
         dismissButton = { TextButton(onClick = { confirmRestart = false }) { Text("Keep progress") } },
     )
+}
+
+@Composable
+private fun StoryPassResult(state: PracticeUi, onReplay: () -> Unit, onNext: () -> Unit) {
+    Card(Modifier.fillMaxWidth().testTag("storyPassResult")) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            Text("Story complete", style = MaterialTheme.typography.titleLarge)
+            state.passResult?.let { result ->
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    PassMetric("Pass score", result.score, Modifier.weight(1f).testTag("passScore"))
+                    PassMetric("Personal best", result.personalBest, Modifier.weight(1f).testTag("passBest"))
+                    PassMetric("Pass CPM", result.cpm, Modifier.weight(1f).testTag("passCpm"))
+                }
+            }
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                OutlinedButton(onClick = onReplay, Modifier.weight(1f)) { Text("Replay") }
+                if (state.hasNextStory) Button(onClick = onNext, Modifier.weight(1f)) { Text("Next story") }
+            }
+        }
+    }
+}
+
+@Composable
+private fun PassMetric(label: String, value: Int, modifier: Modifier) {
+    Column(modifier.semantics(mergeDescendants = true) {}) {
+        Text(value.toString(), style = MaterialTheme.typography.headlineSmall, color = MaterialTheme.colorScheme.primary)
+        Text(label, style = MaterialTheme.typography.bodySmall)
+    }
 }
 
 @Composable

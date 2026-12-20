@@ -58,7 +58,7 @@ class RecallShakeTest {
                     Text(if (previewTier.value == RecallTier.BEFORE_TRANSLATION) "Before translation" else "Before hiragana",
                         style = MaterialTheme.typography.titleMedium)
                     RecallPoints(previewPoints.longValue, motion)
-                    WordCarousel(StoryLibrary.firstStory, previewIndex.intValue, 0,
+                    WordCarousel(StoryLibrary.firstStory, previewIndex.intValue, false, false,
                         Modifier.recallResponse(motion).testTag("shake"))
                 }
             }

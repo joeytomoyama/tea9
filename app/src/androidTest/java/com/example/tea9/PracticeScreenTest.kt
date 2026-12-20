@@ -1,11 +1,14 @@
 package com.example.tea9
 
+import android.app.Application
 import android.view.inputmethod.EditorInfo
 import android.view.inputmethod.InputConnection
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.platform.InterceptPlatformTextInput
 import androidx.compose.ui.platform.PlatformTextInputInterceptor
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.test.*
 import kotlinx.coroutines.awaitCancellation
 import androidx.compose.ui.test.junit4.createComposeRule
@@ -23,7 +26,10 @@ class PracticeScreenTest {
     @get:Rule val compose = createComposeRule()
 
     @Before fun clearProgress() {
-        InstrumentationRegistry.getInstrumentation().targetContext.deleteDatabase("tea9.db")
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+        context.deleteDatabase("tea9.db")
+        context.getSharedPreferences("tea9_settings", android.content.Context.MODE_PRIVATE)
+            .edit().clear().commit()
     }
 
     private fun openFirstStory() {
@@ -67,7 +73,77 @@ class PracticeScreenTest {
         compose.onNodeWithTag("currentWord").assertTextContains("わたしは")
     }
 
-    @Test fun earlyCommitAwardsOnceAndRevealedHiraganaAwardsNothing() {
+    @Test fun browsingKeepsTheDraftAndRequiredChunkUntilTheCommitRecenters() {
+        compose.setContent { Tea9Theme { PracticeScreen() } }
+        openFirstStory()
+        val input = compose.onNodeWithTag("typingInput")
+        val carousel = compose.onNodeWithTag("wordCarousel")
+        val centeredChunk = compose.onNodeWithTag("currentWord")
+        input.performTextInput("しょう")
+        carousel.performTouchInput { swipeRight() }
+        centeredChunk.assertTextContains("将来の")
+        repeat(2) { carousel.performTouchInput { swipeLeft() } }
+        centeredChunk.assertTextContains("見失った")
+        input.assertTextContains("しょう").assertIsFocused()
+        compose.onNodeWithTag("storyPercentage").assertTextEquals("0%")
+        input.performTextInput("らいの")
+        centeredChunk.assertTextContains("目標を")
+        input.assertTextContains("")
+    }
+
+    @OptIn(ExperimentalComposeUiApi::class)
+    @Test fun lookupTargetsOneKanjiAndDismissesWithoutInterruptingComposition() {
+        var connection: InputConnection? = null
+        val keyboard = PlatformTextInputInterceptor { request, _ ->
+            connection = request.createInputConnection(EditorInfo())
+            awaitCancellation()
+        }
+        compose.setContent { InterceptPlatformTextInput(keyboard) { Tea9Theme { PracticeScreen() } } }
+        openFirstStory()
+        val input = compose.onNodeWithTag("typingInput")
+        val carousel = compose.onNodeWithTag("wordCarousel")
+        input.performScrollTo().performClick()
+        compose.waitUntil { connection != null }
+        val composition = connection!!
+        compose.runOnIdle { composition.setComposingText("しょう", 1) }
+        carousel.performTouchInput { swipeLeft() }
+        tapCenteredCharacter(2) // を
+        compose.onNodeWithTag("characterLookup").assertDoesNotExist()
+        tapCenteredCharacter(1) // 標
+        compose.onNodeWithTag("lookupCharacter").assertTextEquals("標")
+        compose.waitUntil(5_000) {
+            compose.onAllNodesWithText("Radical 木 · 15 strokes").fetchSemanticsNodes().isNotEmpty()
+        }
+        compose.onNodeWithText("signpost", substring = true).assertExists()
+        compose.onNodeWithText("ヒョウ").assertExists()
+        compose.onNodeWithText("しるべ、しるし").assertExists()
+        input.assertTextContains("しょう").assertIsFocused()
+        compose.onNodeWithText("tea9").performTouchInput { click() }
+        compose.onNodeWithTag("characterLookup").assertDoesNotExist()
+        tapCenteredCharacter(0) // 目
+        compose.onNodeWithTag("lookupCharacter").assertTextEquals("目")
+        carousel.performTouchInput { swipeRight() }
+        compose.onNodeWithTag("characterLookup").assertDoesNotExist()
+        compose.onNodeWithTag("currentWord").assertTextContains("将来の")
+        input.assertTextContains("しょう").assertIsFocused()
+        compose.runOnIdle {
+            org.junit.Assert.assertSame(composition, connection)
+            composition.commitText("しょうらいの", 1)
+        }
+        compose.onNodeWithTag("currentWord").assertTextContains("目標を")
+    }
+
+    private fun tapCenteredCharacter(offset: Int) {
+        val word = compose.onNodeWithTag("currentWord")
+        val layouts = mutableListOf<TextLayoutResult>()
+        word.performSemanticsAction(SemanticsActions.GetTextLayoutResult) { it(layouts) }
+        word.performTouchInput {
+            val glyph = layouts.single().getBoundingBox(offset)
+            click(glyph.center.copy(y = center.y))
+        }
+    }
+
+    @Test fun earlyCommitsKeepLifetimePointsUnchangedDuringThePass() {
         var clock = 1_000L
         val model = Tea9ViewModel(InstrumentationRegistry.getInstrumentation().targetContext.applicationContext as android.app.Application) { clock }
         compose.setContent { Tea9Theme { PracticeScreen(model) } }
@@ -76,33 +152,39 @@ class PracticeScreenTest {
         compose.onNodeWithTag("story-morning-water").performClick()
         compose.onNodeWithContentDescription("Recall points: 0").assertExists()
         compose.onNodeWithTag("typingInput").performTextInput("あさです")
-        compose.onNodeWithContentDescription("Recall points: 1").assertExists()
+        compose.onNodeWithContentDescription("Recall points: 0").assertExists()
         compose.runOnIdle { assertEquals(RecallTier.BEFORE_TRANSLATION, model.lastRewardTier) }
         compose.onNodeWithTag("typingInput").performImeAction() // Empty confirmation cannot award again.
-        compose.onNodeWithContentDescription("Recall points: 1").assertExists()
-        compose.runOnIdle { clock += 3_000; model.tick() }
+        compose.onNodeWithContentDescription("Recall points: 0").assertExists()
+        compose.runOnIdle { clock += 4_000; model.tick() }
         compose.onNodeWithText("I").assertExists()
         compose.onNodeWithTag("typingInput").performTextInput("わたしは")
-        compose.onNodeWithContentDescription("Recall points: 2").assertExists()
+        compose.onNodeWithContentDescription("Recall points: 0").assertExists()
         compose.runOnIdle { assertEquals(RecallTier.BEFORE_READING, model.lastRewardTier) }
         compose.runOnIdle { clock += 8_000; model.tick() }
         compose.onNodeWithText("みずを").assertExists()
         compose.onNodeWithTag("typingInput").performTextInput("みずを")
-        compose.onNodeWithContentDescription("Recall points: 2").assertExists()
+        compose.onNodeWithContentDescription("Recall points: 0").assertExists()
     }
 
     @Test fun revealsMeaningThenHiragana() {
-        compose.setContent { Tea9Theme { PracticeScreen() } }
+        var clock = 1_000L
+        val app = InstrumentationRegistry.getInstrumentation().targetContext.applicationContext as Application
+        val model = Tea9ViewModel(app) { clock }
+        compose.setContent { Tea9Theme { PracticeScreen(model) } }
         openFirstStory()
+        compose.runOnIdle { clock += 5_999; model.tick() }
         compose.onNodeWithText("for the future").assertDoesNotExist()
         compose.onNodeWithText("しょうらいの").assertDoesNotExist()
-        compose.waitUntil(timeoutMillis = 6_000) {
-            compose.onAllNodesWithText("for the future").fetchSemanticsNodes().isNotEmpty()
-        }
+        compose.runOnIdle { clock++; model.tick() }
+        compose.onNodeWithText("for the future").assertExists()
+        tapCenteredCharacter(0)
+        compose.onNodeWithTag("characterLookup").assertExists()
+        compose.runOnIdle { clock += 9_999; model.tick() }
         compose.onNodeWithText("しょうらいの").assertDoesNotExist()
-        compose.waitUntil(timeoutMillis = 8_000) {
-            compose.onAllNodesWithText("しょうらいの").fetchSemanticsNodes().isNotEmpty()
-        }
+        compose.runOnIdle { clock++; model.tick() }
+        compose.onNodeWithText("しょうらいの").assertExists()
+        compose.onNodeWithTag("characterLookup").assertExists()
     }
 
     @Test fun validatesInputLocksCompletedWordsAndRestarts() {
@@ -131,7 +213,7 @@ class PracticeScreenTest {
     }
 
     @OptIn(ExperimentalComposeUiApi::class)
-    @Test fun completesTheStoryAndContinuesWithoutInterruptingFreePractice() {
+    @Test fun finishesInlineAndWaitsForNextStoryDuringFreePractice() {
         // Drive a real InputConnection without Gboard's asynchronous suggestions
         // racing synthetic text commands during this rapid, whole-story test.
         var connection: InputConnection? = null
@@ -141,12 +223,16 @@ class PracticeScreenTest {
         }
         compose.setContent { InterceptPlatformTextInput(keyboard) { Tea9Theme { PracticeScreen() } } }
         openFirstStory()
+        compose.onNodeWithText(StoryLibrary.firstStory.text).assertDoesNotExist()
         compose.onNodeWithTag("typingInput").performScrollTo().performClick()
         compose.waitUntil { connection != null }
         StoryLibrary.firstStory.phrases.forEach { phrase ->
             compose.onNodeWithTag("currentWord").assertTextContains(phrase.text)
             compose.runOnIdle { connection!!.commitText(phrase.reading, 1) }
         }
+        compose.onNodeWithTag("storyPassResult").assertExists()
+        compose.onNodeWithTag("storyPercentage").assertTextEquals("100%")
+        compose.onNodeWithText("Next story").performClick()
         val next = StoryLibrary.stories[StoryLibrary.stories.indexOf(StoryLibrary.firstStory) + 1]
         compose.waitUntil(3_000) { compose.onAllNodesWithText(next.title).fetchSemanticsNodes().isNotEmpty() }
         compose.onNodeWithText(next.title).assertExists()
@@ -230,7 +316,7 @@ class PracticeScreenTest {
         }
         compose.onNodeWithTag("currentWord").assertTextContains("将来の")
         compose.runOnIdle { connection!!.commitText("将来の", 1) }
-        compose.onNodeWithContentDescription("Recall points: 1").assertExists()
+        compose.onNodeWithContentDescription("Recall points: 0").assertExists()
         compose.onNodeWithTag("currentWord").assertTextContains("目標を")
         // Confirming twice must not skip another word.
         compose.runOnIdle { connection!!.finishComposingText() }

@@ -60,14 +60,14 @@ internal fun rememberRecallFeedback(model: Tea9ViewModel): RecallMotion {
     val sound = remember(context) { RecallSound(context) }
     val haptics = remember(context) { RecallHaptics(context) }
     DisposableEffect(sound, haptics) { onDispose { sound.close(); haptics.cancel() } }
-    LaunchedEffect(model.points) {
+    LaunchedEffect(model.rewardFeedback?.token) {
         val event = model.rewardFeedback ?: return@LaunchedEffect
-        model.consumeRewardFeedback(event.token)
         coroutineScope {
             launch { motion.play(event.tier) }
             sound.play(event.tier)
             haptics.play(view, event.tier)
         }
+        model.consumeRewardFeedback(event.token)
     }
     return motion
 }

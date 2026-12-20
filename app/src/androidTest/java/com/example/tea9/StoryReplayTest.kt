@@ -20,6 +20,38 @@ class StoryReplayTest {
 
     @Before fun reset() { context.deleteDatabase("tea9.db") }
 
+    @Test fun inlineResultShowsPassMetricsAndReplayRetainsTheStoryBest() {
+        val story = Story("pass-result-fixture", "Pass metrics", "", listOf(
+            StoryPhrase("あ", "あ", "a"), StoryPhrase("い", "い", "i")))
+        var clock = 1_000L
+        val model = Tea9ViewModel(context.applicationContext as Application, catalogue = listOf(story)) { clock }
+        compose.setContent { Tea9Theme { PracticeScreen(model) } }
+        compose.waitUntil(10_000) { model.ready }
+        compose.runOnIdle { model.openStory(story) }
+        val input = compose.onNodeWithTag("typingInput")
+        compose.runOnIdle { clock += 500 }
+        input.performTextInput("あ")
+        compose.onNodeWithContentDescription("Recall points: 0").assertExists()
+        compose.runOnIdle { clock += 1_000 }
+        input.performTextInput("い")
+        compose.onNodeWithTag("passScore").assertTextContains("3")
+        compose.onNodeWithTag("passBest").assertTextContains("3")
+        compose.onNodeWithTag("passCpm").assertTextContains("80")
+        compose.onNodeWithContentDescription("Recall points: 3").assertExists()
+        compose.onNodeWithText("Next story").assertDoesNotExist()
+        compose.onNodeWithText("Replay").performClick()
+        compose.onNodeWithTag("currentWord").assertTextContains("あ")
+        compose.onNodeWithTag("storyPercentage").assertTextEquals("100%")
+        compose.runOnIdle { clock += 3_000 }
+        input.performTextInput("あ")
+        compose.runOnIdle { clock += 3_000 }
+        input.performTextInput("い")
+        compose.onNodeWithTag("passScore").assertTextContains("0")
+        compose.onNodeWithTag("passBest").assertTextContains("3")
+        compose.onNodeWithContentDescription("Recall points: 3").assertExists()
+        compose.onNodeWithTag("storyPercentage").assertTextEquals("200%")
+    }
+
     @Test fun completedStoryReplaysAndKeepsCumulativeProgressOnReopening() {
         val story = StoryLibrary.stories.last()
         val model = Tea9ViewModel(context.applicationContext as Application) { 1_000L }
