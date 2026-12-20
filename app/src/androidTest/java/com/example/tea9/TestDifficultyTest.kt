@@ -9,6 +9,7 @@ import androidx.test.platform.app.InstrumentationRegistry
 import com.example.tea9.data.Tea9Database
 import com.example.tea9.practice.*
 import com.example.tea9.ui.theme.Tea9Theme
+import kotlinx.coroutines.runBlocking
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
@@ -53,7 +54,7 @@ class TestDifficultyTest {
         compose.onNodeWithContentDescription("Typing speed history: 500 CPM").assertExists()
     }
 
-    @Test fun timedContinuationSkipsOtherDifficultiesAndWrapsWithinItsGroup() {
+    @Test fun timedContinuationSavesPassesAndWrapsWithinItsDifficulty() {
         val a = Story("n5-a", "A", "", listOf(StoryPhrase("あ", "あ", "a")), Difficulty.N5)
         val harder = Story("n4", "Harder", "", listOf(StoryPhrase("え", "え", "e")), Difficulty.N4)
         val b = Story("n5-b", "B", "", listOf(StoryPhrase("い", "い", "i")), Difficulty.N5)
@@ -75,6 +76,15 @@ class TestDifficultyTest {
         assertEquals(StudyLanguage.JAPANESE, model.history.single().language)
         assertEquals(a.id, model.history.single().storyId)
         assertEquals("practice", model.route)
+        compose.onNodeWithTag("storyPassResult").assertDoesNotExist()
+        runBlocking { model.awaitSaved() }
+        Tea9Database(context).use { database ->
+            val passes = database.passResults()
+            assertEquals(listOf(a.id, b.id, a.id), passes.map { it.storyId })
+            assertEquals(listOf(2, 0, 2), passes.map { it.score })
+            assertEquals(12, passes[1].cpm)
+            assertEquals(4L, database.points())
+        }
     }
 
     @Test fun aSingleVeryBasicStoryCanRepeatUntilTheMinuteEnds() {
