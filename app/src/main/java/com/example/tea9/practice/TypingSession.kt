@@ -111,7 +111,7 @@ class TypingSession(
 
     private fun newJapanesePass(now: Long, checkpoint: PassCheckpoint? = null): JapanesePass? =
         if (story.language == StudyLanguage.JAPANESE && !finished) {
-            JapanesePass(checkpoint, index, now, practiceVisible)
+            JapanesePass(checkpoint, now, practiceVisible)
         } else null
 
     private fun resetPass(now: Long, checkpoint: PassCheckpoint? = null) {

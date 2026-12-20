@@ -62,20 +62,6 @@ class TypingSessionTest {
         assertEquals(64, resumed.passResult!!.cpm)
     }
 
-    @Test fun legacyPartialPassPreservesProgressAndNextFullPassEarnsItsOwnResult() {
-        val sample = story.copy(phrases = story.phrases.take(2))
-        val session = TypingSession(sample, StoryProgress(index = 1, completedPasses = 3))
-
-        assertTrue(session.accept(1_000))
-        assertEquals(4, session.completedPasses)
-        assertNull(session.passResult)
-        session.continueWith(sample, 1_000)
-        assertTrue(session.accept(2_000))
-        assertTrue(session.accept(3_000))
-        assertEquals(5, session.completedPasses)
-        assertEquals(4, session.passResult!!.score)
-    }
-
     @Test fun reopeningKeepsLookaheadAssistanceAndReviewPreservesAnEarnedChunkBonus() {
         val sample = story.copy(phrases = listOf(
             StoryPhrase("雨。", "あめ。", "rain"), StoryPhrase("傘。", "かさ。", "umbrella"),

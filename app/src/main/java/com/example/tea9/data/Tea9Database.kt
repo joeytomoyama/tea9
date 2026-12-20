@@ -43,35 +43,12 @@ class Tea9Database(context: Context, name: String = "tea9.db") : SQLiteOpenHelpe
         createPassTables(db)
     }
     override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) {
-        if (oldVersion < 5) createPassTables(db)
-        if (oldVersion < 4) {
-            db.execSQL("ALTER TABLE bookmarks ADD COLUMN completed_passes INTEGER NOT NULL DEFAULT 0")
-            db.execSQL("ALTER TABLE tests ADD COLUMN difficulty TEXT NOT NULL DEFAULT 'N2'")
-            db.execSQL("ALTER TABLE tests ADD COLUMN language TEXT NOT NULL DEFAULT 'JAPANESE'")
-        }
-        if (oldVersion < 3) createRewards(db)
-        if (oldVersion < 2) {
-            // Splitting phrases must not move a reader backwards or lose completed progress.
-            val previous = buildList {
-                db.rawQuery("SELECT story_id, phrase_index FROM bookmarks", null).use { cursor ->
-                    while (cursor.moveToNext()) add(cursor.getString(0) to cursor.getInt(1))
-                }
-            }
-            for ((storyId, oldIndex) in previous) {
-                db.update("bookmarks", ContentValues().apply {
-                    put("phrase_index", BookmarkMigration.fromVersion1(storyId, oldIndex))
-                }, "story_id = ?", arrayOf(storyId))
-            }
-        }
-        if (oldVersion < 5) {
-            // A legacy terminal bookmark proves one completed pass even if schema 4 defaulted its count to zero.
-            for (story in StoryLibrary.stories) {
-                db.execSQL(
-                    "UPDATE bookmarks SET completed_passes = 1 WHERE story_id = ? AND phrase_index = ? AND completed_passes = 0",
-                    arrayOf<Any>(story.id, story.phrases.size),
-                )
-            }
-        }
+        db.execSQL("DROP TABLE IF EXISTS pass_checkpoints")
+        db.execSQL("DROP TABLE IF EXISTS pass_results")
+        db.execSQL("DROP TABLE IF EXISTS recall_rewards")
+        db.execSQL("DROP TABLE IF EXISTS tests")
+        db.execSQL("DROP TABLE IF EXISTS bookmarks")
+        onCreate(db)
     }
 
     fun progress(): Map<String, StoryProgress> = buildMap {
@@ -84,7 +61,7 @@ class Tea9Database(context: Context, name: String = "tea9.db") : SQLiteOpenHelpe
             while (cursor.moveToNext()) {
                 val checkpoint = if (cursor.isNull(3)) null else PassCheckpoint(
                     token = cursor.getString(3),
-                    score = if (cursor.isNull(4)) null else cursor.getInt(4),
+                    score = cursor.getInt(4),
                     confirmedKana = cursor.getInt(5),
                     activeMillis = cursor.getLong(6),
                     hintElapsed = cursor.getLong(7),

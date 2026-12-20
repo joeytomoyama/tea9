@@ -63,7 +63,7 @@ class Tea9DatabaseTest {
         context.deleteDatabase(name)
     }
 
-    @Test fun versionFourUpgradeRetainsPartialProgressAndPreviousLifetimePoints() {
+    @Test fun upgradingFromSchemaFourStartsWithEmptyProgressPointsAndHistory() {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
         val name = "story-pass-upgrade.db"
         context.deleteDatabase(name)
@@ -73,46 +73,27 @@ class Tea9DatabaseTest {
                 db.execSQL("CREATE TABLE tests (token TEXT PRIMARY KEY, story_id TEXT NOT NULL, completed_at INTEGER NOT NULL, characters INTEGER NOT NULL, mistakes INTEGER NOT NULL, difficulty TEXT NOT NULL, language TEXT NOT NULL)")
                 db.execSQL("CREATE TABLE recall_rewards (token TEXT PRIMARY KEY, story_id TEXT NOT NULL, phrase_index INTEGER NOT NULL, earned_at INTEGER NOT NULL)")
                 db.execSQL("INSERT INTO bookmarks VALUES ('a-small-step', 3, 2)")
-                db.execSQL("INSERT INTO bookmarks VALUES ('old-letter', 37, 0), ('after-the-rain', 38, 2), ('unknown-story', 37, 0)")
                 db.execSQL("INSERT INTO recall_rewards VALUES ('before-pass', 'a-small-step', 2, 123)")
                 db.execSQL("INSERT INTO tests VALUES ('one-minute', 'a-small-step', 456, 86, 2, 'N2', 'JAPANESE')")
                 db.version = 4
             }
             Tea9Database(context, name).use { db ->
-                assertEquals(StoryProgress(3, 2), db.progress()["a-small-step"])
-                assertEquals(StoryProgress(37, 1), db.progress()["old-letter"])
-                assertEquals(StoryProgress(38, 2), db.progress()["after-the-rain"])
-                assertEquals(StoryProgress(37, 0), db.progress()["unknown-story"])
-                assertEquals(1L, db.points())
-                assertEquals(listOf(TestResult("one-minute", "a-small-step", 456, 86, 2)), db.tests())
+                assertTrue(db.progress().isEmpty())
+                assertEquals(0L, db.points())
+                assertTrue(db.tests().isEmpty())
                 assertTrue(db.passResults().isEmpty())
+
+                val pass = PassResult("first-pass", "a-small-step", 2, 60)
+                db.savePassResult(pass, StoryProgress(32, 1))
+            }
+            Tea9Database(context, name).use { db ->
+                assertEquals(StoryProgress(32, 1), db.progress()["a-small-step"])
+                assertEquals(2L, db.points())
+                assertEquals(1, db.passResults().size)
             }
         } finally {
             context.deleteDatabase(name)
         }
-    }
-
-    @Test fun versionOneBookmarksMoveToTheSameTextBoundaryAndHistoryIsRetained() {
-        val context = InstrumentationRegistry.getInstrumentation().targetContext
-        val name = "chunk-upgrade-check.db"
-        context.deleteDatabase(name)
-        context.openOrCreateDatabase(name, android.content.Context.MODE_PRIVATE, null).use { db ->
-            db.execSQL("CREATE TABLE bookmarks (story_id TEXT PRIMARY KEY, phrase_index INTEGER NOT NULL)")
-            db.execSQL("CREATE TABLE tests (token TEXT PRIMARY KEY, story_id TEXT NOT NULL, completed_at INTEGER NOT NULL, characters INTEGER NOT NULL, mistakes INTEGER NOT NULL)")
-            db.execSQL("INSERT INTO bookmarks VALUES ('a-small-step', 3), ('old-letter', 28), ('after-the-rain', 0)")
-            db.execSQL("INSERT INTO tests VALUES ('before-split', 'a-small-step', 123, 86, 2)")
-            db.version = 1
-        }
-        repeat(2) { // Reopening must not migrate bookmarks a second time.
-            Tea9Database(context, name).use { db ->
-                assertEquals(0L, db.points())
-                assertEquals(4, db.bookmarks()["a-small-step"])
-                assertEquals(StoryProgress(37, 1), db.progress()["old-letter"])
-                assertEquals(0, db.bookmarks()["after-the-rain"])
-                assertEquals(listOf(TestResult("before-split", "a-small-step", 123, 86, 2)), db.tests())
-            }
-        }
-        context.deleteDatabase(name)
     }
 
     @Test fun bookmarksAndUniqueResultsSurviveReopeningAndRestart() {

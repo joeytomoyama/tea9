@@ -5,7 +5,7 @@ import kotlin.math.roundToInt
 
 data class PassCheckpoint(
     val token: String,
-    val score: Int?, // An older bookmark midway through a pass has no complete score.
+    val score: Int,
     val confirmedKana: Int = 0,
     val activeMillis: Long = 0,
     val hintElapsed: Long = 0,
@@ -14,9 +14,9 @@ data class PassCheckpoint(
 
 data class PassResult(val token: String, val storyId: String, val score: Int, val cpm: Int)
 
-internal class JapanesePass(saved: PassCheckpoint?, index: Int, now: Long, available: Boolean) {
+internal class JapanesePass(saved: PassCheckpoint?, now: Long, available: Boolean) {
     private val token = saved?.token ?: UUID.randomUUID().toString()
-    private var score = if (saved != null) saved.score else 0.takeIf { index == 0 }
+    private var score = saved?.score ?: 0
     private var confirmedKana = saved?.confirmedKana ?: 0
     private var hintElapsed = saved?.hintElapsed ?: 0
     private var hintStartedAt = now.takeIf { available }
@@ -53,12 +53,9 @@ internal class JapanesePass(saved: PassCheckpoint?, index: Int, now: Long, avail
 
     fun accept(index: Int, phrase: StoryPhrase, now: Long): RecallTier? {
         val assisted = assistedIndices.remove(index)
-        val bonus = score?.let {
-            RecallRules.japaneseBonusTier(hintElapsed(now), phrase, assisted).also { tier ->
-                score = it + (tier?.japaneseChunkBonus ?: 0)
-                confirmedKana += RecallRules.kanaCount(phrase)
-            }
-        }
+        val bonus = RecallRules.japaneseBonusTier(hintElapsed(now), phrase, assisted)
+        score += bonus?.japaneseChunkBonus ?: 0
+        confirmedKana += RecallRules.kanaCount(phrase)
         hintElapsed = 0
         if (hintStartedAt != null) hintStartedAt = now
         return bonus
@@ -70,10 +67,10 @@ internal class JapanesePass(saved: PassCheckpoint?, index: Int, now: Long, avail
         assistedIndices.toSet(),
     )
 
-    fun result(storyId: String, now: Long): PassResult? = score?.let {
+    fun result(storyId: String, now: Long): PassResult {
         val duration = activeMillis(now)
         val cpm = if (duration > 0) (confirmedKana * 60_000.0 / duration).roundToInt() else 0
-        PassResult(token, storyId, it, cpm)
+        return PassResult(token, storyId, score, cpm)
     }
 
     private companion object {

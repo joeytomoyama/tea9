@@ -31,7 +31,7 @@ off by default, and stays available at the top right during typing.
   8-second deadlines.
 - Practice chunks separate clear word boundaries while keeping particles,
   verb inflections and lexical compounds together. The chunk review preserves
-  each full story and reading; existing bookmarks migrate to the same text position.
+  each full story and reading.
 - Use any compatible keyboard, including T9. IME composition and candidate selection
   do not advance the word. Committing a matching Japanese form or reading advances
   automatically; final punctuation is optional. In Mandarin, commit the matching
@@ -57,8 +57,7 @@ Pass CPM counts canonical kana and divides by active typing time. Text edits,
 including IME composition, resume the clock. Idle gaps count up to five seconds,
 and the clock pauses in lookup and while practice is away. Japanese hint
 deadlines continue during lookup and carousel review. Partial passes preserve
-scoring, active time and hint progress across visits. A bookmark saved before
-pass scoring can be finished in practice. Scoring begins with the next full pass.
+scoring, active time and hint progress across visits.
 
 SQLite credits completed Japanese pass scores to lifetime recall points once.
 Restart clears the story's cumulative progress and current pass while preserving
@@ -115,11 +114,12 @@ history is included.
 
 `data/Tea9Database.kt` uses SQLite for bookmarks, Japanese pass scores and completed
 tests. Writes are serialized off the UI thread. Unique pass and attempt tokens
-prevent duplicate results.
+prevent duplicate results. Upgrading from schema 4 or earlier starts with empty
+story progress, recall points and test history.
 `practice/AdditionalStories.kt` contains ten original texts with ordered phrase
 readings and English hints, in addition to the original 小さな一歩.
 `practice/LeveledStories.kt` adds 30 more original texts, five per difficulty,
-with 1,393 annotated chunks. The original 11 stories retain their IDs and bookmarks. Vocabulary level
+with 1,393 annotated chunks. The original 11 stories retain their IDs. Vocabulary level
 is provisional, not a certified JLPT classification.
 
 This version has no custom keyboard, accounts, or network requests.
@@ -195,8 +195,6 @@ resets only that story’s pass count and position, retaining recall points.
 Device coverage includes 100%/150%/200%/300% progress, partial replay after a fresh
 app model loads saved data, same-difficulty continuation and wrapping, singleton
 Japanese Very basic and Mandarin HSK tests, and separate result/history groups.
-The schema 5 upgrade recovers one completed pass from a terminal Japanese bookmark
-whose count is zero. Partial bookmarks keep their saved progress.
 
 Verified on 23 November 2026: debug build, all 38 unit tests, all 37 API 37
 emulator tests, and lint with zero errors (20 warnings). Standards and spec
