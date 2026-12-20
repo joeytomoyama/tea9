@@ -22,6 +22,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
@@ -112,13 +113,21 @@ private fun LanguagePicker(model: Tea9ViewModel) {
 private fun Stories(model: Tea9ViewModel) {
     val language = model.language
     val levels = remember(language) { Difficulty.forLanguage(language) }
-    val listState = key(language) { rememberLazyListState() }
+    val selected = model.selectedDifficulty
     val scope = rememberCoroutineScope()
     val groups = remember(language) { levels.associateWith { level -> StoryLibrary.forLanguage(language).filter { it.difficulty == level } } }
     // Every group contributes one heading followed by its story cards.
     val headingIndexes = remember(language) { levels.associateWith { level ->
         levels.takeWhile { it != level }.sumOf { groups.getValue(it).size + 1 }
     } }
+    val listState = key(language) { rememberLazyListState(headingIndexes.getValue(selected)) }
+    LaunchedEffect(language) { listState.scrollToItem(headingIndexes.getValue(selected)) }
+
+    fun jumpTo(level: Difficulty) {
+        model.selectDifficulty(level)
+        scope.launch { listState.animateScrollToItem(headingIndexes.getValue(level)) }
+    }
+
     Column(Modifier.fillMaxSize()) {
         Column(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 20.dp, bottom = 12.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -127,19 +136,24 @@ private fun Stories(model: Tea9ViewModel) {
             Text("Stories", style = MaterialTheme.typography.headlineSmall)
             if (language == StudyLanguage.MANDARIN) {
                 Text("HSK 3.0 · suggested reading levels", style = MaterialTheme.typography.bodySmall)
-                LazyRow(Modifier.fillMaxWidth().testTag("hskLevels"), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                val shortcutState = rememberLazyListState(levels.indexOf(selected))
+                LaunchedEffect(language) { shortcutState.scrollToItem(levels.indexOf(selected)) }
+                LazyRow(
+                    Modifier.fillMaxWidth().testTag("hskLevels"),
+                    state = shortcutState,
+                    horizontalArrangement = Arrangement.spacedBy(4.dp),
+                ) {
                     items(levels, key = { it.name }) { level ->
-                        TextButton(onClick = { scope.launch { listState.animateScrollToItem(headingIndexes.getValue(level)) } },
-                            modifier = Modifier.testTag("jump-${level.name}")) { Text(level.label) }
+                        DifficultyShortcut(level, selected == level, onClick = { jumpTo(level) })
                     }
                 }
             } else Row(Modifier.fillMaxWidth()) {
                 levels.forEach { level ->
-                    TextButton(
-                        onClick = { scope.launch { listState.animateScrollToItem(headingIndexes.getValue(level)) } },
-                        modifier = Modifier.weight(if (level == Difficulty.N6) 2f else 1f).testTag("jump-${level.name}"),
-                        contentPadding = PaddingValues(0.dp),
-                    ) { Text(level.label, maxLines = 1) }
+                    DifficultyShortcut(
+                        level, selected == level, onClick = { jumpTo(level) },
+                        modifier = Modifier.weight(if (level == Difficulty.N6) 2f else 1f),
+                        padding = PaddingValues(0.dp),
+                    )
                 }
             }
         }
@@ -167,6 +181,27 @@ private fun Stories(model: Tea9ViewModel) {
                 }
             }
         }
+    }
+}
+
+@Composable
+private fun DifficultyShortcut(
+    level: Difficulty,
+    isSelected: Boolean,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    padding: PaddingValues = ButtonDefaults.TextButtonContentPadding,
+) {
+    TextButton(
+        onClick = onClick,
+        modifier = modifier.testTag("jump-${level.name}").semantics { selected = isSelected },
+        contentPadding = padding,
+        colors = if (isSelected) ButtonDefaults.textButtonColors(
+            containerColor = MaterialTheme.colorScheme.primaryContainer,
+            contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
+        ) else ButtonDefaults.textButtonColors(),
+    ) {
+        Text(level.label, maxLines = 1)
     }
 }
 
