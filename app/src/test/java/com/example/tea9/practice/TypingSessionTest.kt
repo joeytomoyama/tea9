@@ -6,6 +6,79 @@ import org.junit.Test
 class TypingSessionTest {
     private val story = StoryLibrary.firstStory
 
+    @Test fun lookupAheadPausesCpmWhileCurrentHintContinuesAndReducesFutureBonus() {
+        val short = StoryPhrase("雨。", "あめ。", "rain")
+        val long = StoryPhrase("抱えた", "かかえた", "held")
+        val session = TypingSession(story.copy(phrases = listOf(short, long)))
+
+        assertTrue(session.openLookup(1, "抱", 1_000))
+        assertEquals(0, session.index)
+        assertEquals(6_500L, session.hintElapsed(6_500))
+        session.dismissLookup(7_000)
+        assertTrue(session.accept(8_000))
+        assertEquals(0, session.lastBonus)
+        assertTrue(session.accept(9_000))
+        assertEquals(1, session.passResult!!.score)
+        assertEquals(120, session.passResult!!.cpm)
+    }
+
+    @Test fun idleAndTimeAwayDoNotCountAndCompositionResumesWithoutConfirming() {
+        val short = StoryPhrase("居場所", "いばしょ", "whereabouts")
+        val long = StoryPhrase("抱えた", "かかえた", "held")
+        val sample = story.copy(phrases = listOf(short, long))
+        val session = TypingSession(sample)
+
+        assertTrue(TypingRules.matches("居場所", short))
+        assertTrue(session.accept(1_000))
+        session.inputChanged(8_000, "", "か", compositionChanged = true)
+        assertEquals(1, session.index)
+        session.setPracticeAvailability(9_500, visible = false)
+        val saved = session.progressAt(20_000)
+        assertEquals(4, saved.pass!!.confirmedKana)
+        assertEquals(2, saved.pass.score)
+
+        val resumed = TypingSession(sample, saved.index, 100_000, saved.completedPasses, saved.pass)
+        assertEquals(8_500L, resumed.hintElapsed(100_000))
+        assertTrue(TypingRules.matches("かかえた", long))
+        assertTrue(resumed.accept(101_000))
+        assertEquals(3, resumed.passResult!!.score)
+        assertEquals(64, resumed.passResult!!.cpm)
+    }
+
+    @Test fun legacyPartialPassPreservesProgressAndNextFullPassEarnsItsOwnResult() {
+        val sample = story.copy(phrases = story.phrases.take(2))
+        val session = TypingSession(sample, initialIndex = 1, initialPasses = 3)
+
+        assertTrue(session.accept(1_000))
+        assertEquals(4, session.completedPasses)
+        assertNull(session.passResult)
+        session.continueWith(sample, 0, 1_000)
+        assertTrue(session.accept(2_000))
+        assertTrue(session.accept(3_000))
+        assertEquals(5, session.completedPasses)
+        assertEquals(4, session.passResult!!.score)
+    }
+
+    @Test fun reopeningKeepsLookaheadAssistanceAndReviewDoesNotChangeAnEarnedBonus() {
+        val sample = story.copy(phrases = listOf(
+            StoryPhrase("雨。", "あめ。", "rain"), StoryPhrase("傘。", "かさ。", "umbrella"),
+        ))
+        val session = TypingSession(sample)
+        session.browse(1, 200)
+        assertEquals(1, session.browseIndex)
+        assertTrue(session.openLookup(1, "傘", 300))
+        session.dismissLookup(400)
+        assertTrue(session.accept(500))
+        assertTrue(session.openLookup(0, "雨", 600))
+        session.setPracticeAvailability(700, visible = false)
+        val saved = session.progressAt(900)
+
+        val resumed = TypingSession(sample, saved.index, 20_000, saved.completedPasses, saved.pass)
+        assertNull(resumed.lookup)
+        assertTrue(resumed.accept(20_500))
+        assertEquals(3, resumed.passResult!!.score)
+    }
+
     @Test fun togglingMidStoryArmsUntilNewInputAndRearmingWaitsAgain() {
         val session = TypingSession(story, 10, 100)
         session.toggle()

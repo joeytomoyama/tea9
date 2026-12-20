@@ -4,6 +4,9 @@ import android.content.ContentValues
 import android.content.Context
 import android.database.sqlite.SQLiteDatabase
 import android.database.sqlite.SQLiteOpenHelper
+import androidx.core.database.sqlite.transaction
+import com.example.tea9.practice.PassCheckpoint
+import com.example.tea9.practice.PassResult
 import com.example.tea9.practice.TestResult
 import com.example.tea9.practice.RecallReward
 import com.example.tea9.practice.StoryProgress
@@ -12,16 +15,34 @@ import com.example.tea9.practice.Difficulty
 import com.example.tea9.practice.StudyLanguage
 
 /** Device-local data. No account, network, or fabricated sample history. */
-class Tea9Database(context: Context, name: String = "tea9.db") : SQLiteOpenHelper(context, name, null, 4) {
+class Tea9Database(context: Context, name: String = "tea9.db") : SQLiteOpenHelper(context, name, null, 5) {
     private fun createRewards(db: SQLiteDatabase) {
         db.execSQL("CREATE TABLE recall_rewards (token TEXT PRIMARY KEY, story_id TEXT NOT NULL, phrase_index INTEGER NOT NULL, earned_at INTEGER NOT NULL)")
     }
+
+    private fun createPassTables(db: SQLiteDatabase) {
+        db.execSQL(
+            """CREATE TABLE pass_checkpoints (
+                story_id TEXT PRIMARY KEY, token TEXT NOT NULL, score INTEGER,
+                confirmed_kana INTEGER NOT NULL, active_millis INTEGER NOT NULL,
+                hint_elapsed INTEGER NOT NULL, assisted_indices TEXT NOT NULL
+            )""",
+        )
+        db.execSQL(
+            """CREATE TABLE pass_results (
+                token TEXT PRIMARY KEY, story_id TEXT NOT NULL, score INTEGER NOT NULL, cpm INTEGER NOT NULL
+            )""",
+        )
+    }
+
     override fun onCreate(db: SQLiteDatabase) {
         db.execSQL("CREATE TABLE bookmarks (story_id TEXT PRIMARY KEY, phrase_index INTEGER NOT NULL, completed_passes INTEGER NOT NULL)")
         db.execSQL("CREATE TABLE tests (token TEXT PRIMARY KEY, story_id TEXT NOT NULL, completed_at INTEGER NOT NULL, characters INTEGER NOT NULL, mistakes INTEGER NOT NULL, difficulty TEXT NOT NULL, language TEXT NOT NULL)")
         createRewards(db)
+        createPassTables(db)
     }
     override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) {
+        if (oldVersion < 5) createPassTables(db)
         if (oldVersion < 4) {
             db.execSQL("ALTER TABLE bookmarks ADD COLUMN completed_passes INTEGER NOT NULL DEFAULT 0")
             db.execSQL("ALTER TABLE tests ADD COLUMN difficulty TEXT NOT NULL DEFAULT 'N2'")
@@ -44,29 +65,71 @@ class Tea9Database(context: Context, name: String = "tea9.db") : SQLiteOpenHelpe
     }
 
     fun progress(): Map<String, StoryProgress> = buildMap {
-        readableDatabase.rawQuery("SELECT story_id, phrase_index, completed_passes FROM bookmarks", null).use { cursor ->
-            while (cursor.moveToNext()) put(cursor.getString(0), StoryProgress(cursor.getInt(1), cursor.getInt(2)))
+        readableDatabase.rawQuery(
+            """SELECT b.story_id, b.phrase_index, b.completed_passes, p.token, p.score,
+                p.confirmed_kana, p.active_millis, p.hint_elapsed, p.assisted_indices
+                FROM bookmarks b LEFT JOIN pass_checkpoints p ON b.story_id = p.story_id""",
+            null,
+        ).use { cursor ->
+            while (cursor.moveToNext()) {
+                val checkpoint = if (cursor.isNull(3)) null else PassCheckpoint(
+                    token = cursor.getString(3),
+                    score = if (cursor.isNull(4)) null else cursor.getInt(4),
+                    confirmedKana = cursor.getInt(5),
+                    activeMillis = cursor.getLong(6),
+                    hintElapsed = cursor.getLong(7),
+                    assistedIndices = cursor.getString(8).split(',').mapNotNull { it.toIntOrNull() }.toSet(),
+                )
+                put(cursor.getString(0), StoryProgress(cursor.getInt(1), cursor.getInt(2), checkpoint))
+            }
         }
     }
 
-    fun points(): Long = readableDatabase.rawQuery("SELECT COUNT(*) FROM recall_rewards", null).use {
+    fun points(): Long = readableDatabase.rawQuery(
+        "SELECT (SELECT COUNT(*) FROM recall_rewards) + (SELECT COALESCE(SUM(score), 0) FROM pass_results)",
+        null,
+    ).use {
         it.moveToFirst(); it.getLong(0)
     }
 
     /** A point and the completed-word bookmark survive together, including repeated writes. */
-    fun saveProgress(storyId: String, index: Int, reward: RecallReward?, completedPasses: Int = 0) {
-        val db = writableDatabase
-        db.beginTransaction()
-        try {
-            saveBookmark(storyId, index, completedPasses)
+    fun saveProgress(storyId: String, index: Int, reward: RecallReward?, completedPasses: Int = 0) =
+        saveProgress(storyId, StoryProgress(index, completedPasses), reward)
+
+    fun saveProgress(storyId: String, progress: StoryProgress, reward: RecallReward? = null) {
+        writableDatabase.transaction {
+            writeProgress(this, storyId, progress)
             reward?.let {
-                db.insertWithOnConflict("recall_rewards", null, ContentValues().apply {
+                insertWithOnConflict("recall_rewards", null, ContentValues().apply {
                     put("token", it.token); put("story_id", it.storyId)
                     put("phrase_index", it.phraseIndex); put("earned_at", it.earnedAt)
                 }, SQLiteDatabase.CONFLICT_IGNORE)
             }
-            db.setTransactionSuccessful()
-        } finally { db.endTransaction() }
+        }
+    }
+
+    /** The result row itself credits points. A retry leaves a newer bookmark undisturbed. */
+    fun savePassResult(result: PassResult, progress: StoryProgress) =
+        writableDatabase.transaction {
+            val inserted = insertWithOnConflict("pass_results", null, ContentValues().apply {
+                put("token", result.token); put("story_id", result.storyId)
+                put("score", result.score); put("cpm", result.cpm)
+            }, SQLiteDatabase.CONFLICT_IGNORE)
+            if (inserted != -1L) writeProgress(this, result.storyId, progress)
+        }
+
+    fun passResults(): List<PassResult> = buildList {
+        readableDatabase.rawQuery("SELECT token, story_id, score, cpm FROM pass_results ORDER BY rowid", null)
+            .use { cursor ->
+                while (cursor.moveToNext()) {
+                    add(PassResult(cursor.getString(0), cursor.getString(1), cursor.getInt(2), cursor.getInt(3)))
+                }
+            }
+    }
+
+    fun passBestScores(): Map<String, Int> = buildMap {
+        readableDatabase.rawQuery("SELECT story_id, MAX(score) FROM pass_results GROUP BY story_id", null)
+            .use { cursor -> while (cursor.moveToNext()) put(cursor.getString(0), cursor.getInt(1)) }
     }
 
     fun bookmarks(): Map<String, Int> = buildMap {
@@ -75,10 +138,23 @@ class Tea9Database(context: Context, name: String = "tea9.db") : SQLiteOpenHelpe
         }
     }
 
-    fun saveBookmark(storyId: String, index: Int, completedPasses: Int = if (index >= StoryLibrary.find(storyId).phrases.size) 1 else 0) {
-        writableDatabase.insertWithOnConflict("bookmarks", null, ContentValues().apply {
-            put("story_id", storyId); put("phrase_index", index); put("completed_passes", completedPasses)
+    fun saveBookmark(storyId: String, index: Int, completedPasses: Int = if (index >= StoryLibrary.find(storyId).phrases.size) 1 else 0) =
+        saveProgress(storyId, StoryProgress(index, completedPasses))
+
+    private fun writeProgress(db: SQLiteDatabase, storyId: String, progress: StoryProgress) {
+        db.insertWithOnConflict("bookmarks", null, ContentValues().apply {
+            put("story_id", storyId); put("phrase_index", progress.index); put("completed_passes", progress.completedPasses)
         }, SQLiteDatabase.CONFLICT_REPLACE)
+        val pass = progress.pass
+        if (pass == null) {
+            db.delete("pass_checkpoints", "story_id = ?", arrayOf(storyId))
+        } else {
+            db.insertWithOnConflict("pass_checkpoints", null, ContentValues().apply {
+                put("story_id", storyId); put("token", pass.token); put("score", pass.score)
+                put("confirmed_kana", pass.confirmedKana); put("active_millis", pass.activeMillis)
+                put("hint_elapsed", pass.hintElapsed); put("assisted_indices", pass.assistedIndices.joinToString(","))
+            }, SQLiteDatabase.CONFLICT_REPLACE)
+        }
     }
 
     fun saveResult(result: TestResult) {

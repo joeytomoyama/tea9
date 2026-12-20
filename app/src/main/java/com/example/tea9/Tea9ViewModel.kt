@@ -8,9 +8,8 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.tea9.data.Tea9Database
 import com.example.tea9.practice.*
-import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.util.UUID
@@ -18,7 +17,16 @@ import java.util.UUID
 data class PracticeUi(
     val story: Story, val index: Int, val wordElapsed: Long, val remaining: Long?,
     val progress: Float, val passProgress: Float, val finished: Boolean, val notice: String?,
+    val browseIndex: Int = index,
+    val translationVisible: Boolean = wordElapsed >= TypingRules.MEANING_DELAY_MS,
+    val readingVisible: Boolean = wordElapsed >= TypingRules.READING_DELAY_MS,
+    val lookupIndex: Int? = null,
+    val lookupCharacter: String? = null,
+    val passResult: PassSummary? = null,
+    val hasNextStory: Boolean = false,
 )
+
+data class PassSummary(val score: Int, val personalBest: Int, val cpm: Int)
 
 class Tea9ViewModel @JvmOverloads constructor(
     application: Application,
@@ -41,6 +49,7 @@ class Tea9ViewModel @JvmOverloads constructor(
     fun selectLanguage(value: StudyLanguage) {
         if (value == language) return
         tick()
+        pausePractice(now())
         engine?.cancel()
         engine = null
         session = null
@@ -52,9 +61,12 @@ class Tea9ViewModel @JvmOverloads constructor(
         rememberLanguage(value)
     }
     private val database = Tea9Database(application)
-    private val writes = Channel<() -> Unit>(Channel.UNLIMITED)
     private var engine: TypingSession? = null
     private val recorded = mutableSetOf<String>()
+    private var practiceForeground = true
+    private var practiceDialogOpen = false
+    private var lastCheckpointAt = 0L
+    private var passBestScores = emptyMap<String, Int>()
     var route by mutableStateOf("stories")
         private set
     var ready by mutableStateOf(false)
@@ -84,30 +96,45 @@ class Tea9ViewModel @JvmOverloads constructor(
         private set
     fun consumeRewardFeedback(token: String) { if (rewardFeedback?.token == token) rewardFeedback = null }
 
+    private data class SavedPractice(
+        val progress: Map<String, StoryProgress>,
+        val history: List<TestResult>,
+        val points: Long,
+        val passBestScores: Map<String, Int>,
+    )
+
     init {
         viewModelScope.launch {
             try {
-                val stored = withContext(Dispatchers.IO) { Triple(database.progress(), database.tests(), database.points()) }
-                storyProgress = stored.first
-                history = stored.second
-                points = stored.third
+                val stored = withContext(storageDispatcher) {
+                    SavedPractice(database.progress(), database.tests(), database.points(), database.passBestScores())
+                }
+                storyProgress = stored.progress
+                history = stored.history
+                points = stored.points
+                passBestScores = stored.passBestScores
                 ready = true
             } catch (_: Exception) {
                 storageError = "Could not open saved progress. Please reopen tea9."
-            }
-            // One ordered writer prevents a rapid restart from restoring an older bookmark.
-            for (write in writes) {
-                try { withContext(Dispatchers.IO) { write() } }
-                catch (_: Exception) { storageError = "Changes could not be saved on this device." }
             }
         }
     }
 
     /** Wait for queued persistence before another model reloads the same local state. */
-    suspend fun awaitSaved() {
-        val saved = CompletableDeferred<Unit>()
-        writes.send { saved.complete(Unit) }
-        saved.await()
+    suspend fun awaitSaved() = withContext(storageDispatcher) {}
+
+    private fun writeSaved(write: () -> Unit) {
+        storageScope.launch {
+            try { write() }
+            catch (_: Exception) {
+                withContext(Dispatchers.Main) { storageError = "Changes could not be saved on this device." }
+            }
+        }
+    }
+
+    override fun onCleared() {
+        storageScope.launch { database.close() }
+        super.onCleared()
     }
 
     var completionToast by mutableStateOf<TestCompletion?>(null)
@@ -118,7 +145,9 @@ class Tea9ViewModel @JvmOverloads constructor(
         if (completionToast?.result?.token == token) completionToast = null
     }
     fun showResult(result: TestResult) {
-        tick()
+        val time = now()
+        tick(time)
+        pausePractice(time)
         // Viewing results is an explicit navigation action. Preserve the current draft.
         engine?.cancel()
         timerSelected = false
@@ -130,44 +159,109 @@ class Tea9ViewModel @JvmOverloads constructor(
     private fun now() = monotonicTime()
     private fun publish(time: Long = now()) {
         val active = engine ?: return
-        session = PracticeUi(active.story, active.index, (time - active.wordStartedAt).coerceAtLeast(0),
-            active.remaining(time), active.progress, active.passProgress, active.finished, active.notice)
+        val elapsed = active.hintElapsed(time)
+        val phrase = active.story.phrases.getOrNull(active.index)
+        val japanese = active.story.language == StudyLanguage.JAPANESE
+        val meaningDelay = if (japanese && phrase != null) RecallRules.meaningDelay(phrase) else TypingRules.MEANING_DELAY_MS
+        val readingDelay = if (japanese && phrase != null) RecallRules.readingDelay(phrase) else TypingRules.READING_DELAY_MS
+        session = PracticeUi(
+            active.story, active.index, elapsed, active.remaining(time),
+            active.progress, active.passProgress, active.finished, active.notice,
+            browseIndex = active.browseIndex,
+            translationVisible = phrase != null && elapsed >= meaningDelay,
+            readingVisible = phrase != null && elapsed >= readingDelay,
+            lookupIndex = active.lookup?.index,
+            lookupCharacter = active.lookup?.character,
+            passResult = active.passResult?.let {
+                PassSummary(it.score, passBestScores[it.storyId] ?: it.score, it.cpm)
+            },
+            hasNextStory = japanese && active.finished && followingStories(active.story).isNotEmpty(),
+        )
     }
 
-    private fun saveBookmark(reward: RecallReward? = null) {
+    private fun saveBookmark(time: Long, reward: RecallReward? = null, result: PassResult? = null) {
         val active = engine ?: return
         val id = active.story.id
-        val index = active.index
-        val progress = active.savedProgress
+        val progress = active.progressAt(time)
+        lastCheckpointAt = time
+        if (progress == storyProgress[id] && reward == null && result == null) return
         storyProgress = storyProgress + (id to progress)
-        writes.trySend { database.saveProgress(id, index, reward, progress.completedPasses) }
+        writeSaved {
+            if (result != null) database.savePassResult(result, progress)
+            else database.saveProgress(id, progress, reward)
+        }
+    }
+
+    private fun checkpointPass(time: Long) {
+        val active = engine ?: return
+        if (active.story.language == StudyLanguage.JAPANESE && !active.finished) saveBookmark(time)
+    }
+
+    private fun updatePracticeAvailability(time: Long) {
+        engine?.setPracticeAvailability(time, practiceForeground && route == "practice", !practiceDialogOpen)
+    }
+
+    private fun pausePractice(time: Long) {
+        if (route != "practice") return
+        engine?.setPracticeAvailability(time, visible = false)
+        engine?.dismissLookup(time)
+        practiceDialogOpen = false
+        checkpointPass(time)
+    }
+
+    fun setPracticeForeground(foreground: Boolean) {
+        if (practiceForeground == foreground) return
+        val time = now()
+        practiceForeground = foreground
+        updatePracticeAvailability(time)
+        if (!foreground && route == "practice") checkpointPass(time)
+        tick(time)
+    }
+
+    fun setPracticeDialogOpen(open: Boolean) {
+        if (practiceDialogOpen == open) return
+        val time = now()
+        practiceDialogOpen = open
+        updatePracticeAvailability(time)
+        if (route == "practice") checkpointPass(time)
+        publish(time)
     }
 
     fun openStory(story: Story) {
+        val time = now()
+        pausePractice(time)
         rememberLanguage(story.language)
         engine?.cancel()
         val saved = progressFor(story)
-        engine = TypingSession(story, if (saved.index >= story.phrases.size) 0 else saved.index, now(), saved.completedPasses)
+        val index = if (saved.index >= story.phrases.size) 0 else saved.index
+        val active = TypingSession(story, index, time, saved.completedPasses, saved.pass, practiceForeground)
+        engine = active
         input = TextFieldValue()
         error = false
         route = "practice"
-        if (timerSelected) engine!!.toggle()
-        publish()
+        if (timerSelected) active.toggle()
+        checkpointPass(time)
+        publish(time)
     }
 
-    fun tick() {
+    fun tick() = tick(now())
+
+    private fun tick(time: Long) {
         val active = engine ?: return
-        active.tick(now(), System.currentTimeMillis())
+        active.tick(time, System.currentTimeMillis())
         active.result?.let { result ->
             timerSelected = false
             if (recorded.add(result.token)) {
                 completionToast = TestCompletion.from(result, history)
                 history = history + result
-                writes.trySend { database.saveResult(result) }
+                writeSaved { database.saveResult(result) }
             }
             active.dismissResult() // A completed minute must never gate further input.
         }
-        publish()
+        if (practiceForeground && route == "practice" && time - lastCheckpointAt >= CHECKPOINT_INTERVAL_MS) {
+            checkpointPass(time)
+        }
+        publish(time)
     }
 
     fun toggleTimer() {
@@ -182,106 +276,191 @@ class Tea9ViewModel @JvmOverloads constructor(
     }
 
     fun edit(value: TextFieldValue) {
-        tick()
+        val time = now()
+        tick(time)
         val active = engine ?: return
         val phrase = active.story.phrases.getOrNull(active.index) ?: return
-        active.inputChanged(now(), input.text, value.text)
+        val compositionChanged = input.composition != value.composition
+        val changed = input.text != value.text || compositionChanged
+        active.inputChanged(time, input.text, value.text, compositionChanged)
         val decision = InputNavigation.edited(value.text, input.composition != null, value.composition != null, phrase, active.story.language)
         input = value
         error = false
         when (decision) {
-            InputNavigation.Result.ACCEPTED -> accept()
-            InputNavigation.Result.INCORRECT -> { error = true; active.mistake(); publish() }
+            InputNavigation.Result.ACCEPTED -> accept(time)
+            InputNavigation.Result.INCORRECT -> { error = true; active.mistake(); publish(time) }
             InputNavigation.Result.EDITING -> Unit
         }
+        if (changed && decision != InputNavigation.Result.ACCEPTED) checkpointPass(time)
     }
 
     fun submit() {
-        tick()
+        val time = now()
+        tick(time)
         val active = engine ?: return
         val phrase = active.story.phrases.getOrNull(active.index) ?: return
         if (input.composition != null || input.text.isBlank()) return
-        if (TypingRules.matches(input.text, phrase, active.story.language)) accept()
-        else { error = true; active.mistake(); publish() }
+        if (TypingRules.matches(input.text, phrase, active.story.language)) accept(time)
+        else { error = true; active.mistake(); publish(time) }
     }
 
-    private fun accept() {
+    private fun accept(acceptedAt: Long) {
         val active = engine ?: return
-        val acceptedAt = now()
+        val japanese = active.story.language == StudyLanguage.JAPANESE
         val phraseIndex = active.index
-        val tier = RecallRules.tier(acceptedAt - active.wordStartedAt)
+        val mandarinTier = if (japanese) null else RecallRules.tier(active.hintElapsed(acceptedAt))
         if (!active.accept(acceptedAt)) return
-        val reward = if (tier != null) RecallReward(UUID.randomUUID().toString(), active.story.id,
-            phraseIndex, System.currentTimeMillis()) else null
-        if (reward != null && tier != null) {
+        val tier = mandarinTier ?: when (active.lastBonus) {
+            2 -> RecallTier.BEFORE_TRANSLATION
+            1 -> RecallTier.BEFORE_READING
+            else -> null
+        }
+        val reward = tier?.let {
+            val token = UUID.randomUUID().toString()
             lastRewardTier = tier
-            points++
-            rewardFeedback = RecallFeedbackEvent(reward.token, tier)
+            rewardFeedback = RecallFeedbackEvent(token, tier)
+            if (japanese) null else RecallReward(token, active.story.id, phraseIndex, System.currentTimeMillis())
+        }
+        if (reward != null) points++
+        val result = active.passResult
+        if (result != null) {
+            points += result.score
+            passBestScores = passBestScores + (result.storyId to maxOf(passBestScores[result.storyId] ?: 0, result.score))
         }
         input = TextFieldValue()
         error = false
-        saveBookmark(reward)
-        if (active.finished) {
-            val stories = (catalogue ?: StoryLibrary.forLanguage(active.story.language)).filter { !active.timed || it.difficulty == active.story.difficulty }
-            val storyIndex = stories.indexOfFirst { it.id == active.story.id }
-            val following = stories.drop(storyIndex + 1)
-            val candidates = if (active.timed) following + stories.take(storyIndex + 1) else following
-            val next = candidates.firstOrNull { progressFor(it).index < it.phrases.size }
-                ?: if (active.timed) candidates.firstOrNull() else null
-            if (next != null) {
-                val saved = progressFor(next)
-                active.continueWith(next, if (saved.index < next.phrases.size) saved.index else 0, acceptedAt, saved.completedPasses)
-                saveBookmark()
-            }
-        }
+        saveBookmark(acceptedAt, reward, result)
+        if (active.finished && (active.timed || !japanese)) advanceAutomatically(active, acceptedAt)
         if (!active.timed) timerSelected = false
-        publish()
+        publish(acceptedAt)
+    }
+
+    private fun storiesFor(story: Story) =
+        catalogue?.filter { it.language == story.language } ?: StoryLibrary.forLanguage(story.language)
+
+    private fun followingStories(story: Story): List<Story> = storiesFor(story).let { stories ->
+        stories.drop(stories.indexOfFirst { it.id == story.id } + 1)
+    }
+
+    private fun advanceAutomatically(active: TypingSession, time: Long) {
+        val stories = storiesFor(active.story).filter { !active.timed || it.difficulty == active.story.difficulty }
+        val storyIndex = stories.indexOfFirst { it.id == active.story.id }
+        val following = stories.drop(storyIndex + 1)
+        val candidates = if (active.timed) following + stories.take(storyIndex + 1) else following
+        val next = candidates.firstOrNull { progressFor(it).index < it.phrases.size }
+            ?: (candidates.firstOrNull() ?: active.story).takeIf { active.timed }
+            ?: return
+        val saved = progressFor(next)
+        val index = if (saved.index < next.phrases.size) saved.index else 0
+        active.continueWith(next, index, time, saved.completedPasses, saved.pass)
+        saveBookmark(time)
+    }
+
+    fun replayPass() {
+        val active = engine ?: return
+        if (active.finished && active.story.language == StudyLanguage.JAPANESE) openStory(active.story)
+    }
+
+    fun nextStory() {
+        val active = engine ?: return
+        if (active.finished && active.story.language == StudyLanguage.JAPANESE) {
+            followingStories(active.story).firstOrNull()?.let(::openStory)
+        }
+    }
+
+    fun browse(delta: Int) {
+        if (route != "practice") return
+        val time = now()
+        engine?.browse(delta, time)
+        publish(time)
+    }
+
+    fun openLookup(index: Int, character: String) {
+        if (route != "practice") return
+        val time = now()
+        if (engine?.openLookup(index, character, time) == true) {
+            checkpointPass(time)
+            publish(time)
+        }
+    }
+
+    fun dismissLookup() {
+        val time = now()
+        engine?.dismissLookup(time)
+        publish(time)
     }
 
     fun restart() {
-        tick()
-        engine?.restart(now())
+        val time = now()
+        tick(time)
+        engine?.restart(time)
         timerSelected = false
         input = TextFieldValue()
         error = false
-        saveBookmark()
-        publish()
+        saveBookmark(time)
+        publish(time)
     }
 
     fun back() {
-        tick()
+        if (route == "practice" && engine?.lookup != null) {
+            dismissLookup()
+            return
+        }
+        val time = now()
+        tick(time)
+        pausePractice(time)
         engine?.cancel()
         timerSelected = false
         route = "stories"
         input = TextFieldValue()
-        publish()
+        publish(time)
     }
 
     fun profile() {
-        tick()
+        val time = now()
+        tick(time)
+        pausePractice(time)
         engine?.cancel()
         timerSelected = false
         route = "profile"
-        publish()
+        publish(time)
     }
 
-    fun dismissResult() { viewedResult = null; route = "practice"; publish() }
+    fun dismissResult() {
+        val time = now()
+        viewedResult = null
+        route = "practice"
+        updatePracticeAvailability(time)
+        publish(time)
+    }
     fun chooseTestStory() {
+        val time = now()
+        pausePractice(time)
         engine?.cancel()
         timerSelected = true
         route = "stories"
-        publish()
+        publish(time)
     }
     fun retryTest() {
+        val time = now()
         viewedResult = null
         route = "practice"
         engine?.cancel()
+        updatePracticeAvailability(time)
         engine?.takeIf { it.finished }?.let { active ->
-            active.continueWith(active.story, 0, now(), active.completedPasses)
-            saveBookmark()
+            active.continueWith(active.story, 0, time, active.completedPasses)
+            saveBookmark(time)
         }
         engine?.toggle()
         timerSelected = engine?.timed == true
-        publish()
+        publish(time)
+    }
+
+    private companion object {
+        const val CHECKPOINT_INTERVAL_MS = 1_000L
+
+        // A stopped activity can drain its final checkpoint before a fresh model loads it.
+        val storageDispatcher = Dispatchers.IO.limitedParallelism(1)
+        val storageScope = CoroutineScope(storageDispatcher)
     }
 }

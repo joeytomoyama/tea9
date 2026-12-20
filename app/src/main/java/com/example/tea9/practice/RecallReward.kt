@@ -1,5 +1,7 @@
 package com.example.tea9.practice
 
+import java.text.Normalizer
+
 /** One early confirmation, independent of timed-test scoring. */
 data class RecallReward(val token: String, val storyId: String, val phraseIndex: Int, val earnedAt: Long)
 
@@ -15,4 +17,21 @@ object RecallRules {
         else -> null
     }
     fun qualifies(elapsedMs: Long): Boolean = tier(elapsedMs) != null
+
+    fun kanaCount(phrase: StoryPhrase): Int =
+        Normalizer.normalize(phrase.reading, Normalizer.Form.NFC).count {
+            it == 'ー' || (it.isLetter() && Character.UnicodeScript.of(it.code) in kanaScripts)
+        }
+
+    // Round up to the first whole millisecond on or after the proportional deadline.
+    fun meaningDelay(phrase: StoryPhrase): Long = (TypingRules.MEANING_DELAY_MS * kanaCount(phrase) + 2) / 3
+    fun readingDelay(phrase: StoryPhrase): Long = (TypingRules.READING_DELAY_MS * kanaCount(phrase) + 2) / 3
+
+    fun japaneseBonus(elapsedMs: Long, phrase: StoryPhrase, lookupUsed: Boolean = false): Int = when {
+        elapsedMs < 0 || elapsedMs >= readingDelay(phrase) -> 0
+        lookupUsed || elapsedMs >= meaningDelay(phrase) -> 1
+        else -> 2
+    }
+
+    private val kanaScripts = setOf(Character.UnicodeScript.HIRAGANA, Character.UnicodeScript.KATAKANA)
 }
