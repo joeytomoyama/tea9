@@ -1,0 +1,15 @@
+tea9 character lookup uses KANJIDIC2.
+Copyright © James William Breen and the Electronic Dictionary Research and Development Group.
+
+entries.tsv is an adaptation distributed under Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0). It retains the character, English meanings, Japanese on and kun readings, classical radical, and first (accepted) stroke count. Radical numbers are represented by their Unicode Kangxi radical equivalents. Repeated readings and meanings are listed once.
+
+Source snapshot: KANJIDIC2 file format 4, database version 2026-354, created 2026-12-20.
+Download: https://www.edrdg.org/kanjidic/kanjidic2.xml.gz
+Snapshot SHA-256 (compressed): 29777f5453c66b18ddb4978420d2cde7ccea01cf0a1df2feb4959cfc79e2f434
+
+Project documentation: https://www.edrdg.org/wiki/KANJIDIC_Project.html (kanjidic_project.html)
+Field documentation: https://www.edrdg.org/kanjidic/kanjidic2_dtdh.html (kanjidic2_dtdh.html)
+EDRDG licence statement: https://www.edrdg.org/edrdg/licence.html (edrdg-licence.html)
+CC BY-SA 4.0 licence: https://creativecommons.org/licenses/by-sa/4.0/ (cc-by-sa-4.0.txt)
+
+The tea9 repository provides tools/generate_kanji_dictionary.py to regenerate entries.tsv from a downloaded source snapshot.
