@@ -11,7 +11,8 @@ There are 81 Japanese texts grouped from **Very basic** through **N5–N1**, plu
 each at suggested **HSK 3.0 levels 1–9**.
 Levels are editorial reading estimates. The Japanese shortcuts stay in one row;
 the nine HSK shortcuts scroll horizontally. The header remains visible while the
-story list scrolls. Very basic is a mostly kana introduction to Japanese typing.
+story list scrolls. Each language remembers the last difficulty shortcut you selected and
+opens Stories at that section. Very basic is a mostly kana introduction to Japanese typing.
 Tap a story card to resume
 at its saved word. The profile icon opens your local test history. The stopwatch is
 off by default, and stays available at the top right during typing.
@@ -19,9 +20,15 @@ off by default, and stays available at the top right during typing.
 - The current word stays centered, with the previous word on the left and the next
   on the right. Previous words use leading ellipses; next words use trailing ellipses.
   The first previous slot and last next slot stay empty. Navigation animates for 280 ms.
-- Meaning appears after 3 seconds; the reading (hiragana or pinyin) appears after 8 seconds. Both
-  hints use the full card width; they truncate only at the card edges, independently
-  of the three written-word slots.
+- In Japanese, swipe the carousel to review earlier chunks or look ahead. Your draft,
+  required answer and bookmark stay in place until you confirm the answer. Tap a
+  kanji for its offline meanings, on and kun readings, radical and stroke count.
+  Swipe or tap outside the card to dismiss it. The bundled dictionary is derived
+  from [KANJIDIC2](app/src/main/assets/kanjidic2/NOTICE.txt).
+- Both hints use the full card width. For a three-kana Japanese reading, meaning
+  appears at 3 seconds and hiragana appears at 8 seconds. Shorter and longer
+  readings scale both deadlines proportionally. Mandarin retains fixed 3- and
+  8-second deadlines.
 - Practice chunks separate clear word boundaries while keeping particles,
   verb inflections and lexical compounds together. The chunk review preserves
   each full story and reading; existing bookmarks migrate to the same text position.
@@ -34,31 +41,33 @@ off by default, and stays available at the top right during typing.
 - Cumulative story progress is shown as a percentage: each completed pass adds 100%.
   The progress bar shows the current pass. **Back** and **Restart**
   sit side by side. Restart asks for confirmation and only resets that story.
-- Free practice continues into the next bundled story when a story is completed.
-  Saved bookmarks are independent for each story. Tap any finished story to replay it while keeping its cumulative progress; partial
-  replays resume at the saved word. Mandarin continuation stays within its own 30 texts.
+- After a Japanese story pass, the inline result shows the pass score, story
+  personal best and pass CPM. Choose Replay or Next story to continue. Mandarin
+  free practice and one-minute tests still advance automatically. Bookmarks and
+  cumulative progress are saved per story.
 
-## Early recall points
+## Japanese pass scores and recall points
 
-Confirm a correct chunk before its reading starts appearing at 8 seconds to earn
-**+1 recall point**, in either mode. Before the translation starts at 3 seconds,
-confirmation_002 plays with a stronger deep bump and larger playful bounce.
-From 3 seconds until the reading starts at 8 seconds, confirmation_003 plays with a
-softer bump and smaller bounce on supported motors. Both sounds are CC0 Kenney assets. The header
-counter also pulses with a rising +1. IME composition alone earns nothing.
+A correct Japanese confirmation earns two points before the meaning deadline
+and one before the hiragana deadline. Looking up a kanji counts as meaning help
+for that chunk, including during lookahead. Reviewing a completed chunk leaves
+its earned bonus intact.
 
-Audio uses normal media volume, stays silent at zero, and the phone's volume buttons
-control media while tea9 is open. Custom haptics adapt to motor capabilities across phone brands and honor system
-preferences. Supported motors use one THUD, while other motors use a framework heavy-impact or
-native View fallback. The word card hops vertically with a little stretch and a
-soft landing. It shares an interruptible spring with the points badge; the input
-and page layout stay in place.
+Pass CPM counts canonical kana and divides by active typing time. Text edits,
+including IME composition, resume the clock. Idle gaps count up to five seconds,
+and the clock pauses in lookup and while practice is away. Japanese hint
+deadlines continue during lookup and carousel review. Partial passes preserve
+scoring, active time and hint progress across visits. A bookmark saved before
+pass scoring can be finished in practice. Scoring begins with the next full pass.
 
-Points are saved in SQLite independently of CPM and can be seen in the profile.
-Restarting a story keeps the total; repeating a story can earn more points. The
-reward and word bookmark are saved together, and a reward token cannot be counted
-twice. There is no spending or unlock mechanic yet. See `design/audio` for the
-sound source, license and preview.
+SQLite credits completed Japanese pass scores to lifetime recall points once.
+Restart clears the story's cumulative progress and current pass while preserving
+completed results, personal bests and lifetime points. Mandarin continues to
+earn one lifetime point per correct early chunk.
+
+Early confirmations play one of two CC0 Kenney sounds and use adaptive haptic
+and card-motion feedback. Audio uses normal media volume. Haptics honor system
+preferences. See `design/audio` for the sound source, license and preview.
 
 ## One-minute tests
 
@@ -104,8 +113,9 @@ history is included.
 
 ## Local data and future backend
 
-`data/Tea9Database.kt` uses SQLite for per-story bookmarks and completed tests. Writes
-are serialized off the UI thread; unique attempt tokens prevent duplicate results.
+`data/Tea9Database.kt` uses SQLite for bookmarks, Japanese pass scores and completed
+tests. Writes are serialized off the UI thread. Unique pass and attempt tokens
+prevent duplicate results.
 `practice/AdditionalStories.kt` contains ten original texts with ordered phrase
 readings and English hints, in addition to the original 小さな一歩.
 `practice/LeveledStories.kt` adds 30 more original texts, five per difficulty,
