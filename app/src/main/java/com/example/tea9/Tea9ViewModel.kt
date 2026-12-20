@@ -30,6 +30,22 @@ class Tea9ViewModel @JvmOverloads constructor(
         it.name == preferences.getString("language", null)
     } ?: StudyLanguage.JAPANESE)
         private set
+    private var selectedDifficulties by mutableStateOf(StudyLanguage.entries.associateWith { language ->
+        val levels = Difficulty.forLanguage(language)
+        val saved = preferences.getString(difficultyKey(language), null)
+        levels.firstOrNull { it.name == saved } ?: levels.first()
+    })
+    val selectedDifficulty: Difficulty get() = selectedDifficulties.getValue(language)
+
+    fun selectDifficulty(difficulty: Difficulty) {
+        val language = difficulty.language
+        if (selectedDifficulties.getValue(language) == difficulty) return
+        selectedDifficulties = selectedDifficulties + (language to difficulty)
+        preferences.edit().putString(difficultyKey(language), difficulty.name).apply()
+    }
+
+    private fun difficultyKey(language: StudyLanguage) = "difficulty-${language.name}"
+
     fun historyFor(language: StudyLanguage = this.language): List<TestResult> =
         history.filter { it.language == language }
     fun historyFor(language: StudyLanguage, difficulty: Difficulty): List<TestResult> =
